@@ -1,0 +1,54 @@
+{
+  "modulo_id": "m03_camada_aplicacao",
+  "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Camada de Aplicação: HTTP, HTTPS e DNS",
+      "resumo_texto": "Vamos entender como o navegador traduz um nome como www.multivix.edu.br em um endereço IP usando o DNS e busca a página via HTTP.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Protocolo DNS (Porta 53 / UDP) e Tipos de Registros",
+      "resumo_texto": "O DNS usa UDP na porta 53 por padrão para ser extremamente rápido (1 pergunta e 1 resposta sem handshake).",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Protocolo HTTP (Porta 80) / HTTPS (Porta 443) — Métodos e Status",
+      "resumo_texto": "O HTTP/1.1 é stateless (não guarda sessão sozinho), por isso usamos Cookies ou tokens JWT nos cabeçalhos.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Resumo da Aula 3",
+      "resumo_texto": "Na próxima aula veremos como a Camada de Transporte entrega esses dados com TCP e UDP.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+    }
+  ]
+}

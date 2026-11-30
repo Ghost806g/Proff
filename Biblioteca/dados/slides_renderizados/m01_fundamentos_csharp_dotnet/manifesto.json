@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m01_fundamentos_csharp_dotnet",
+  "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Primeiros Passos com C# e Plataforma .NET",
+      "resumo_texto": "Bem-vindos a Modelos de Linguagens de Programação III! Vamos começar entendendo a diferença entre a linguagem C# e a plataforma .NET.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Linguagem C# vs Plataforma .NET (Tutorial Aula 1, p. 2)",
+      "resumo_texto": "Pense no C# como o idioma em que você escreve as instruções, e no .NET como o motor e a caixa de ferramentas que compilam e executam o código.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Comandos Essenciais do SDK .NET no Terminal (Página 2)",
+      "resumo_texto": "Sempre confira primeiro com dotnet --version se o SDK está disponível na máquina.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Variáveis, Tipos de Dados e camelCase (Página 3 — Figura 2)",
+      "resumo_texto": "Em C#, toda variável tem um nome e um tipo. Prefira nomes claros em camelCase em vez de x ou dado.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Os 5 Erros Comuns e Como Investigar (Página 6)",
+      "resumo_texto": "Quando aparecerem vários erros no terminal, corrija sempre o primeiro da lista e compile novamente.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+    }
+  ]
+}

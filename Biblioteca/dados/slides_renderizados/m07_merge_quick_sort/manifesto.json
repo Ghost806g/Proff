@@ -1,0 +1,78 @@
+{
+  "modulo_id": "m07_merge_quick_sort",
+  "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Ordenação Recursiva: Merge Sort e Quick Sort",
+      "resumo_texto": "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
+      "resumo_texto": "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Função Recursiva mergeSort em C (Slide 12)",
+      "resumo_texto": "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Função merge() com malloc e free em C (Slide 13)",
+      "resumo_texto": "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
+      "resumo_texto": "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)",
+      "resumo_texto": "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+    }
+  ]
+}

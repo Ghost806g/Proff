@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m02_entrada_saida_decisoes",
+  "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Entrada/Saída, Decisões (if/else) e Calculadora de Média",
+      "resumo_texto": "Agora vamos tornar nossos programas C# interativos: ler dados do teclado, tomar decisões com if/else e construir a Calculadora de Média.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Entrada de Dados, Operador ?? e Interpolação $ (Página 3)",
+      "resumo_texto": "A interpolação $\"Olá, {nome}!\" deixa o código muito mais limpo do que concatenar vários pedaços com o sinal de +.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Decisões com if / else e Repetição com for (Página 4)",
+      "resumo_texto": "No laço for, numero começa em 1, continua enquanto numero <= 5 e numero++ soma 1 a cada volta.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Mini Projeto: Calculadora de Média (Página 5 — Figura 8)",
+      "resumo_texto": "Nunca esqueça os parênteses em (nota1 + nota2) / 2, senão a divisão é feita apenas na nota2!",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Resumo e Desafios da Aula 1",
+      "resumo_texto": "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+    }
+  ]
+}

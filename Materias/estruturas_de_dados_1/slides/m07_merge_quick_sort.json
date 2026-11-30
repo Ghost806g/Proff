@@ -1,0 +1,88 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 7 — Ordenação Recursiva em C: Merge Sort e Quick Sort",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 7 (Parte 2) — Merge Sort e Quick Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Ordenação Recursiva: Merge Sort e Quick Sort",
+      "subtitulo": "Paradigma Dividir para Conquistar, mergeSort + merge com malloc/free, particionamento por pivô e O(N log N)",
+      "notas": "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
+      "esquerda": {
+        "titulo": "Merge Sort (Intercalação)",
+        "itens": [
+          "Divide ao meio até restarem 1 elemento",
+          "Combina intercalando (merge) em ordem",
+          "Garante O(N log N) em TODOS os casos!",
+          "Estável (SIM), mas usa malloc auxiliar O(N)"
+        ]
+      },
+      "direita": {
+        "titulo": "Quick Sort (Troca e Partição)",
+        "itens": [
+          "Escolhe um Pivô e particiona o vetor",
+          "Menores à esquerda, maiores à direita do pivô",
+          "Melhor/Médio O(N log N), mas Pior Caso O(N²)",
+          "In-Place (não usa vetor extra), Instável (NÃO)"
+        ]
+      },
+      "notas": "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Função Recursiva mergeSort em C (Slide 12)",
+      "topicos": [
+        "meio = floor((inicio + fim) / 2)",
+        "Chama mergeSort para a metade esquerda e para a metade direita",
+        "Chama merge() para intercalar as duas metades já ordenadas"
+      ],
+      "codigo": "void mergeSort(int *V, int inicio, int fim) {\n    int meio;\n    if (inicio < fim) {\n        meio = (inicio + fim) / 2;\n        mergeSort(V, inicio, meio);\n        mergeSort(V, meio + 1, fim);\n        merge(V, inicio, meio, fim);\n    }\n}",
+      "linguagem": "c",
+      "notas": "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Função merge() com malloc e free em C (Slide 13)",
+      "topicos": [
+        "p1 = inicio (1ª metade) e p2 = meio + 1 (2ª metade)",
+        "Aloca vetor temporário temp com malloc(tamanho * sizeof(int))",
+        "Copia de temp de volta para V e libera com free(temp)"
+      ],
+      "codigo": "void merge(int *V, int inicio, int meio, int fim) {\n    int *temp, p1 = inicio, p2 = meio + 1;\n    int tamanho = fim - inicio + 1;\n    temp = (int *) malloc(tamanho * sizeof(int));\n    if (temp != NULL) {\n        for (int i = 0; i < tamanho; i++) {\n            if (p1 <= meio && p2 <= fim)\n                temp[i] = (V[p1] < V[p2]) ? V[p1++] : V[p2++];\n            else\n                temp[i] = (p1 <= meio) ? V[p1++] : V[p2++];\n        }\n        for (int j = 0, k = inicio; j < tamanho; j++, k++)\n            V[k] = temp[j];\n        free(temp);\n    }\n}",
+      "linguagem": "c",
+      "notas": "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!"
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
+      "topicos": [
+        "Escolhe pivo = V[inicio]",
+        "esq avança enquanto V[esq] <= pivo; dir recua enquanto V[dir] > pivo",
+        "Coloca o pivô na posição definitiva dir e ordena as duas partições"
+      ],
+      "codigo": "int particiona(int *V, int inicio, int final) {\n    int esq = inicio, dir = final, pivo = V[inicio], aux;\n    while (esq < dir) {\n        while (esq <= final && V[esq] <= pivo) esq++;\n        while (V[dir] > pivo) dir--;\n        if (esq < dir) {\n            aux = V[esq]; V[esq] = V[dir]; V[dir] = aux;\n        }\n    }\n    V[inicio] = V[dir];\n    V[dir] = pivo;\n    return dir;\n}",
+      "linguagem": "c",
+      "notas": "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!"
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)",
+      "cabecalho": ["Algoritmo", "Melhor Caso", "Médio Caso", "Pior Caso", "Estável?", "Memória Extra"],
+      "linhas": [
+        ["Bubble Sort", "O(N)", "O(N²)", "O(N²)", "SIM", "O(1)"],
+        ["Selection Sort", "O(N²)", "O(N²)", "O(N²)", "NÃO", "O(1)"],
+        ["Insertion Sort", "O(N)", "O(N²)", "O(N²)", "SIM", "O(1)"],
+        ["Merge Sort", "O(N log N)", "O(N log N)", "O(N log N)", "SIM", "O(N) — malloc"],
+        ["Quick Sort", "O(N log N)", "O(N log N)", "O(N²)", "NÃO", "O(log N) — pilha"]
+      ],
+      "notas": "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I."
+    }
+  ]
+}
+

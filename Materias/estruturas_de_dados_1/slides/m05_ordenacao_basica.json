@@ -1,0 +1,79 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 5 — Fundamentos de Ordenação, Bubble Sort e Selection Sort em C",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 5 — Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Ordenação: Bubble Sort e Selection Sort",
+      "subtitulo": "Chave de ordenação, Ordenação Interna vs Externa, Estabilidade (5a, 5b) e rastreamento em [23, 4, 67, -8, 21]",
+      "notas": "Vamos estudar os conceitos fundamentais de ordenação e os dois primeiros algoritmos em C dos slides do Prof. Luiz Guilherme."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Fundamentos e Estabilidade (Slides 2 a 9)",
+      "topicos": [
+        "Ordenar = organizar uma sequência V[0..N-1] por uma chave (V[i] <= V[i+1])",
+        "Ordenação Interna: dados cabem 100% na memória RAM principal",
+        "Ordenação Externa: arquivos gigantes em disco/SSD (não cabem na RAM)",
+        "Algoritmo Estável: preserva a ordem relativa original de chaves iguais (5a continua antes de 5b)!"
+      ],
+      "destaque": "Em [10, 5a, 3, 5b] → Estável gera [3, 5a, 5b, 10]  |  Instável pode gerar [3, 5b, 5a, 10].",
+      "notas": "Estabilidade é fundamental quando ordenamos structs (ex.: ordenar alunos por nome e depois por turma mantendo a ordem alfabética)."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Bubble Sort em C (Método da Bolha — Slides 10 a 14)",
+      "topicos": [
+        "Compara pares adjacentes V[i] e V[i+1] e troca se V[i] > V[i+1]",
+        "A cada rodada, o maior valor “borbulha” até a posição final (fim--)",
+        "Se continua == 0 (nenhuma troca), encerra cedo em O(N)!"
+      ],
+      "codigo": "void bubbleSort(int *V, int N) {\n    int i, continua, aux, fim = N;\n    do {\n        continua = 0;\n        for (i = 0; i < fim - 1; i++) {\n            if (V[i] > V[i + 1]) {\n                aux = V[i];\n                V[i] = V[i + 1];\n                V[i + 1] = aux;\n                continua = i;\n            }\n        }\n        fim--;\n    } while (continua != 0);\n}",
+      "linguagem": "c",
+      "notas": "Essa implementação com do-while(continua != 0) e fim-- é exatamente a cobrada nos slides do Prof. Luiz Guilherme."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Rastreamento do Bubble Sort em V = [23, 4, 67, -8, 21] (Slides 15 a 17)",
+      "cabecalho": ["Etapa", "Estado do Vetor V", "O que aconteceu na rodada"],
+      "linhas": [
+        ["Inicial", "[23, 4, 67, -8, 21]", "Início do do-while (fim = 5)"],
+        ["Fim da 1ª Iteração", "[4, 23, -8, 21, 67]", "Trocou (23,4), (67,-8) e (67,21) → 67 chegou ao fim!"],
+        ["Fim da 2ª Iteração", "[4, -8, 21, 23, 67]", "Trocou (23,-8) e (23,21) → 23 chegou à penúltima posição!"],
+        ["Fim da 3ª Iteração", "[-8, 4, 21, 23, 67]", "Trocou (4,-8); na 4ª rodada continua == 0 e termina!"]
+      ],
+      "nota": "Complexidade do Bubble Sort: Melhor Caso O(N) (já ordenado) | Médio e Pior Caso O(N²) | Estável: SIM.",
+      "notas": "Veja que a cada passada do laço externo, o maior valor restante flutua até a direita."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Selection Sort em C (Ordenação por Seleção — Slides 19 a 22)",
+      "topicos": [
+        "A cada passo i, procura o índice do MENOR elemento no restante do vetor (j = i+1..N-1)",
+        "Faz no máximo 1 única troca física por rodada (if (i != menor))",
+        "Desvantagem: é O(N²) em TODOS os casos e NÃO é estável!"
+      ],
+      "codigo": "void selectionSort(int *V, int N) {\n    int i, j, menor, troca;\n    for (i = 0; i < N - 1; i++) {\n        menor = i;\n        for (j = i + 1; j < N; j++) {\n            if (V[j] < V[menor])\n                menor = j;\n        }\n        if (i != menor) {\n            troca = V[i];\n            V[i] = V[menor];\n            V[menor] = troca;\n        }\n    }\n}",
+      "linguagem": "c",
+      "notas": "Mesmo que o vetor já esteja 100% ordenado, o laço interno j procura o menor até o fim, resultando sempre em O(N²)."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)",
+      "cabecalho": ["Rodada (i)", "Menor Encontrado", "Troca Realizada", "Vetor Resultante"],
+      "linhas": [
+        ["Inicial", "—", "—", "[23, 4, 67, -8, 21]"],
+        ["i = 0", "V[3] = -8", "Troca V[0] (23) ↔ V[3] (-8)", "[-8, 4, 67, 23, 21]"],
+        ["i = 1", "V[1] = 4", "Nenhuma (i == menor)", "[-8, 4, 67, 23, 21]"],
+        ["i = 2", "V[4] = 21", "Troca V[2] (67) ↔ V[4] (21)", "[-8, 4, 21, 23, 67]"],
+        ["i = 3", "V[3] = 23", "Nenhuma → Finalizado!", "[-8, 4, 21, 23, 67]"]
+      ],
+      "nota": "Ordenou todo o vetor realizando apenas 2 trocas físicas de memória!",
+      "notas": "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas."
+    }
+  ]
+}
+

@@ -1,0 +1,120 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 1 — Ponteiros, Operadores (& e *), Vetores, Structs e Swap em C",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 6 (Parte 1) — Ponteiros em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Ponteiros em C: Memória, Vetores, Structs e Swap",
+      "subtitulo": "Operadores & e *, tipagem, aritmética ptr++, matrizes com ponteiros, operador seta (->) e passagem por referência",
+      "notas": "Ponteiros são o coração da linguagem C. Vamos entender como variáveis moram na memória RAM e como manipulá-las pelo endereço."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "O que é um Ponteiro em C? (Slides 2 a 4)",
+      "topicos": [
+        "Variáveis comuns guardam valores diretos (int idade = 25;)",
+        "Ponteiros são variáveis especiais que guardam ENDEREÇOS DE MEMÓRIA (ex.: 0x7ffe00)",
+        "Permitem acessar e alterar variáveis à distância (indireção)",
+        "São a base para passagem por referência, vetores e alocação dinâmica (malloc)"
+      ],
+      "destaque": "Declaração em C:  tipo *nome_ponteiro;   (ex.: int *ptr_idade;)",
+      "notas": "Pense na memória RAM como um prédio cheio de gavetas numeradas: o ponteiro é um papel onde anotamos o número da gaveta."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Os Dois Operadores Essenciais: & vs *",
+      "esquerda": {
+        "titulo": "Operador & (Endereço de)",
+        "itens": [
+          "Retorna o endereço onde a variável mora na RAM",
+          "Ex.: ptr_idade = &idade;",
+          "Lê-se: “endereço de idade”"
+        ]
+      },
+      "direita": {
+        "titulo": "Operador * (Conteúdo de)",
+        "itens": [
+          "Na declaração (int *p): cria um ponteiro",
+          "No uso (*p = 30): acessa ou muda o valor apontado",
+          "Chamado de desreferenciação / indireção"
+        ]
+      },
+      "notas": "O & descobre o endereço; o * viaja até o endereço e mexe no valor guardado lá dentro."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Exemplo Clássico: idade e ptr_idade (Slide 6)",
+      "topicos": [
+        "ptr_idade recebe &idade",
+        "Ao fazer *ptr_idade = 30, alteramos a variável idade original!",
+        "%p imprime o endereço hexadecimal"
+      ],
+      "codigo": "#include <stdio.h>\n\nint main() {\n    int idade = 25;\n    int *ptr_idade;\n\n    ptr_idade = &idade;\n\n    printf(\"Valor de idade: %d\\n\", idade);\n    printf(\"End. de idade: %p\\n\", &idade);\n    printf(\"Valor via *ptr: %d\\n\", *ptr_idade);\n\n    *ptr_idade = 30; // Muda idade para 30!\n    printf(\"Nova idade: %d\\n\", idade);\n    return 0;\n}",
+      "linguagem": "c",
+      "notas": "Observe a linha *ptr_idade = 30: não tocamos no nome idade, mas o valor de idade na main mudou de 25 para 30."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Por que ponteiros têm tipo? Aritmética ptr++ (Slides 5 e 15)",
+      "cabecalho": ["Tipo do Ponteiro", "Tamanho (sizeof)", "O que faz ptr++", "Exemplo de Salto"],
+      "linhas": [
+        ["char *cptr", "1 byte", "Avança +1 byte na RAM", "0x1000 → 0x1001"],
+        ["int *ptr", "4 bytes", "Avança +4 bytes na RAM", "0x1000 → 0x1004"],
+        ["double *dptr", "8 bytes", "Avança +8 bytes na RAM", "0x1000 → 0x1008"]
+      ],
+      "nota": "Operações válidas: ptr + N, ptr - N, ptr++, ptr-- e ptr2 - ptr1. Não se multiplicam dois ponteiros!",
+      "notas": "O tipo do ponteiro ensina ao compilador quantos bytes pular a cada ptr++ para cair exatamente no próximo elemento."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Ponteiros e Vetores: *(ptr + i) == v[i] (Slides 7 a 12)",
+      "topicos": [
+        "O nome de um vetor em C já é o endereço do seu 1º elemento (&numeros[0])",
+        "*(ptr_num + i) é 100% equivalente a numeros[i]",
+        "Matriz 50x50 pode ser zerada com 1 único ponteiro int *p = &mat[0][0]"
+      ],
+      "codigo": "int numeros[5] = {10, 20, 30, 40, 50};\nint *ptr_num = numeros; // Aponta p/ numeros[0]\n\nprintf(\"1o: %d\\n\", *ptr_num);       // 10\nprintf(\"2o: %d\\n\", *(ptr_num + 1)); // 20\nprintf(\"3o: %d\\n\", *(ptr_num + 2)); // 30\n\n// Percorrendo com ptr_num++\nfor (int i = 0; i < 5; i++) {\n    printf(\"%d \", *ptr_num);\n    ptr_num++; // Salta +4 bytes\n}",
+      "linguagem": "c",
+      "notas": "Como o vetor ocupa blocos vizinhos na RAM, somar 1 ao ponteiro salta exatamente 4 bytes para o próximo int."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Ponteiros para Structs (->) e **pp_x (Slides 14 e 17)",
+      "topicos": [
+        "Operador seta (->) acessa campos de uma struct via ponteiro",
+        "ptr_aluno->matricula equivale a (*ptr_aluno).matricula",
+        "int **pp_x guarda o endereço de outro ponteiro (&p_x)"
+      ],
+      "codigo": "struct Aluno {\n    char nome[50];\n    int matricula;\n};\n\nstruct Aluno joao = {\"Joao Silva\", 12345};\nstruct Aluno *ptr_aluno = &joao;\n\n// Operador seta (->)\nptr_aluno->matricula = 54321;\n\n// Ponteiro para Ponteiro (**pp_x)\nint x = 10;\nint *p_x = &x;\nint **pp_x = &p_x;\nprintf(\"Valor via **pp_x: %d\\n\", **pp_x); // 10",
+      "linguagem": "c",
+      "notas": "Em C usamos ponto (joao.matricula) quando temos a struct, e seta (ptr_aluno->matricula) quando temos um ponteiro para a struct."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Passagem por Valor vs Referência: Swap (Slides 21 a 23)",
+      "topicos": [
+        "swap_errado(x, y): troca apenas cópias locais a e b; x e y não mudam!",
+        "swap_correto(&x, &y): recebe int *a e int *b e troca os valores reais via *a e *b"
+      ],
+      "codigo": "void swap_errado(int a, int b) {\n    int temp = a;\n    a = b;\n    b = temp; // Só altera cópias locais!\n}\n\nvoid swap_correto(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp; // Altera x e y na main!\n}\n\n// Na main():\nint x = 10, y = 20;\nswap_correto(&x, &y); // Agora x=20 e y=10!",
+      "linguagem": "c",
+      "notas": "Essa comparação entre swap_errado e swap_correto é questão clássica de prova: lembre de passar &x e &y e usar *a e *b."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula — Ponteiros em C",
+      "topicos": [
+        "&variavel devolve o endereço na RAM; *ponteiro acessa o valor apontado",
+        "ptr++ avança sizeof(tipo) bytes (1 em char*, 4 em int*, 8 em double*)",
+        "O nome de um vetor aponta para v[0], e *(v + i) equivale a v[i]",
+        "Em ponteiros para structs usamos o operador seta: ptr->campo",
+        "Para uma função alterar variáveis da main, passe &var e receba int *ptr"
+      ],
+      "notas": "Domine esses 5 pontos antes de avançar para Alocação Dinâmica com malloc e free."
+    }
+  ]
+}
+

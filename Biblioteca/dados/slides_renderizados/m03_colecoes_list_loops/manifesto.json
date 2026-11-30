@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m03_colecoes_list_loops",
+  "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Faça o Programa Repetir e Guardar Dados",
+      "resumo_texto": "Nesta aula vamos aprender a guardar listas dinâmicas de dados na memória com List<T> e repetir ações com foreach e while.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Uma Lista Guarda Vários Valores do Mesmo Tipo (Slide 3)",
+      "resumo_texto": "Para usar List<T>, importamos o namespace System.Collections.Generic.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Os Índices Começam em Zero — Não em Um! (Slides 4 e 12)",
+      "resumo_texto": "Acessar uma posição que não existe (como cores[10]) provoca erro. Sempre confira se o índice está entre 0 e Count - 1!",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "foreach Visita Cada Item e while Repete com Condição (Slides 5 e 6)",
+      "resumo_texto": "Se a variável da condição do while nunca for atualizada dentro do bloco, o programa entra em loop infinito.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Resumo da Aula 2 (Parte 1) — List<T> e Repetição",
+      "resumo_texto": "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+/* Tema Acadêmico ProjetoProfessor para a extensão VS Code Markdown PDF */
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #0f172a;
+}
+
+h1 {
+  color: #064e3b;
+  border-bottom: 3px solid #10b981;
+  padding-bottom: 6px;
+  margin-top: 18px;
+  font-size: 18pt;
+}
+
+h2 {
+  color: #0f172a;
+  border-left: 5px solid #c0161d;
+  padding-left: 10px;
+  margin-top: 18px;
+  font-size: 13.5pt;
+}
+
+h3 {
+  color: #1e293b;
+  margin-top: 14px;
+  font-size: 11.5pt;
+}
+
+blockquote {
+  background: #f0fdf4;
+  border-left: 4px solid #10b981;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #064e3b;
+  margin: 12px 0;
+}
+
+pre, code.hljs {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-radius: 8px;
+  padding: 12px 14px !important;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  page-break-inside: avoid;
+}
+
+code {
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+}
+
+pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 9.8pt;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #064e3b;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #064e3b;
+}
+
+td {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+}
+
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+

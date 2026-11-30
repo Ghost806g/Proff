@@ -1,0 +1,312 @@
+id: redes_de_computadores_1
+codigo: RC1
+nome: "Redes de Computadores 1"
+descricao: "Arquiteturas OSI e TCP/IP, Aplicação (HTTP/DNS), Transporte (TCP/UDP), Aula 5 (Endereçamento IPv4, Máscara, Gateway, Classes e CIDR /23) e Aula 6 (Guia Visual de Sub-redes Classes B e C)."
+icone: network
+cor: "#38bdf8"
+
+fontes_biblioteca:
+  github_repos:
+    - alex/what-happens-when
+    - donnemartin/system-design-primer
+    - jwasham/coding-interview-university
+    - EbookFoundation/free-programming-books
+  wikipedia_topicos:
+    - Rede de computadores
+    - Modelo OSI
+    - TCP/IP
+    - Hypertext Transfer Protocol
+    - Domain Name System
+    - Transmission Control Protocol
+    - User Datagram Protocol
+    - Protocolo de Internet
+    - Sub-rede
+    - Classless Inter-Domain Routing
+  kiwix_keywords:
+    - rede de computadores
+    - modelo osi
+    - tcp ip
+    - http
+    - dns
+    - tcp
+    - udp
+    - endereco ip
+    - sub-rede
+    - cidr
+    - ethernet
+
+modulos:
+  - id: m01_introducao_redes
+    ordem: 1
+    titulo: "Fundamentos, Comutação de Pacotes e Atrasos"
+    resumo: "Como a Internet divide dados em pacotes e quais fatores compõem o atraso ponta a ponta (transmissão, propagação, fila e processamento)."
+    objetivos:
+      - "Comparar comutação de circuitos e comutação de pacotes"
+      - "Calcular atraso de transmissão (L / R) e atraso de propagação (d / s)"
+      - "Diferenciar largura de banda (bps) e latência (ms)"
+    topicos:
+      - "Comutação de Pacotes vs Circuitos"
+      - "Atraso de Transmissão (L/R) e Propagação (d/s)"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m01_introducao_redes.md
+    diagrama_padrao: |
+      flowchart LR
+        H1["Host Origem"] -->|Transmissao L/R| R1["Roteador 1 (Fila)"]
+        R1 -->|Propagacao d/s| R2["Roteador 2 (Fila)"]
+        R2 --> H2["Host Destino"]
+    exemplo_codigo: |
+      def atraso_total_ms(tamanho_bytes: int, taxa_mbps: float, distancia_km: float) -> float:
+          bits = tamanho_bytes * 8
+          taxa_bps = taxa_mbps * 1_000_000
+          d_trans = bits / taxa_bps
+          d_prop = (distancia_km * 1000) / 2e8
+          return (d_trans + d_prop) * 1000
+    quiz_inicial:
+      pergunta: "O que determina o atraso de transmissão (d_trans) de um pacote de L bits em um enlace de taxa R bps?"
+      alternativas:
+        - "A distância física dividida pela velocidade da luz"
+        - "O tamanho do pacote L dividido pela taxa de transmissão R (L / R)"
+        - "O número de portas do switch multiplicado por L"
+        - "Apenas o tamanho da tabela ARP"
+      correta_indice: 1
+      explicacao: "O atraso de transmissão é o tempo necessário para empurrar todos os L bits do pacote para dentro do enlace: d_trans = L / R."
+
+  - id: m02_osi_tcpip
+    ordem: 2
+    titulo: "Modelo OSI, Pilha TCP/IP e Encapsulamento"
+    resumo: "Divisão em camadas, mapeamento TCP/IP para o Modelo OSI e encapsulamento de PDUs (Mensagem -> Segmento -> Pacote -> Quadro -> Bits)."
+    objetivos:
+      - "Listar as 7 camadas do Modelo OSI e as camadas da pilha TCP/IP"
+      - "Rastrear o processo de encapsulamento (Dados -> Segmento -> Datagrama -> Quadro)"
+      - "Identificar onde operam Switches (L2) e Roteadores (L3)"
+    topicos:
+      - "Modelo OSI (7 Camadas) vs Pilha TCP/IP"
+      - "Encapsulamento e PDUs"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m02_osi_tcpip.md
+    diagrama_padrao: |
+      flowchart TD
+        A["Aplicacao: Dados (HTTP/DNS)"] --> T["Transporte: Segmento (Cabecalho TCP + Dados)"]
+        T --> R["Rede: Pacote/Datagrama (Cabecalho IP + Segmento)"]
+        R --> E["Enlace: Quadro (Cabecalho MAC + Pacote + FCS)"]
+        E --> F["Fisica: Bits no meio fisico"]
+    exemplo_codigo: |
+      def encapsular_mensagem(mensagem: str) -> dict[str, str]:
+          dados = mensagem
+          segmento = f"[TCP src=51234 dst=80] | {dados}"
+          pacote = f"[IP src=192.168.1.10 dst=93.184.216.34] | {segmento}"
+          quadro = f"[ETH src=AA:BB:CC:11:22:33 dst=00:11:22:33:44:55] | {pacote} | [FCS]"
+          return {"aplicacao": dados, "transporte": segmento, "rede": pacote, "enlace": quadro}
+    quiz_inicial:
+      pergunta: "Qual é o nome da PDU (Unidade de Dados de Protocolo) na camada de Enlace de Dados (Camada 2)?"
+      alternativas:
+        - "Segmento"
+        - "Datagrama"
+        - "Quadro (Frame)"
+        - "Socket"
+      correta_indice: 2
+      explicacao: "Na pilha TCP/IP: Aplicação gera Mensagem/Dados, Transporte gera Segmento, Rede gera Pacote/Datagrama IP e Enlace gera Quadro (Frame)."
+
+  - id: m03_camada_aplicacao
+    ordem: 3
+    titulo: "Camada de Aplicação: HTTP, HTTPS e DNS"
+    resumo: "Como navegador e servidor conversam via HTTP, resolução hierárquica de nomes no DNS (Raiz, TLD, Autoritativo) e arquitetura Cliente-Servidor."
+    objetivos:
+      - "Entender a hierarquia DNS (Raiz, TLD, Autoritativo e Resolver local)"
+      - "Ler requisições e respostas HTTP (métodos, cabeçalhos e códigos de status)"
+      - "Diferenciar HTTP persistente vs não persistente e o papel do TLS no HTTPS"
+    topicos:
+      - "Resolução de Nomes DNS (Porta 53/UDP)"
+      - "Protocolo HTTP e Códigos de Status"
+    linguagem_codigo: http
+    arquivo_conteudo: conteudos/m03_camada_aplicacao.md
+    diagrama_padrao: |
+      sequenceDiagram
+        participant C as "Cliente (Navegador)"
+        participant D as "Servidor DNS"
+        participant S as "Servidor Web (HTTP)"
+        C->>D: "Qual o IP de exemplo.com?"
+        D-->>C: "93.184.216.34 (Registro A)"
+        C->>S: "GET /index.html HTTP/1.1"
+        S-->>C: "HTTP/1.1 200 OK (HTML)"
+    exemplo_codigo: |
+      GET /api/materias HTTP/1.1
+      Host: localhost:8000
+      Accept: application/json
+      User-Agent: ProjetoProfessor/0.1
+
+      --- Resposta do Servidor ---
+      HTTP/1.1 200 OK
+      Content-Type: application/json
+    quiz_inicial:
+      pergunta: "Qual é a principal função do protocolo DNS na Internet?"
+      alternativas:
+        - "Criptografar pacotes na camada física"
+        - "Traduzir nomes de domínio legíveis (ex: wikipedia.org) em endereços IP"
+        - "Garantir entrega ordenada de bytes entre dois processos"
+        - "Atribuir endereços MAC às placas de rede"
+      correta_indice: 1
+      explicacao: "O DNS (Domain Name System) funciona como uma agenda distribuída que mapeia nomes de domínio amigáveis para endereços IP roteáveis."
+
+  - id: m04_camada_transporte
+    ordem: 4
+    titulo: "Camada de Transporte: TCP vs UDP e 3-Way Handshake"
+    resumo: "Multiplexação por portas, estabelecimento de conexão TCP em 3 vias (SYN, SYN-ACK, ACK), controle de fluxo e quando preferir UDP."
+    objetivos:
+      - "Diferenciar processos usando número de porta (multiplexação/demultiplexação)"
+      - "Explicar o Three-Way Handshake (SYN, SYN-ACK, ACK) do TCP"
+      - "Comparar confiabilidade do TCP contra baixa latência do UDP"
+    topicos:
+      - "TCP Confiável e 3-Way Handshake"
+      - "UDP Sem Conexão e Portas"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m04_camada_transporte.md
+    diagrama_padrao: |
+      sequenceDiagram
+        participant A as "Cliente"
+        participant B as "Servidor"
+        A->>B: "SYN (seq=100)"
+        B-->>A: "SYN-ACK (seq=300, ack=101)"
+        A->>B: "ACK (ack=301)"
+        Note over A,B: "Conexao TCP estabelecida!"
+    exemplo_codigo: |
+      import socket
+
+      def testar_conexao_tcp(host: str, porta: int) -> bool:
+          with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+              sock.settimeout(2.0)
+              return sock.connect_ex((host, porta)) == 0
+    quiz_inicial:
+      pergunta: "Qual sequência de flags estabelece uma conexão TCP (Three-Way Handshake)?"
+      alternativas:
+        - "GET -> 200 OK -> ACK"
+        - "SYN -> SYN-ACK -> ACK"
+        - "FIN -> ACK -> RST"
+        - "ARP -> SYN -> DNS"
+      correta_indice: 1
+      explicacao: "O cliente envia SYN, o servidor responde confirmando e sincronizando com SYN-ACK, e o cliente conclui enviando ACK."
+
+  - id: m05_camada_rede_ip
+    ordem: 5
+    titulo: "Aula 5: Endereçamento IPv4, Máscara, Gateway, Classes A–E e CIDR (/24 vs /23)"
+    resumo: "IPv4 de 32 bits (2^32 = 4,3 bi), octetos (0–255), Network ID vs Host ID, Máscara como gabarito, Gateway (8.8.8.8), Roteador (Financeiro/Vendas), Classes A–E e Super-rede /23 (510 hosts)."
+    objetivos:
+      - "Converter octetos entre binário e decimal usando os pesos 128, 64, 32, 16, 8, 4, 2, 1"
+      - "Separar Network ID e Host ID pela máscara e explicar como o PC decide entre entrega direta na LAN ou envio ao Gateway Padrão"
+      - "Diferenciar Classes A, B, C, D (Multicast) e E, faixas privadas, Multihomed e o ganho do CIDR /23 (255.255.254.0 = 510 hosts) sobre /24"
+    topicos:
+      - "IPv4 32 bits, Octetos, Network ID vs Host ID e Máscara"
+      - "Gateway Padrão (8.8.8.8), Roteadores e Classes A–E / Multicast / Multihomed"
+      - "CIDR: Comparativo /24 (254 hosts) vs /23 (255.255.254.0 = 510 hosts)"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m05_camada_rede_ip.md
+    diagrama_padrao: |
+      flowchart LR
+        PC["PC Financeiro: 192.168.1.5 /24"] -->|"Destino 192.168.2.10 esta fora da mascara"| GW["Gateway / Roteador (192.168.1.1 | 192.168.2.1)"]
+        GW -->|"Tabela de Roteamento encaminha"| PCV["PC Vendas: 192.168.2.10 /24"]
+        GW -->|"Saida para Internet"| G["Google DNS: 8.8.8.8"]
+    exemplo_codigo: |
+      import ipaddress
+
+      # Comparando Rede /24 (254 hosts) vs Super-rede /23 (255.255.254.0 -> 510 hosts)
+      for cidr in ("192.168.1.1/24", "192.168.1.1/23"):
+          rede = ipaddress.ip_network(cidr, strict=False)
+          print(f"CIDR: {rede} | Mascara: {rede.netmask}")
+          print(f"  ID da Rede: {rede.network_address} | Broadcast: {rede.broadcast_address}")
+          print(f"  Hosts utilizaveis: {rede.num_addresses - 2} (de {rede.network_address + 1} ate {rede.broadcast_address - 1})\n")
+    quiz_inicial:
+      pergunta: "Segundo os slides 35 a 40 da Aula 5 (Prof. Luiz Guilherme / MULTIVIX), o que acontece quando aplicamos a máscara `255.255.254.0` (`/23`) ao IP `192.168.1.1`?"
+      alternativas:
+        - "A rede fica menor, permitindo apenas 126 dispositivos"
+        - "A máscara empresta 1 bit da rede para o host (23 bits de rede e 9 de host), unindo 192.168.0.0/24 e 192.168.1.0/24 em uma única rede lógica com 510 hosts (2^9 - 2) e Broadcast 192.168.1.255"
+        - "O endereço passa a ser da Classe D (Multicast)"
+        - "Os computadores 192.168.0.50 e 192.168.1.100 continuam precisando de um roteador para conversar"
+      correta_indice: 1
+      explicacao: "Em `255.255.254.0` (`/23`), sobram 9 bits para host (`2^9 - 2 = 510` hosts), unindo `192.168.0.0` a `192.168.1.255` em um único condomínio onde `192.168.0.50` fala direto com `192.168.1.100` sem roteador."
+
+  - id: m06_subredes_guia
+    ordem: 6
+    titulo: "Aula 6: Guia Visual de Sub-redes IPv4 (O Salto, Classes B e C e As 3 Regras de Ouro)"
+    resumo: "Método dos 6 Passos, Fórmula Mágica do Salto (256 - Octeto Misto), tabelas de sub-redes Classe C (/26) e Classe B (172.16.40.30 / 255.255.192.0) e As 3 Regras de Ouro."
+    objetivos:
+      - "Aplicar o Método dos 6 Passos e a Fórmula do Salto (256 - Octeto Misto) para achar Rede, Hosts e Broadcast"
+      - "Resolver sub-redes Classe C (/26 = salto 64, 4 sub-redes de 62 hosts) e Classe B no 3º octeto (172.16.40.30 / 255.255.192.0 -> Broadcast 172.16.63.255)"
+      - "Dominar As 3 Regras de Ouro do Roteamento: Não existe Sub-rede Ímpar, Não existe Broadcast Par e Os 2 Intocáveis"
+    topicos:
+      - "Fórmula do Salto (256 - Octeto Misto) e Tabela /24 a /30"
+      - "Tabelas de Sub-rede Classe C (192.168.0.20/26) e Classe B (172.16.40.30 /18)"
+      - "As 3 Regras de Ouro (Rede Par, Broadcast Ímpar e Os 2 Intocáveis)"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m06_subredes_guia.md
+    diagrama_padrao: |
+      flowchart LR
+        P1["1. Mascara Decimal (/26 -> 255.255.255.192)"] --> P2["2. Octeto Misto (192)"]
+        P2 --> P3["3. O Salto: 256 - 192 = 64"]
+        P3 --> P4["4. Redes: .0, .64, .128, .192 (Sempre PAR)"]
+        P4 --> P5["5. Broadcast: Prox. Rede - 1 (.63, .127, .191, .255 - Sempre IMPAR)"]
+        P5 --> P6["6. Hosts Validos: Rede + 1 ate Broadcast - 1 (62 hosts)"]
+    exemplo_codigo: |
+      def diagnosticar_subrede_classe_c(ultimo_octeto_mascara: int, ip_host: int) -> dict[str, object]:
+          salto = 256 - ultimo_octeto_mascara
+          total_subredes = 256 // salto
+          hosts_validos = salto - 2
+          inicio_rede = (ip_host // salto) * salto
+          broadcast = inicio_rede + salto - 1
+          return {
+              "salto": salto,
+              "sub_redes_criadas": total_subredes,
+              "hosts_validos_por_subrede": hosts_validos,
+              "rede": f".{inicio_rede}",
+              "faixa_util": f".{inicio_rede + 1} ate .{broadcast - 1}",
+              "broadcast": f".{broadcast}",
+          }
+
+      print("192.168.0.20/26:", diagnosticar_subrede_classe_c(192, 20))
+    quiz_inicial:
+      pergunta: "No Desafio 2 da Aula 6 (Slides 21–22), analisando o IP `172.16.40.30` com a máscara `255.255.192.0`, qual é o endereço de Broadcast exato dessa sub-rede?"
+      alternativas:
+        - "172.16.255.255"
+        - "172.16.127.255"
+        - "172.16.63.255"
+        - "172.16.40.255"
+      correta_indice: 2
+      explicacao: "O octeto misto é o 3º octeto (`192`), gerando Salto = `256 - 192 = 64` no 3º octeto. O valor `40` cai no 1º bloco (`0` a `63`), cuja próxima rede é `172.16.64.0`. Logo, o Broadcast (`Próxima Rede - 1`) é `172.16.63.255`!"
+
+  - id: m07_camada_enlace
+    ordem: 7
+    titulo: "Camada de Enlace: MAC, ARP, Switches e Ethernet"
+    resumo: "Como os quadros trafegam no enlace local usando endereços físicos MAC de 48 bits, resolução ARP (Broadcast Request / Unicast Reply) e switches L2."
+    objetivos:
+      - "Diferenciar endereço físico MAC (camada 2) de endereço lógico IP (camada 3)"
+      - "Explicar como o protocolo ARP descobre o MAC correspondente a um IP na LAN"
+      - "Entender o autoaprendizado da tabela MAC de um Switch Ethernet"
+    topicos:
+      - "Endereçamento MAC (48 bits) e Quadro Ethernet"
+      - "Protocolo ARP e Autoaprendizado de Switches L2"
+    linguagem_codigo: python
+    arquivo_conteudo: conteudos/m07_camada_enlace.md
+    diagrama_padrao: |
+      sequenceDiagram
+        participant H1 as "Host A (192.168.1.10)"
+        participant SW as "Switch L2 (Broadcast LAN)"
+        participant H2 as "Host B (192.168.1.20)"
+        H1->>SW: "ARP Request (Broadcast FF:FF:FF:FF:FF:FF): Quem tem 192.168.1.20?"
+        SW->>H2: "Encaminha para todas as portas"
+        H2-->>H1: "ARP Reply (Unicast): Sou eu, meu MAC e BB:BB:BB:20:20:20"
+    exemplo_codigo: |
+      tabela_arp = {
+          "192.168.1.1": "00:1A:2B:3C:4D:01",
+          "192.168.1.20": "BB:BB:BB:20:20:20",
+      }
+
+      def resolver_mac(ip_destino: str) -> str:
+          return tabela_arp.get(ip_destino, "ENVIAR ARP REQUEST (FF:FF:FF:FF:FF:FF)")
+    quiz_inicial:
+      pergunta: "Qual é o objetivo do protocolo ARP em uma rede local Ethernet?"
+      alternativas:
+        - "Traduzir um endereço IP conhecido no endereço MAC correspondente na LAN"
+        - "Converter nomes DNS em endereços IPv6"
+        - "Criptografar quadros Wi-Fi"
+        - "Dividir uma rede /16 em sub-redes /24"
+      correta_indice: 0
+      explicacao: "O ARP (Address Resolution Protocol) mapeia um IP da mesma rede local para o endereço físico MAC de 48 bits necessário para montar o quadro Ethernet."

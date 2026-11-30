@@ -1,0 +1,36 @@
+# Ambientes e caches Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Variaveis de ambiente locais
+.env
+
+# Frontend / Node
+VisualDoProfessor/node_modules/
+VisualDoProfessor/dist/
+VisualDoProfessor/.vite/
+
+# Bancos de dados locais, arquivos ZIM e memoria do usuario
+Biblioteca/dados/*.db
+Biblioteca/dados/*.db-shm
+Biblioteca/dados/*.db-wal
+Biblioteca/dados/kiwix/*.zim
+Biblioteca/dados/kiwix/*.exe
+Biblioteca/dados/kiwix/*.dll
+Cerebro/memoria/*.db
+Cerebro/memoria/*.db-shm
+Cerebro/memoria/*.db-wal
+Cerebro/memoria/config_usuario.json
+Cerebro/memoria/.runner_c/
+Cerebro/memoria/.runner_csharp/
+
+# Tauri / Rust build artifacts
+VisualDoProfessor/src-tauri/target/
+
+# Logs temporarios
+*.log
+

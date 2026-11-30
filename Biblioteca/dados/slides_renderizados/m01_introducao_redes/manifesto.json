@@ -1,0 +1,54 @@
+{
+  "modulo_id": "m01_introducao_redes",
+  "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Fundamentos, Comutação de Pacotes e Atrasos",
+      "resumo_texto": "Bem-vindos a Redes de Computadores I! Vamos começar entendendo como dados viajam em pacotes e de onde vem a latência.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Comutação de Circuitos vs Comutação de Pacotes",
+      "resumo_texto": "A Internet usa comutação de pacotes porque aproveita muito melhor a largura de banda disponível.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "As 4 Componentes do Atraso Nodal (Latência)",
+      "resumo_texto": "Nunca confunda Transmissão (L/R, depende da velocidade em Mbps) com Propagação (d/s, depende da distância em km).",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Resumo da Aula 1",
+      "resumo_texto": "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+    }
+  ]
+}

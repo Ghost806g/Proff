@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Superfície da Lousa da Sala de Aula */
+.lousa-superficie {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.06), transparent 40%),
+    linear-gradient(160deg, #0c1f1a 0%, #091714 55%, #071210 100%);
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.45),
+    0 20px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+.lousa-moldura {
+  border: 3px solid #5a3e28;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 180, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Animações suaves do Avatar do Professor */
+@keyframes respirar {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes piscar {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes falar {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes escreverGiz {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: translate(4px, -3px) rotate(-6deg);
+  }
+  66% {
+    transform: translate(-2px, 2px) rotate(4deg);
+  }
+}
+
+@keyframes celebrarPulo {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.03);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
+.anim-respirar {
+  animation: respirar 3.6s ease-in-out infinite;
+}
+
+.anim-piscar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: piscar 4.5s ease-in-out infinite;
+}
+
+.anim-falar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: falar 0.36s ease-in-out infinite;
+}
+
+.anim-escrever {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: escreverGiz 0.9s ease-in-out infinite;
+}
+
+.anim-celebrar {
+  animation: celebrarPulo 0.9s ease-in-out infinite;
+}
+
+/* Estilização do Markdown dentro da Lousa (Espaçamento Amplo e Legibilidade Acadêmica) */
+.lousa-markdown h1,
+.lousa-markdown h2,
+.lousa-markdown h3 {
+  color: #a7f3d0;
+  font-weight: 700;
+  margin-top: 1.35rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+
+.lousa-markdown h1 {
+  font-size: 1.5rem;
+  border-bottom: 1px dashed rgba(167, 243, 208, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.lousa-markdown h2 {
+  font-size: 1.28rem;
+  background: rgba(16, 185, 129, 0.09);
+  border-left: 4px solid #34d399;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.45rem;
+}
+
+.lousa-markdown h3 {
+  font-size: 1.1rem;
+  color: #fde68a;
+  margin-top: 1.15rem;
+}
+
+.lousa-markdown p {
+  margin-bottom: 0.95rem;
+  line-height: 1.8;
+  color: #e2e8f0;
+}
+
+.lousa-markdown ul,
+.lousa-markdown ol {
+  margin-left: 1.45rem;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+.lousa-markdown ul {
+  list-style-type: disc;
+}
+
+.lousa-markdown ol {
+  list-style-type: decimal;
+}
+
+.lousa-markdown li {
+  margin-bottom: 0.45rem;
+  line-height: 1.75;
+}
+
+.lousa-markdown code {
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #6ee7b7;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.38rem;
+  font-size: 0.88em;
+}
+
+.lousa-markdown pre {
+  background-color: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  line-height: 1.65;
+}
+
+.lousa-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+}
+
+.lousa-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0;
+  font-size: 0.94rem;
+}
+
+.lousa-markdown th,
+.lousa-markdown td {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 0.7rem 0.95rem;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.lousa-markdown th {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+  font-weight: 700;
+}
+
+.lousa-markdown strong {
+  color: #fef08a;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+

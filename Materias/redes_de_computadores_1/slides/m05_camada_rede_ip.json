@@ -1,0 +1,200 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 5 — Endereçamento IPv4, Máscara, Gateway e CIDR",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 5 — Endereçamento IP e Roteamento",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 5",
+      "titulo": "Endereçamento IPv4 e Roteamento",
+      "subtitulo": "32 bits, octetos, máscara de sub-rede, gateway padrão, classes A–E e CIDR (/24 vs /23)",
+      "notas": "Hoje vamos entender como cada dispositivo ganha um endereço único na rede e como o computador decide se fala direto com o vizinho ou se manda o pacote para o roteador."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "O que é um endereço IPv4?",
+      "topicos": [
+        "Endereço único de cada dispositivo na rede, coordenado globalmente pela ICANN",
+        "É um número inteiro de 32 bits: 32 “chaves” ligadas (1) ou desligadas (0)",
+        "Total de combinações: 2³² ≈ 4,3 bilhões de endereços",
+        "Escrito em notação decimal-ponto: 4 octetos de 8 bits separados por ponto"
+      ],
+      "destaque": "Cada octeto vai de 0 (00000000) até 255 (11111111).",
+      "notas": "Ninguém escreve 32 zeros e uns seguidos. Por isso quebramos em 4 pedaços de 8 bits, os octetos, e escrevemos cada um em decimal."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Pesos dos bits em um octeto",
+      "cabecalho": ["Bit", "7", "6", "5", "4", "3", "2", "1", "0"],
+      "linhas": [
+        ["Peso", "128", "64", "32", "16", "8", "4", "2", "1"],
+        ["192", "1", "1", "0", "0", "0", "0", "0", "0"],
+        ["168", "1", "0", "1", "0", "1", "0", "0", "0"],
+        ["10", "0", "0", "0", "0", "1", "0", "1", "0"]
+      ],
+      "nota": "192 = 128 + 64   ·   168 = 128 + 32 + 8   ·   10 = 8 + 2",
+      "notas": "Para converter, some os pesos das posições que estão com 1. Este é o truque que usaremos o tempo todo em sub-redes."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Exemplos de conversão (Slides 6 e 9)",
+      "topicos": [
+        "Cada octeto é convertido de forma independente",
+        "Some os pesos 128, 64, 32, 16, 8, 4, 2, 1 que estiverem ligados"
+      ],
+      "codigo": "192.168.1.1\n  192 = 128+64       -> 11000000\n  168 = 128+32+8     -> 10101000\n    1                -> 00000001\n    1                -> 00000001\n\n217.114.22.150\n  217 = 128+64+16+8+1 -> 11011001\n  114 = 64+32+16+2    -> 01110010\n   22 = 16+4+2        -> 00010110\n  150 = 128+16+4+2    -> 10010110",
+      "linguagem": "text",
+      "notas": "Repare que 217 usa os pesos 128, 64, 16, 8 e 1. Pratique com outros números até ficar automático."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "As duas partes de todo endereço IP",
+      "esquerda": {
+        "titulo": "Network ID (Rede)",
+        "itens": [
+          "Identifica a rede",
+          "Igual para todos os dispositivos da mesma LAN",
+          "Analogia: o nome da rua / CEP"
+        ]
+      },
+      "direita": {
+        "titulo": "Host ID (Dispositivo)",
+        "itens": [
+          "Identifica um dispositivo dentro da rede",
+          "PC, celular, impressora…",
+          "Analogia: o número da casa"
+        ]
+      },
+      "notas": "Quem decide onde termina a rede e começa o host é a máscara de sub-rede, que veremos a seguir."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Máscara de sub-rede: o “gabarito”",
+      "topicos": [
+        "Também tem 32 bits e é configurada junto com o IP (manual ou via DHCP)",
+        "Bits 1 (octeto 255) travam a parte de REDE",
+        "Bits 0 (octeto 0) liberam a parte de HOST",
+        "Exemplo: 192.168.1.10 com máscara 255.255.255.0 → rede 192.168.1, host 10"
+      ],
+      "destaque": "Sem a máscara o computador não sabe quem é “vizinho” (mesma rede) e quem está fora.",
+      "notas": "Pense na máscara como um estêncil colocado em cima do IP: o que fica coberto pelo 255 é rede; o que fica embaixo do 0 é host."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Aplicando a máscara octeto a octeto",
+      "cabecalho": ["Octeto", "IP", "Máscara", "Resultado"],
+      "linhas": [
+        ["1º", "192", "255", "Rede"],
+        ["2º", "168", "255", "Rede"],
+        ["3º", "1", "255", "Rede → 192.168.1"],
+        ["4º", "10", "0", "Host (1 a 254)"]
+      ],
+      "nota": "IP 192.168.1.10  ·  Máscara 255.255.255.0  ·  Rede 192.168.1.0",
+      "notas": "No quarto octeto a máscara é zero, então ali podemos numerar as máquinas de 1 a 254."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Gateway padrão (Slides 14 e 15)",
+      "topicos": [
+        "É o IP do roteador da sua rede local: a “porta de saída”",
+        "PC 192.168.1.10 /24 quer acessar o DNS do Google 8.8.8.8",
+        "A máscara mostra que 8.8.8.8 NÃO pertence à rede 192.168.1.0",
+        "O PC entrega o pacote ao gateway 192.168.1.1, que encaminha para a Internet"
+      ],
+      "destaque": "Mesma rede → envia direto pela LAN.  Outra rede → envia ao gateway.",
+      "notas": "Essa é a decisão mais importante que o computador toma antes de mandar qualquer pacote."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Roteador ligando Financeiro e Vendas (Slide 18)",
+      "esquerda": {
+        "titulo": "Rede A — Financeiro",
+        "itens": [
+          "192.168.1.0 / 255.255.255.0",
+          "Gateway: 192.168.1.1",
+          "PC de origem: 192.168.1.5"
+        ]
+      },
+      "direita": {
+        "titulo": "Rede B — Vendas",
+        "itens": [
+          "192.168.2.0 / 255.255.255.0",
+          "Gateway: 192.168.2.1",
+          "PC de destino: 192.168.2.10"
+        ]
+      },
+      "notas": "O PC do Financeiro vê que o destino é de outra rede e manda para 192.168.1.1. O roteador consulta a tabela de roteamento e entrega pela interface 192.168.2.1."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Classes de endereços IP (Slides 19 a 21)",
+      "cabecalho": ["Classe", "1º octeto", "Máscara", "Uso", "Faixa privada"],
+      "linhas": [
+        ["A", "0 – 127", "255.0.0.0 (/8)", "Redes gigantes", "10.0.0.0 – 10.255.255.255"],
+        ["B", "128 – 191", "255.255.0.0 (/16)", "Redes médias", "172.16.0.0 – 172.31.255.255"],
+        ["C", "192 – 223", "255.255.255.0 (/24)", "Redes pequenas", "192.168.0.0 – 192.168.255.255"],
+        ["D", "224 – 239", "—", "Multicast", "—"],
+        ["E", "240 – 255", "—", "Experimental", "—"]
+      ],
+      "notas": "A classe é descoberta só olhando o primeiro octeto. As faixas privadas são usadas dentro das empresas e casas, atrás do NAT."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Tipos de envio (Slides 22 a 24)",
+      "topicos": [
+        "Unicast: um para um (PC1 → PC2)",
+        "Broadcast: um para todos da sub-rede (ex.: ARP para 192.168.1.255)",
+        "Multicast (Classe D): um para um grupo inscrito — IPTV, jogos, roteamento",
+        "Multihomed: equipamento com várias placas em redes diferentes (redundância)"
+      ],
+      "notas": "Guarde bem o broadcast: ele é sempre o último endereço da sub-rede e não pode ser dado a nenhum computador."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Por que as classes ficaram obsoletas?",
+      "topicos": [
+        "O sistema era rígido e desperdiçava endereços",
+        "Empresa com 500 máquinas não cabia na Classe C (254 hosts)",
+        "Recebia uma Classe B (65.534 hosts) e desperdiçava mais de 65 mil IPs",
+        "Solução: CIDR — o tamanho da rede é definido bit a bit com /prefixo"
+      ],
+      "destaque": "O /prefixo é a quantidade de bits 1 na máscara: /24 = 255.255.255.0",
+      "notas": "CIDR quer dizer Classless Inter-Domain Routing: roteamento sem classes."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Rede /24 vs Super-rede /23 (Slide 39)",
+      "cabecalho": ["Característica", "/24", "/23"],
+      "linhas": [
+        ["Máscara", "255.255.255.0", "255.255.254.0"],
+        ["Bits de rede", "24", "23 (8 + 8 + 7)"],
+        ["Bits de host", "8", "9"],
+        ["Hosts utilizáveis", "2⁸ − 2 = 254", "2⁹ − 2 = 510"],
+        ["Faixa", "192.168.1.0 – .1.255", "192.168.0.0 – 192.168.1.255"]
+      ],
+      "nota": "Na /23 “emprestamos” 1 bit da rede para o host: duas ruas viram um condomínio de 510 casas.",
+      "notas": "Na super-rede /23, o 192.168.0.50 fala direto com o 192.168.1.100 sem passar por roteador, porque agora são a mesma rede."
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "Fórmula para contar hosts",
+      "grande": "Hosts = 2ʰ − 2",
+      "legenda": "h = bits de host (zeros da máscara). Subtraímos 2 porque o primeiro endereço é a Rede e o último é o Broadcast.",
+      "notas": "Essa fórmula vai aparecer em toda questão de prova sobre sub-redes. Na próxima aula usamos ela para dividir redes."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da aula",
+      "topicos": [
+        "IPv4 = 32 bits em 4 octetos (0 a 255)",
+        "Máscara separa Rede (bits 1) de Host (bits 0)",
+        "Destino fora da rede → pacote vai para o gateway padrão",
+        "Classes A–E foram substituídas pelo CIDR (/prefixo)",
+        "/23 junta duas /24: 510 hosts em vez de 254"
+      ],
+      "notas": "Revise esses cinco pontos e faça o simulado de 20 questões para fixar."
+    }
+  ]
+}
+

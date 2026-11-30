@@ -1,0 +1,64 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 2 (Parte 2) — Validação com TryParse, Exceções (try/catch) e Depuração",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 2 — TryParse, try/catch e Depuração (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Programação · C# e .NET · Aula 02",
+      "titulo": "Tratar Entradas, Exceções e Depurar",
+      "subtitulo": "Validação com int.TryParse, blocos try / catch (FormatException), Breakpoint, Step Over e Inspeção",
+      "notas": "O usuário pode digitar 'abc' onde o programa esperava um número. Vamos aprender a validar entradas e investigar falhas com o depurador."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Tratar Entradas Inválidas com int.TryParse (Slide 7)",
+      "topicos": [
+        "Prefira validar antes de usar!",
+        "int.TryParse tenta converter: se conseguir, retorna true e preenche out int numero",
+        "Se o usuário digitar 'abc', retorna false e mostra uma mensagem útil sem travar o programa!"
+      ],
+      "codigo": "string? texto = Console.ReadLine();\n\nif (int.TryParse(texto, out int numero))\n{\n    Console.WriteLine($\"Você digitou {numero}\");\n}\nelse\n{\n    Console.WriteLine(\"Digite um número válido.\");\n}",
+      "linguagem": "csharp",
+      "notas": "Teste digitando 'abc' e depois '12': com TryParse o programa continua rodando normalmente nos dois casos."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Exceções: try / catch Lida com Falhas Inesperadas (Slide 8)",
+      "topicos": [
+        "try: executa o trecho de código que pode falhar",
+        "catch (FormatException): responde ao tipo específico de erro e ajuda o usuário a seguir",
+        "Regra prática: use TryParse para entrada esperada; use try/catch para exceções inesperadas!"
+      ],
+      "codigo": "try\n{\n    int valor = int.Parse(texto!);\n    Console.WriteLine(valor);\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"O texto não era um número.\");\n}",
+      "linguagem": "csharp",
+      "notas": "Guarde a regra prática do Slide 8 para a prova: TryParse para entrada esperada do usuário; try/catch para exceções que precisam de resposta controlada."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Depurar é Observar o Programa Enquanto Ele Roda (Slides 9 e 13)",
+      "cabecalho": ["Etapa", "Ação no Editor (VS / VS Code)", "Objetivo na Investigação"],
+      "linhas": [
+        ["01. Breakpoint", "Clique na margem ao lado de uma linha", "Pausar a execução exatamente naquela linha"],
+        ["02. Step over", "Avance uma linha por vez (F10)", "Acompanhar qual caminho o fluxo está tomando"],
+        ["03. Inspecione", "Confira variáveis (opcao, Count, while)", "Comparar o valor esperado com o valor real"],
+        ["Checklist", "Teste entradas ruins (abc, vazio, 0, >Count)", "Garantir que o programa sobrevive a erros do usuário"]
+      ],
+      "nota": "Pergunta-chave da Depuração (Slide 9): “Qual valor eu esperava nesta linha — e qual valor existe de verdade?”",
+      "notas": "Quando algo falhar: 1. Reproduza o erro → 2. Pause em um breakpoint → 3. Confira valores e condição → 4. Corrija uma coisa e teste de novo."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 2 (Parte 2) — Validação e Depuração",
+      "topicos": [
+        "int.TryParse(texto, out int n) converte com segurança sem lançar exceção quando a entrada é inválida",
+        "try / catch (FormatException) captura falhas inesperadas em tempo de execução",
+        "Os 3 passos da depuração são: 01 Breakpoint, 02 Step over e 03 Inspecione",
+        "Um bom programa sempre é testado com entradas ruins (abc, lista vazia, índice 0 ou acima de Count)"
+      ],
+      "notas": "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!"
+    }
+  ]
+}
+

@@ -1,0 +1,456 @@
+{
+  "m05_camada_rede_ip": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "164sP4ZBE4LUJWOY5L1gpDB8SGzOuOose9RP_Bnh2Ej4",
+    "url": "https://docs.google.com/presentation/d/164sP4ZBE4LUJWOY5L1gpDB8SGzOuOose9RP_Bnh2Ej4/edit",
+    "pdf": "m05_camada_rede_ip_deck.pdf",
+    "total_slides": 15,
+    "notas": [
+      "Hoje vamos entender como cada dispositivo ganha um endereço único na rede e como o computador decide se fala direto com o vizinho ou se manda o pacote para o roteador.",
+      "Ninguém escreve 32 zeros e uns seguidos. Por isso quebramos em 4 pedaços de 8 bits, os octetos, e escrevemos cada um em decimal.",
+      "Para converter, some os pesos das posições que estão com 1. Este é o truque que usaremos o tempo todo em sub-redes.",
+      "Repare que 217 usa os pesos 128, 64, 16, 8 e 1. Pratique com outros números até ficar automático.",
+      "Quem decide onde termina a rede e começa o host é a máscara de sub-rede, que veremos a seguir.",
+      "Pense na máscara como um estêncil colocado em cima do IP: o que fica coberto pelo 255 é rede; o que fica embaixo do 0 é host.",
+      "No quarto octeto a máscara é zero, então ali podemos numerar as máquinas de 1 a 254.",
+      "Essa é a decisão mais importante que o computador toma antes de mandar qualquer pacote.",
+      "O PC do Financeiro vê que o destino é de outra rede e manda para 192.168.1.1. O roteador consulta a tabela de roteamento e entrega pela interface 192.168.2.1.",
+      "A classe é descoberta só olhando o primeiro octeto. As faixas privadas são usadas dentro das empresas e casas, atrás do NAT.",
+      "Guarde bem o broadcast: ele é sempre o último endereço da sub-rede e não pode ser dado a nenhum computador.",
+      "CIDR quer dizer Classless Inter-Domain Routing: roteamento sem classes.",
+      "Na super-rede /23, o 192.168.0.50 fala direto com o 192.168.1.100 sem passar por roteador, porque agora são a mesma rede.",
+      "Essa fórmula vai aparecer em toda questão de prova sobre sub-redes. Na próxima aula usamos ela para dividir redes.",
+      "Revise esses cinco pontos e faça o simulado de 20 questões para fixar."
+    ],
+    "titulos": [
+      "Endereçamento IPv4 e Roteamento",
+      "O que é um endereço IPv4?",
+      "Pesos dos bits em um octeto",
+      "Exemplos de conversão (Slides 6 e 9)",
+      "As duas partes de todo endereço IP",
+      "Máscara de sub-rede: o “gabarito”",
+      "Aplicando a máscara octeto a octeto",
+      "Gateway padrão (Slides 14 e 15)",
+      "Roteador ligando Financeiro e Vendas (Slide 18)",
+      "Classes de endereços IP (Slides 19 a 21)",
+      "Tipos de envio (Slides 22 a 24)",
+      "Por que as classes ficaram obsoletas?",
+      "Rede /24 vs Super-rede /23 (Slide 39)",
+      "Fórmula para contar hosts",
+      "Resumo da aula"
+    ]
+  },
+  "m01_ponteiros_memoria": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c",
+    "url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit",
+    "pdf": "m01_ponteiros_memoria_deck.pdf",
+    "total_slides": 9,
+    "notas": [
+      "Ponteiros são o coração da linguagem C. Vamos entender como variáveis moram na memória RAM e como manipulá-las pelo endereço.",
+      "Pense na memória RAM como um prédio cheio de gavetas numeradas: o ponteiro é um papel onde anotamos o número da gaveta.",
+      "O & descobre o endereço; o * viaja até o endereço e mexe no valor guardado lá dentro.",
+      "Observe a linha *ptr_idade = 30: não tocamos no nome idade, mas o valor de idade na main mudou de 25 para 30.",
+      "O tipo do ponteiro ensina ao compilador quantos bytes pular a cada ptr++ para cair exatamente no próximo elemento.",
+      "Como o vetor ocupa blocos vizinhos na RAM, somar 1 ao ponteiro salta exatamente 4 bytes para o próximo int.",
+      "Em C usamos ponto (joao.matricula) quando temos a struct, e seta (ptr_aluno->matricula) quando temos um ponteiro para a struct.",
+      "Essa comparação entre swap_errado e swap_correto é questão clássica de prova: lembre de passar &x e &y e usar *a e *b.",
+      "Domine esses 5 pontos antes de avançar para Alocação Dinâmica com malloc e free."
+    ],
+    "titulos": [
+      "Ponteiros em C: Memória, Vetores, Structs e Swap",
+      "O que é um Ponteiro em C? (Slides 2 a 4)",
+      "Os Dois Operadores Essenciais: & vs *",
+      "Exemplo Clássico: idade e ptr_idade (Slide 6)",
+      "Por que ponteiros têm tipo? Aritmética ptr++ (Slides 5 e 15)",
+      "Ponteiros e Vetores: *(ptr + i) == v[i] (Slides 7 a 12)",
+      "Ponteiros para Structs (->) e **pp_x (Slides 14 e 17)",
+      "Passagem por Valor vs Referência: Swap (Slides 21 a 23)",
+      "Resumo da Aula — Ponteiros em C"
+    ]
+  },
+  "m02_alocacao_dinamica": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8",
+    "url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit",
+    "pdf": "m02_alocacao_dinamica_deck.pdf",
+    "total_slides": 6,
+    "notas": [
+      "Vamos aprender a solicitar memória sob medida em tempo de execução na Heap usando a biblioteca <stdlib.h>.",
+      "Na alocação dinâmica, perguntamos ao usuário quantos elementos ele quer e alocamos exatamente esse tamanho.",
+      "A diferença mais cobrada em prova: malloc recebe 1 argumento e traz lixo de memória; calloc recebe 2 argumentos e zera tudo.",
+      "Se a memória RAM acabar, malloc devolve NULL. Tentar escrever em um ponteiro NULL causa falha de segmentação (crash).",
+      "Usar um ponteiro temporário no realloc evita perder o endereço antigo caso a realocação falhe e retorne NULL.",
+      "Você verá malloc e free novamente na implementação do Merge Sort em C!"
+    ],
+    "titulos": [
+      "Alocação Dinâmica de Memória em C",
+      "Alocação Estática vs Alocação Dinâmica (Slides 24 a 27)",
+      "O Operador sizeof e as Funções de <stdlib.h> (Slides 28 a 38)",
+      "Exemplo Prático: malloc() + Verificação NULL + free() (Slide 32)",
+      "Redimensionando com calloc() e realloc() (Slides 34 a 38)",
+      "Resumo da Aula — Alocação Dinâmica em C"
+    ]
+  },
+  "m03_matrizes_estruturadas": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ",
+    "url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit",
+    "pdf": "m03_matrizes_estruturadas_deck.pdf",
+    "total_slides": 6,
+    "notas": [
+      "Nesta aula unificamos todo o conteúdo de matrizes bidimensionais em C e o algoritmo dos 3 passos do Triângulo de Pascal.",
+      "Sempre lembre que em C os índices começam em 0: a primeira célula é mat[0][0] e a última é mat[L-1][C-1].",
+      "A diagonal principal aqui soma mat[0][0] (10) + mat[1][1] (50) + mat[2][2] (90) = 150.",
+      "Esse algoritmo de 3 passos do Prof. Luiz Guilherme cai direto em prova: memorize a fórmula a[i][j] = a[i-1][j-1] + a[i-1][j].",
+      "Veja como o código em C traduz literalmente os 3 passos dos slides.",
+      "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes."
+    ],
+    "titulos": [
+      "Dados Estruturados: Matrizes em C",
+      "O que é uma Matriz Bidimensional em C? (Slides 2 a 6)",
+      "Leitura, Impressão e Diagonal Principal (Slides 7 a 9)",
+      "Algoritmo dos 3 Passos do Triângulo de Pascal (Slides 10 a 14)",
+      "Implementação em C do Triângulo de Pascal (Slide 14)",
+      "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)"
+    ]
+  },
+  "m04_recursividade_c": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc",
+    "url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit",
+    "pdf": "m04_recursividade_c_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "A recursividade é a base para os algoritmos de ordenação rápida (Merge Sort e Quick Sort) que veremos a seguir.",
+      "Toda função recursiva precisa diminuir o problema a cada passo até bater no Caso Base.",
+      "Repare como soma_vetor usa aritmética de ponteiros: *V pega o elemento atual e V + 1 aponta para o restante do vetor.",
+      "Como dividimos o espaço de busca por 2 a cada chamada, em um vetor de 1 milhão de itens fazemos no máximo 20 comparações!",
+      "Agora estamos prontos para os métodos de ordenação clássicos e recursivos."
+    ],
+    "titulos": [
+      "Recursividade e Pilha de Chamadas em C",
+      "As Duas Partes Obrigatórias de Toda Função Recursiva",
+      "Fatorial e Soma de Vetor com Ponteiros em C",
+      "Busca Binária Recursiva em C — O(log N)",
+      "Resumo da Aula — Recursividade em C"
+    ]
+  },
+  "m05_ordenacao_basica": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk",
+    "url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit",
+    "pdf": "m05_ordenacao_basica_deck.pdf",
+    "total_slides": 6,
+    "notas": [
+      "Vamos estudar os conceitos fundamentais de ordenação e os dois primeiros algoritmos em C dos slides do Prof. Luiz Guilherme.",
+      "Estabilidade é fundamental quando ordenamos structs (ex.: ordenar alunos por nome e depois por turma mantendo a ordem alfabética).",
+      "Essa implementação com do-while(continua != 0) e fim-- é exatamente a cobrada nos slides do Prof. Luiz Guilherme.",
+      "Veja que a cada passada do laço externo, o maior valor restante flutua até a direita.",
+      "Mesmo que o vetor já esteja 100% ordenado, o laço interno j procura o menor até o fim, resultando sempre em O(N²).",
+      "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas."
+    ],
+    "titulos": [
+      "Ordenação: Bubble Sort e Selection Sort",
+      "Fundamentos e Estabilidade (Slides 2 a 9)",
+      "Bubble Sort em C (Método da Bolha — Slides 10 a 14)",
+      "Rastreamento do Bubble Sort em V = [23, 4, 67, -8, 21] (Slides 15 a 17)",
+      "Selection Sort em C (Ordenação por Seleção — Slides 19 a 22)",
+      "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)"
+    ]
+  },
+  "m06_insertion_sort": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og",
+    "url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit",
+    "pdf": "m06_insertion_sort_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "O Insertion Sort funciona exatamente como organizamos cartas de baralho na mão da esquerda para a direita.",
+      "Assim que encontra um elemento à esquerda menor ou igual a aux, o laço interno para imediatamente!",
+      "Repare na elegância: são apenas 8 linhas de código em C.",
+      "Esse rastreamento com aux = -8 no Slide 4 é pergunta clássica de prova!",
+      "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos."
+    ],
+    "titulos": [
+      "Insertion Sort (Ordenação por Inserção)",
+      "Como Funciona o Insertion Sort? (Slides 2 a 4)",
+      "Implementação Oficial do Insertion Sort em C (Slide 3)",
+      "Passo a Passo em V = [23, 4, 67, -8, 21] (Slides 4 a 6)",
+      "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)"
+    ]
+  },
+  "m07_merge_quick_sort": {
+    "materia_id": "estruturas_de_dados_1",
+    "presentation_id": "16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04",
+    "url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit",
+    "pdf": "m07_merge_quick_sort_deck.pdf",
+    "total_slides": 6,
+    "notas": [
+      "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação.",
+      "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM.",
+      "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna.",
+      "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!",
+      "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!",
+      "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I."
+    ],
+    "titulos": [
+      "Ordenação Recursiva: Merge Sort e Quick Sort",
+      "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
+      "Função Recursiva mergeSort em C (Slide 12)",
+      "Função merge() com malloc e free em C (Slide 13)",
+      "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
+      "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)"
+    ]
+  },
+  "m01_introducao_redes": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8",
+    "url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit",
+    "pdf": "m01_introducao_redes_deck.pdf",
+    "total_slides": 4,
+    "notas": [
+      "Bem-vindos a Redes de Computadores I! Vamos começar entendendo como dados viajam em pacotes e de onde vem a latência.",
+      "A Internet usa comutação de pacotes porque aproveita muito melhor a largura de banda disponível.",
+      "Nunca confunda Transmissão (L/R, depende da velocidade em Mbps) com Propagação (d/s, depende da distância em km).",
+      "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP."
+    ],
+    "titulos": [
+      "Fundamentos, Comutação de Pacotes e Atrasos",
+      "Comutação de Circuitos vs Comutação de Pacotes",
+      "As 4 Componentes do Atraso Nodal (Latência)",
+      "Resumo da Aula 1"
+    ]
+  },
+  "m02_osi_tcpip": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs",
+    "url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit",
+    "pdf": "m02_osi_tcpip_deck.pdf",
+    "total_slides": 4,
+    "notas": [
+      "Dividir a rede em camadas permite trocar o Wi-Fi por fibra óptica na Camada 1 sem precisar alterar uma linha do navegador HTTP na Camada 7.",
+      "Memorize as 4 PDUs principais de cima para baixo: Mensagem (L7) → Segmento (L4) → Pacote (L3) → Quadro (L2) → Bits (L1).",
+      "É exatamente como colocar uma carta dentro de um envelope interno (TCP), depois em uma caixa com CEP (IP) e por fim no caminhão (Ethernet).",
+      "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS."
+    ],
+    "titulos": [
+      "Modelo OSI, Pilha TCP/IP e Encapsulamento",
+      "As 7 Camadas do Modelo OSI e suas PDUs",
+      "Como Funciona o Encapsulamento?",
+      "Resumo da Aula 2"
+    ]
+  },
+  "m03_camada_aplicacao": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY",
+    "url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit",
+    "pdf": "m03_camada_aplicacao_deck.pdf",
+    "total_slides": 4,
+    "notas": [
+      "Vamos entender como o navegador traduz um nome como www.multivix.edu.br em um endereço IP usando o DNS e busca a página via HTTP.",
+      "O DNS usa UDP na porta 53 por padrão para ser extremamente rápido (1 pergunta e 1 resposta sem handshake).",
+      "O HTTP/1.1 é stateless (não guarda sessão sozinho), por isso usamos Cookies ou tokens JWT nos cabeçalhos.",
+      "Na próxima aula veremos como a Camada de Transporte entrega esses dados com TCP e UDP."
+    ],
+    "titulos": [
+      "Camada de Aplicação: HTTP, HTTPS e DNS",
+      "Protocolo DNS (Porta 53 / UDP) e Tipos de Registros",
+      "Protocolo HTTP (Porta 80) / HTTPS (Porta 443) — Métodos e Status",
+      "Resumo da Aula 3"
+    ]
+  },
+  "m04_camada_transporte": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY",
+    "url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit",
+    "pdf": "m04_camada_transporte_deck.pdf",
+    "total_slides": 4,
+    "notas": [
+      "Enquanto a camada IP entrega pacotes até o computador, a Camada de Transporte entrega os dados para o aplicativo certo pela porta.",
+      "Em uma chamada de voz ou jogo online, receber um pacote atrasado retransmitido é pior do que pular para o quadro atual — por isso usa-se UDP.",
+      "Repare que no passo 2 o servidor soma 1 ao seq do cliente (ack = x+1) para provar que recebeu o SYN.",
+      "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes."
+    ],
+    "titulos": [
+      "Camada de Transporte: TCP vs UDP",
+      "Comparativo Direto: TCP vs UDP",
+      "O Three-Way Handshake do TCP Passo a Passo",
+      "Resumo da Aula 4"
+    ]
+  },
+  "m06_subredes_guia": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM",
+    "url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit",
+    "pdf": "m06_subredes_guia_deck.pdf",
+    "total_slides": 9,
+    "notas": [
+      "Nesta aula vamos dominar o cálculo de sub-redes pelo Método do Salto (256 - máscara) sem precisar converter tudo para binário na hora da prova.",
+      "Todo octeto tem 8 bits com pesos fixos de 128 até 1. Na máscara, os bits 1 ficam sempre acumulados à esquerda.",
+      "Basta contar quantos bits zero restaram na máscara para achar o total de IPs e de computadores válidos.",
+      "Repare que a cada bit emprestado para a rede, o salto cai pela metade e o número de sub-redes dobra.",
+      "O Salto diz de quanto em quanto os endereços de Rede avançam: 0, 64, 128, 192.",
+      "Seguindo essa ordem (Rede -> Próxima Rede -> Broadcast = Próxima Rede - 1), você nunca erra um cálculo.",
+      "Como 20 e 55 caem dentro da faixa .1 até .62 da 1ª sub-rede, as duas máquinas conversam diretamente pelo Switch.",
+      "Quando o octeto misto está no 3º octeto (255.255.192.0), o salto 64 acontece no 3º octeto, e o 4º octeto vai de 0 até 255.",
+      "Essas 3 regras eliminam 80% das pegadinhas de prova em segundos: viu Rede ímpar ou Broadcast par, já sabe que a alternativa está errada."
+    ],
+    "titulos": [
+      "Sub-redes na Prática: Guia Visual",
+      "A Matemática de 1 Octeto (Slides 3 e 4)",
+      "Regra de Ouro da Máscara e Fórmulas (Slides 5 a 7)",
+      "Tabela de Consulta Rápida (/24 até /30 — Slide 8)",
+      "A Fórmula do Salto Mágico (Slide 11)",
+      "O Método dos 6 Passos (Slide 10)",
+      "Tabela Completa do Cenário /26 (Salto 64 — Slide 15)",
+      "Desafio 2: Classe B no 3º Octeto (Slide 21)",
+      "As 3 Regras de Ouro do Roteamento (Slide 23)"
+    ]
+  },
+  "m07_camada_enlace": {
+    "materia_id": "redes_de_computadores_1",
+    "presentation_id": "1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU",
+    "url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit",
+    "pdf": "m07_camada_enlace_deck.pdf",
+    "total_slides": 4,
+    "notas": [
+      "Para fechar Redes I, vamos ver como um pacote IP é finalmente entregue de uma placa de rede para outra dentro da rede local.",
+      "Ao atravessar roteadores na Internet, o IP de origem e destino final permanece no pacote, mas o MAC muda a cada salto!",
+      "Lembre para a prova: ARP Request vai em Broadcast (FF:FF:FF:FF:FF:FF) e ARP Reply volta em Unicast.",
+      "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!"
+    ],
+    "titulos": [
+      "Camada de Enlace: MAC, ARP e Switches",
+      "Endereço IP (Lógico L3) vs Endereço MAC (Físico L2)",
+      "Protocolo ARP e Switch Camada 2",
+      "Resumo da Aula 7"
+    ]
+  },
+  "m01_fundamentos_csharp_dotnet": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk",
+    "url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit",
+    "pdf": "m01_fundamentos_csharp_dotnet_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "Bem-vindos a Modelos de Linguagens de Programação III! Vamos começar entendendo a diferença entre a linguagem C# e a plataforma .NET.",
+      "Pense no C# como o idioma em que você escreve as instruções, e no .NET como o motor e a caixa de ferramentas que compilam e executam o código.",
+      "Sempre confira primeiro com dotnet --version se o SDK está disponível na máquina.",
+      "Em C#, toda variável tem um nome e um tipo. Prefira nomes claros em camelCase em vez de x ou dado.",
+      "Quando aparecerem vários erros no terminal, corrija sempre o primeiro da lista e compile novamente."
+    ],
+    "titulos": [
+      "Primeiros Passos com C# e Plataforma .NET",
+      "Linguagem C# vs Plataforma .NET (Tutorial Aula 1, p. 2)",
+      "Comandos Essenciais do SDK .NET no Terminal (Página 2)",
+      "Variáveis, Tipos de Dados e camelCase (Página 3 — Figura 2)",
+      "Os 5 Erros Comuns e Como Investigar (Página 6)"
+    ]
+  },
+  "m02_entrada_saida_decisoes": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs",
+    "url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit",
+    "pdf": "m02_entrada_saida_decisoes_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "Agora vamos tornar nossos programas C# interativos: ler dados do teclado, tomar decisões com if/else e construir a Calculadora de Média.",
+      "A interpolação $\"Olá, {nome}!\" deixa o código muito mais limpo do que concatenar vários pedaços com o sinal de +.",
+      "No laço for, numero começa em 1, continua enquanto numero <= 5 e numero++ soma 1 a cada volta.",
+      "Nunca esqueça os parênteses em (nota1 + nota2) / 2, senão a divisão é feita apenas na nota2!",
+      "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!"
+    ],
+    "titulos": [
+      "Entrada/Saída, Decisões (if/else) e Calculadora de Média",
+      "Entrada de Dados, Operador ?? e Interpolação $ (Página 3)",
+      "Decisões com if / else e Repetição com for (Página 4)",
+      "Mini Projeto: Calculadora de Média (Página 5 — Figura 8)",
+      "Resumo e Desafios da Aula 1"
+    ]
+  },
+  "m03_colecoes_list_loops": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s",
+    "url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit",
+    "pdf": "m03_colecoes_list_loops_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "Nesta aula vamos aprender a guardar listas dinâmicas de dados na memória com List<T> e repetir ações com foreach e while.",
+      "Para usar List<T>, importamos o namespace System.Collections.Generic.",
+      "Acessar uma posição que não existe (como cores[10]) provoca erro. Sempre confira se o índice está entre 0 e Count - 1!",
+      "Se a variável da condição do while nunca for atualizada dentro do bloco, o programa entra em loop infinito.",
+      "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração."
+    ],
+    "titulos": [
+      "Faça o Programa Repetir e Guardar Dados",
+      "Uma Lista Guarda Vários Valores do Mesmo Tipo (Slide 3)",
+      "Os Índices Começam em Zero — Não em Um! (Slides 4 e 12)",
+      "foreach Visita Cada Item e while Repete com Condição (Slides 5 e 6)",
+      "Resumo da Aula 2 (Parte 1) — List<T> e Repetição"
+    ]
+  },
+  "m04_validacao_excecoes_depuracao": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4",
+    "url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit",
+    "pdf": "m04_validacao_excecoes_depuracao_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "O usuário pode digitar 'abc' onde o programa esperava um número. Vamos aprender a validar entradas e investigar falhas com o depurador.",
+      "Teste digitando 'abc' e depois '12': com TryParse o programa continua rodando normalmente nos dois casos.",
+      "Guarde a regra prática do Slide 8 para a prova: TryParse para entrada esperada do usuário; try/catch para exceções que precisam de resposta controlada.",
+      "Quando algo falhar: 1. Reproduza o erro → 2. Pause em um breakpoint → 3. Confira valores e condição → 4. Corrija uma coisa e teste de novo.",
+      "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!"
+    ],
+    "titulos": [
+      "Tratar Entradas, Exceções e Depurar",
+      "Tratar Entradas Inválidas com int.TryParse (Slide 7)",
+      "Exceções: try / catch Lida com Falhas Inesperadas (Slide 8)",
+      "Depurar é Observar o Programa Enquanto Ele Roda (Slides 9 e 13)",
+      "Resumo da Aula 2 (Parte 2) — Validação e Depuração"
+    ]
+  },
+  "m05_metodos_parametros_retorno": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA",
+    "url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit",
+    "pdf": "m05_metodos_parametros_retorno_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "Quando tudo cresce dentro do mesmo bloco while, fica difícil achar erros. Hoje vamos dividir o programa em métodos claros.",
+      "Escrever o método não é o mesmo que executá-lo: ele só roda quando fazemos a chamada MostrarBoasVindas();",
+      "Guarde para o Bilhete de Saída (Slide 14): O parâmetro é a entrada declarada no método; o argumento é o valor enviado na chamada.",
+      "Pergunta-guia do Slide 8: Quem chamou precisa receber um resultado? Se não -> void; se sim -> tipo + return.",
+      "Variáveis locais nascem quando o método começa e desaparecem quando o método termina."
+    ],
+    "titulos": [
+      "Menos Repetição. Mais Intenção: Métodos",
+      "1 Tarefa por Método: Definir vs Chamar (Slides 4 e 5)",
+      "Parâmetros vs Argumentos e Valor de Retorno (Slides 6 e 7)",
+      "O Método Faz uma Ação ou Responde com um Valor? (Slide 8)",
+      "Escopo: Variáveis Locais Pertencem ao Método (Slide 9)"
+    ]
+  },
+  "m06_projeto_tarefas_poo": {
+    "materia_id": "modelos_linguagem_3",
+    "presentation_id": "1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I",
+    "url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit",
+    "pdf": "m06_projeto_tarefas_poo_deck.pdf",
+    "total_slides": 5,
+    "notas": [
+      "Vamos concluir a Aula 03 montando a Lista de Tarefas 100% modularizada em métodos e revisando a modelagem com Classes e Objetos.",
+      "Planejar os métodos antes de codificar evita misturar leitura, validação e impressão no mesmo bloco.",
+      "Olhe como o laço while principal ficou limpo e fácil de ler: você bate o olho e entende tudo o que o programa faz.",
+      "Teste sempre os 4 cenários do Slide 13: A) Listar vazia, B) Adicionar em branco, C) Remover 0, válido e acima do total, D) Sair.",
+      "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!"
+    ],
+    "titulos": [
+      "Projeto Guiado: Lista de Tarefas + Classes em C#",
+      "Separando a Lista de Tarefas em 4 Ações (Slide 11)",
+      "O Menu Escolhe a Ação; o Método Executa o Detalhe (Slide 12)",
+      "Proteja os Limites Antes de Alterar a Lista (Slide 13)",
+      "Primeira Ideia de Classes e Objetos em C# (Tutorial Aula 1, p. 5)"
+    ]
+  }
+}

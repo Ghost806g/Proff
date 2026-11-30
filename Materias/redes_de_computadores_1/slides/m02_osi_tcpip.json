@@ -1,0 +1,53 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 2 — Modelo OSI (7 Camadas), Pilha TCP/IP e Encapsulamento",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 2 — Modelo OSI, TCP/IP e Encapsulamento",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 2",
+      "titulo": "Modelo OSI, Pilha TCP/IP e Encapsulamento",
+      "subtitulo": "As 7 camadas do Modelo OSI, comparação com a pilha TCP/IP e as unidades de dados (PDUs)",
+      "notas": "Dividir a rede em camadas permite trocar o Wi-Fi por fibra óptica na Camada 1 sem precisar alterar uma linha do navegador HTTP na Camada 7."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "As 7 Camadas do Modelo OSI e suas PDUs",
+      "cabecalho": ["Camada OSI", "PDU (Unidade de Dados)", "Protocolos / Equipamentos", "Equivalente TCP/IP"],
+      "linhas": [
+        ["7. Aplicação", "Mensagem / Dados", "HTTP, HTTPS, DNS, SMTP, SSH", "Aplicação"],
+        ["6. Apresentação", "Dados", "TLS/SSL, JSON, UTF-8, JPEG", "Aplicação"],
+        ["5. Sessão", "Dados", "Controle de sessão / RPC", "Aplicação"],
+        ["4. Transporte", "Segmento (TCP) / Datagrama (UDP)", "TCP, UDP (Portas lógicas)", "Transporte"],
+        ["3. Rede", "Pacote (Datagrama IP)", "IPv4, IPv6, ICMP · Roteador L3", "Rede (Internet)"],
+        ["2. Enlace", "Quadro (Frame)", "Ethernet, Wi-Fi, ARP · Switch L2", "Enlace (Acesso)"],
+        ["1. Física", "Bits (0 e 1)", "Fibra, Par Trançado, Rádio · Hub", "Física"]
+      ],
+      "notas": "Memorize as 4 PDUs principais de cima para baixo: Mensagem (L7) → Segmento (L4) → Pacote (L3) → Quadro (L2) → Bits (L1)."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Como Funciona o Encapsulamento?",
+      "topicos": [
+        "Ao enviar (L7 → L1), cada camada adiciona seu próprio cabeçalho na frente dos dados",
+        "Na Camada 4 (Transporte): Dados recebem [Cabeçalho TCP com Portas Origem/Destino] → Segmento",
+        "Na Camada 3 (Rede): Segmento recebe [Cabeçalho IP com IP Origem/Destino] → Pacote",
+        "Na Camada 2 (Enlace): Pacote recebe [Cabeçalho MAC] e [Trailer FCS/CRC] → Quadro Ethernet"
+      ],
+      "destaque": "No destino ocorre o Desencapsulamento (L1 → L7): cada camada confere e retira seu cabeçalho.",
+      "notas": "É exatamente como colocar uma carta dentro de um envelope interno (TCP), depois em uma caixa com CEP (IP) e por fim no caminhão (Ethernet)."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 2",
+      "topicos": [
+        "Modelo OSI possui 7 camadas teóricas; a pilha TCP/IP prática agrupa L5–L7 em Aplicação",
+        "Switch opera na Camada 2 (Enlace — endereço MAC); Roteador opera na Camada 3 (Rede — endereço IP)",
+        "Encapsulamento empacota Mensagem → Segmento → Pacote → Quadro → Bits"
+      ],
+      "notas": "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS."
+    }
+  ]
+}
+

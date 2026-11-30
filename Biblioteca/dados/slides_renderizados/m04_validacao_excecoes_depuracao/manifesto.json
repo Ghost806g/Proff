@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m04_validacao_excecoes_depuracao",
+  "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Tratar Entradas, Exceções e Depurar",
+      "resumo_texto": "O usuário pode digitar 'abc' onde o programa esperava um número. Vamos aprender a validar entradas e investigar falhas com o depurador.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Tratar Entradas Inválidas com int.TryParse (Slide 7)",
+      "resumo_texto": "Teste digitando 'abc' e depois '12': com TryParse o programa continua rodando normalmente nos dois casos.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Exceções: try / catch Lida com Falhas Inesperadas (Slide 8)",
+      "resumo_texto": "Guarde a regra prática do Slide 8 para a prova: TryParse para entrada esperada do usuário; try/catch para exceções que precisam de resposta controlada.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Depurar é Observar o Programa Enquanto Ele Roda (Slides 9 e 13)",
+      "resumo_texto": "Quando algo falhar: 1. Reproduza o erro → 2. Pause em um breakpoint → 3. Confira valores e condição → 4. Corrija uma coisa e teste de novo.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Resumo da Aula 2 (Parte 2) — Validação e Depuração",
+      "resumo_texto": "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+    }
+  ]
+}

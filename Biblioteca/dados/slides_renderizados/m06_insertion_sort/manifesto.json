@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m06_insertion_sort",
+  "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Insertion Sort (Ordenação por Inserção)",
+      "resumo_texto": "O Insertion Sort funciona exatamente como organizamos cartas de baralho na mão da esquerda para a direita.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Como Funciona o Insertion Sort? (Slides 2 a 4)",
+      "resumo_texto": "Assim que encontra um elemento à esquerda menor ou igual a aux, o laço interno para imediatamente!",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Implementação Oficial do Insertion Sort em C (Slide 3)",
+      "resumo_texto": "Repare na elegância: são apenas 8 linhas de código em C.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Passo a Passo em V = [23, 4, 67, -8, 21] (Slides 4 a 6)",
+      "resumo_texto": "Esse rastreamento com aux = -8 no Slide 4 é pergunta clássica de prova!",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)",
+      "resumo_texto": "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "markdown-pdf.format": "A4",
+  "markdown-pdf.orientation": "portrait",
+  "markdown-pdf.border.top": "16mm",
+  "markdown-pdf.border.bottom": "16mm",
+  "markdown-pdf.border.left": "14mm",
+  "markdown-pdf.border.right": "14mm",
+  "markdown-pdf.displayHeaderFooter": true,
+  "markdown-pdf.headerTemplate": "<div style=\"font-size: 8.5pt; width: 100%; margin: 0 14mm; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; display: flex; justify-content: space-between;\"><span><strong>ProjetoProfessor</strong> · Apostila Acadêmica &amp; Simulado</span><span>%%ISO-DATE%%</span></div>",
+  "markdown-pdf.footerTemplate": "<div style=\"font-size: 8.5pt; width: 100%; margin: 0 14mm; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 3px; display: flex; justify-content: space-between;\"><span>Material Didático Unificado (C · Redes TCP/IP · C# .NET)</span><span>Página <span class='pageNumber'></span> de <span class='totalPages'></span></span></div>",
+  "markdown-pdf.includeDefaultStyles": true,
+  "markdown-pdf.styles": [
+    ".vscode/markdown-pdf.css"
+  ],
+  "markdown-pdf.highlight": true,
+  "markdown-pdf.breaks": false,
+  "markdown-pdf.outputDirectory": "Exportados_Markdown",
+  "markdown-pdf.outputDirectoryRelativePathFile": true
+}
+

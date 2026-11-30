@@ -1,0 +1,113 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 6 — Guia Visual de Sub-redes IPv4 e O Salto",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 6 — Sub-redes IPv4 e Método do Salto",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 6",
+      "titulo": "Sub-redes na Prática: Guia Visual",
+      "subtitulo": "Pesos binários, Fórmulas de Capacidade, Tabela /24 a /30, O Salto Mágico e As 3 Regras de Ouro",
+      "notas": "Nesta aula vamos dominar o cálculo de sub-redes pelo Método do Salto (256 - máscara) sem precisar converter tudo para binário na hora da prova."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "A Matemática de 1 Octeto (Slides 3 e 4)",
+      "cabecalho": ["Peso", "128", "64", "32", "16", "8", "4", "2", "1"],
+      "linhas": [
+        ["130 em binário", "1", "0", "0", "0", "0", "0", "1", "0"],
+        ["224 (/27)", "1", "1", "1", "0", "0", "0", "0", "0"],
+        ["192 (/26)", "1", "1", "0", "0", "0", "0", "0", "0"],
+        ["240 (/28)", "1", "1", "1", "1", "0", "0", "0", "0"]
+      ],
+      "nota": "130 = 128 + 2   ·   224 = 128 + 64 + 32   ·   192 = 128 + 64",
+      "notas": "Todo octeto tem 8 bits com pesos fixos de 128 até 1. Na máscara, os bits 1 ficam sempre acumulados à esquerda."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Regra de Ouro da Máscara e Fórmulas (Slides 5 a 7)",
+      "topicos": [
+        "Bits 1 na máscara = REDE (travados)  |  Bits 0 na máscara = HOSTS (livres)",
+        "Bits de Host (h): h = 32 − prefixo CIDR (total de zeros na máscara)",
+        "Total de IPs por sub-rede: Total = 2ʰ (equivale ao Salto no último octeto)",
+        "Hosts Válidos (utilizáveis): Hosts = 2ʰ − 2 (desconta Rede e Broadcast)",
+        "Sub-redes criadas: Sub-redes = 2^(novo_prefixo − prefixo_original)"
+      ],
+      "destaque": "Exemplo /26: h = 32 − 26 = 6 zeros → Total = 2⁶ = 64 IPs → Hosts = 64 − 2 = 62.",
+      "notas": "Basta contar quantos bits zero restaram na máscara para achar o total de IPs e de computadores válidos."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Tabela de Consulta Rápida (/24 até /30 — Slide 8)",
+      "cabecalho": ["CIDR", "Máscara Decimal", "Salto (Total)", "Hosts (Total − 2)", "Sub-redes"],
+      "linhas": [
+        ["/24", "255.255.255.0", "256", "254", "1"],
+        ["/25", "255.255.255.128", "128", "126", "2"],
+        ["/26", "255.255.255.192", "64", "62", "4"],
+        ["/27", "255.255.255.224", "32", "30", "8"],
+        ["/28", "255.255.255.240", "16", "14", "16"],
+        ["/29", "255.255.255.248", "8", "6", "32"],
+        ["/30", "255.255.255.252", "4", "2 (ponto a ponto)", "64"]
+      ],
+      "notas": "Repare que a cada bit emprestado para a rede, o salto cai pela metade e o número de sub-redes dobra."
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "A Fórmula do Salto Mágico (Slide 11)",
+      "grande": "Salto = 256 − Octeto Misto",
+      "legenda": "Octeto Misto é o último número da máscara que não é zero. Ex.: 255.255.255.192 → Salto = 256 − 192 = 64!",
+      "notas": "O Salto diz de quanto em quanto os endereços de Rede avançam: 0, 64, 128, 192."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "O Método dos 6 Passos (Slide 10)",
+      "topicos": [
+        "1. Identificar o Octeto Misto (onde a máscara não é 255 nem 0)",
+        "2. Calcular o Salto: Salto = 256 − valor_da_mascara",
+        "3. Listar os endereços de Rede somando o Salto a partir do 0 (0, 64, 128, 192)",
+        "4. Achar o Broadcast de cada sub-rede: (Próxima Rede − 1)",
+        "5. Definir o 1º Host (Rede + 1) e o Último Host (Broadcast − 1)"
+      ],
+      "destaque": "Nunca comece pelos hosts! Monte primeiro a coluna Rede e depois a coluna Broadcast.",
+      "notas": "Seguindo essa ordem (Rede -> Próxima Rede -> Broadcast = Próxima Rede - 1), você nunca erra um cálculo."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Tabela Completa do Cenário /26 (Salto 64 — Slide 15)",
+      "cabecalho": ["Sub-rede", "ID da Rede (PAR)", "1º Host", "Último Host", "Broadcast (ÍMPAR)"],
+      "linhas": [
+        ["1ª Sub-rede", "192.168.0.0", "192.168.0.1", "192.168.0.62", "192.168.0.63"],
+        ["2ª Sub-rede", "192.168.0.64", "192.168.0.65", "192.168.0.126", "192.168.0.127"],
+        ["3ª Sub-rede", "192.168.0.128", "192.168.0.129", "192.168.0.190", "192.168.0.191"],
+        ["4ª Sub-rede", "192.168.0.192", "192.168.0.193", "192.168.0.254", "192.168.0.255"]
+      ],
+      "nota": "Desafio 1 (Slides 19-20): 192.168.0.20/26 e 192.168.0.55/26 estão entre .1 e .62 → Mesma sub-rede (falam via Switch)!",
+      "notas": "Como 20 e 55 caem dentro da faixa .1 até .62 da 1ª sub-rede, as duas máquinas conversam diretamente pelo Switch."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Desafio 2: Classe B no 3º Octeto (Slide 21)",
+      "cabecalho": ["Bloco (/18)", "ID da Rede", "1º Host Válido", "Último Host", "Broadcast"],
+      "linhas": [
+        ["1ª (Contém .40.30!)", "172.16.0.0", "172.16.0.1", "172.16.63.254", "172.16.63.255"],
+        ["2ª (+64 no 3º oct.)", "172.16.64.0", "172.16.64.1", "172.16.127.254", "172.16.127.255"],
+        ["3ª (+64 no 3º oct.)", "172.16.128.0", "172.16.128.1", "172.16.191.254", "172.16.191.255"],
+        ["4ª (+64 no 3º oct.)", "172.16.192.0", "172.16.192.1", "172.16.255.254", "172.16.255.255"]
+      ],
+      "nota": "IP 172.16.40.30 com máscara 255.255.192.0 → 40 está entre 0 e 63 → Broadcast = 172.16.63.255!",
+      "notas": "Quando o octeto misto está no 3º octeto (255.255.192.0), o salto 64 acontece no 3º octeto, e o 4º octeto vai de 0 até 255."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "As 3 Regras de Ouro do Roteamento (Slide 23)",
+      "topicos": [
+        "1. Não existe Sub-rede Ímpar: todo endereço de Rede (Network ID) é SEMPRE PAR (.0, .64, .128, .192)",
+        "2. Não existe Broadcast Par: todo endereço de Broadcast é SEMPRE ÍMPAR (.63, .127, .191, .255)",
+        "3. Os 2 Intocáveis (−2): jamais configure o endereço de Rede ou o de Broadcast em um PC ou roteador!"
+      ],
+      "notas": "Essas 3 regras eliminam 80% das pegadinhas de prova em segundos: viu Rede ímpar ou Broadcast par, já sabe que a alternativa está errada."
+    }
+  ]
+}
+

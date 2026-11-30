@@ -1,0 +1,18 @@
+[
+  {
+    "titulo": "As 7 Camadas do Modelo OSI e Encapsulamento de PDUs",
+    "topico_wiki": "OSI model",
+    "descricao": "The Open Systems Interconnection (OSI) model is a reference model published in 1984 by the International Organization for Standardization (ISO) that \"provides a common basis for the coordination of standards development for the purpose of s",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/OSI-model-Communication.svg/330px-OSI-model-Communication.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/OSI_model",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  },
+  {
+    "titulo": "Encapsulamento: Dados → Segmento → Pacote → Quadro",
+    "topico_wiki": "Encapsulation (networking)",
+    "descricao": "Encapsulation is the computer-networking process of concatenating layer-specific headers or trailers with a service data unit for transmitting information over computer networks. Decapsulation is the reverse computer-networking process for ",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/UDP_encapsulation.svg/330px-UDP_encapsulation.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Encapsulation_(networking)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 7 — Camada de Enlace: MAC, ARP, Switches e Ethernet",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 7 — Camada de Enlace (MAC, ARP e Switch L2)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 7",
+      "titulo": "Camada de Enlace: MAC, ARP e Switches",
+      "subtitulo": "Endereço físico MAC (48 bits), protocolo ARP (Broadcast → Unicast), Quadro Ethernet e Tabela CAM",
+      "notas": "Para fechar Redes I, vamos ver como um pacote IP é finalmente entregue de uma placa de rede para outra dentro da rede local."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Endereço IP (Lógico L3) vs Endereço MAC (Físico L2)",
+      "esquerda": {
+        "titulo": "Endereço IPv4 (Camada 3 — Rede)",
+        "itens": [
+          "32 bits em decimal-ponto (ex.: 192.168.1.10)",
+          "Lógico e hierárquico: muda quando você troca de rede Wi-Fi",
+          "Usado pelos Roteadores para achar a rede de destino fim a fim"
+        ]
+      },
+      "direita": {
+        "titulo": "Endereço MAC (Camada 2 — Enlace)",
+        "itens": [
+          "48 bits (6 bytes) em hexadecimal (ex.: 00:1A:2B:3C:4D:5E)",
+          "Físico (gravado na placa NIC): identifica a máquina no enlace local",
+          "Usado pelos Switches L2 para entregar o quadro dentro da LAN"
+        ]
+      },
+      "notas": "Ao atravessar roteadores na Internet, o IP de origem e destino final permanece no pacote, mas o MAC muda a cada salto!"
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Protocolo ARP e Switch Camada 2",
+      "topicos": [
+        "Problema: o PC sabe o IP do vizinho (192.168.1.20), mas precisa do MAC dele para montar o Quadro Ethernet",
+        "1. ARP Request (Broadcast): pergunta para todos na LAN (FF:FF:FF:FF:FF:FF): “Quem tem o IP 192.168.1.20?”",
+        "2. ARP Reply (Unicast): somente o dono do IP 192.168.1.20 responde direto com seu endereço MAC",
+        "Switch L2 (Autoaprendizado): anota na Tabela CAM o MAC de origem de cada quadro que entra em cada porta!"
+      ],
+      "destaque": "Switch separa domínios de colisão por porta, mas um único Switch (sem VLAN) é 1 único domínio de broadcast!",
+      "notas": "Lembre para a prova: ARP Request vai em Broadcast (FF:FF:FF:FF:FF:FF) e ARP Reply volta em Unicast."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 7",
+      "topicos": [
+        "Endereços MAC têm 48 bits em hexadecimal; FF:FF:FF:FF:FF:FF é o broadcast de Camada 2",
+        "O protocolo ARP descobre o endereço MAC correspondente a um IP da mesma sub-rede",
+        "Switches aprendem os MACs de origem automaticamente na Tabela CAM e verificam erros pelo CRC-32 (FCS)"
+      ],
+      "notas": "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!"
+    }
+  ]
+}
+

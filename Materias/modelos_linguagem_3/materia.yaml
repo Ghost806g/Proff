@@ -1,0 +1,391 @@
+id: modelos_linguagem_3
+codigo: MLP3
+nome: "Modelos de Linguagens de Programação III (C# e .NET)"
+descricao: "Desenvolvimento em C# e plataforma .NET: fundamentos de sintaxe, tipos, interpolação, listas genéricas List<T>, laços while/for/foreach, validação com TryParse, exceções try/catch, depuração, modularização com métodos e introdução a Classes e Objetos — baseado no material do Prof. Antonio Izo Júnior."
+icone: code
+cor: violet
+fontes_biblioteca:
+  github_repos:
+    - dotnet/docs
+    - dotnet/samples
+    - TheAlgorithms/C-Sharp
+  wikipedia_topicos:
+    - "C_Sharp"
+    - ".NET"
+    - "Programação_orientada_a_objetos"
+    - "Tratamento_de_exceções"
+    - "Sub-rotina"
+  kiwix_keywords:
+    - csharp
+    - dotnet
+    - metodo
+    - classe
+    - excecao
+modulos:
+  - id: m01_fundamentos_csharp_dotnet
+    ordem: 1
+    titulo: "Aula 1 (Parte 1): Plataforma .NET, CLI dotnet, Variáveis, Tipos e camelCase em C#"
+    resumo: "Diferença entre a linguagem C# e o runtime/SDK .NET, criação de projetos com dotnet new console, tipos fundamentais (string, int, double, bool), convenção camelCase e diagnóstico de erros comuns de compilação."
+    objetivos:
+      - "Compreender a diferença entre a linguagem C# e a plataforma .NET (SDK e CLI)"
+      - "Criar e executar aplicações de console com dotnet new console e dotnet run"
+      - "Declarar variáveis tipadas (string, int, double, bool) seguindo a convenção camelCase"
+      - "Identificar e corrigir os 5 erros clássicos de compilação em C# (case-sensitivity, ponto e vírgula, chaves)"
+    topicos:
+      - "C# vs .NET SDK e comandos dotnet (--version, new console, run)"
+      - "Tipos Primitivos: string, int, double, bool e camelCase"
+    arquivo_conteudo: conteudos/m01_fundamentos_csharp_dotnet.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart LR
+        A["Código-Fonte C# (Program.cs)"] --> B["SDK .NET (dotnet build / run)"]
+        B --> C["Compilador Roslyn (IL)"]
+        C --> D[" Execução no Console (Console.WriteLine)"]
+    exemplo_codigo: |
+      using System;
+
+      // Aula 01 — Primeiro Programa, Variáveis e Tipos em C# (.NET)
+      // Baseado no Tutorial Aula 1 — Prof. Antonio Izo Júnior
+
+      string nomeDoAluno = "Ana";
+      int idade = 20;
+      double altura = 1.68;
+      bool gostaDeCSharp = true;
+
+      Console.WriteLine("=== Bem-vindo ao C# e .NET ===");
+      Console.WriteLine($"Aluna: {nomeDoAluno}");
+      Console.WriteLine($"Idade: {idade} anos | Altura: {altura:F2}m");
+      Console.WriteLine($"Gosta de programar em C#? {gostaDeCSharp}");
+    quiz_inicial:
+      pergunta: "Em C# e .NET, qual comando do terminal cria um novo projeto de console chamado 'MeuPrimeiroApp' e qual convenção de nomenclatura é recomendada para variáveis locais?"
+      alternativas:
+        - "dotnet new console -n MeuPrimeiroApp · convenção camelCase (ex.: nomeDoCliente, totalCompra)"
+        - "csharp init MeuPrimeiroApp · convenção snake_case (ex.: nome_do_cliente)"
+        - "dotnet create app MeuPrimeiroApp · convenção UPPER_CASE"
+        - "net build console MeuPrimeiroApp · convenção kebab-case"
+      correta_indice: 0
+      explicacao: "Conforme a Página 2 e 3 do Tutorial Aula 1 do Prof. Antonio Izo Júnior, usamos 'dotnet new console -n MeuPrimeiroApp' para criar o projeto e 'camelCase' (primeira palavra minúscula e seguintes com inicial maiúscula) para variáveis."
+
+  - id: m02_entrada_saida_decisoes
+    ordem: 2
+    titulo: "Aula 1 (Parte 2): Entrada/Saída, Interpolação ($), Operador ??, if/else, Ternário e Calculadora de Média"
+    resumo: "Leitura de dados com Console.ReadLine(), proteção contra nulo com ??, interpolação de strings, conversão com double.Parse, decisões com if/else e operador ternário (? :), laço for e projeto Calculadora de Média."
+    objetivos:
+      - "Ler entradas do teclado com Console.ReadLine() usando o operador de coalescência nula (??)"
+      - "Exibir textos formatados com interpolação de strings ($\"Olá, {nome}!\") e casas decimais ({media:F1})"
+      - "Tomar decisões com if/else, operadores relacionais (== vs =) e operador ternário (? :)"
+      - "Construir a Calculadora de Média com validação de notas e repetição com for"
+    topicos:
+      - "Console.ReadLine(), Operador ?? e Interpolação $\"{media:F1}\""
+      - "Decisões (if/else e Ternário ? :), Laço for e Calculadora de Média"
+    arquivo_conteudo: conteudos/m02_entrada_saida_decisoes.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart TD
+        A["Console.ReadLine() ?? \"0\""] --> B["double.Parse() -> nota1, nota2"]
+        B --> C["media = (nota1 + nota2) / 2"]
+        C --> D{"media >= 7.0?"}
+        D -->|Sim| E["Aprovado ({media:F1})"]
+        D -->|Não| F["Estude mais / Recuperação"]
+    exemplo_codigo: |
+      using System;
+
+      // Mini Projeto da Aula 01 — Calculadora de Média em C#
+      // Prof. Antonio Izo Júnior
+
+      Console.Write("Qual é o seu nome? ");
+      string nome = Console.ReadLine() ?? "visitante";
+      Console.WriteLine($"Olá, {nome}! Vamos calcular sua média.");
+
+      Console.Write("Nota 1: ");
+      double nota1 = double.Parse(Console.ReadLine() ?? "0");
+
+      Console.Write("Nota 2: ");
+      double nota2 = double.Parse(Console.ReadLine() ?? "0");
+
+      double media = (nota1 + nota2) / 2.0;
+      Console.WriteLine($"Média final: {media:F1}");
+
+      // Operador ternário (? :) e estrutura if / else if / else completa
+      string situacao = media >= 7.0 ? "Aprovado" : (media >= 5.0 ? "Recuperação" : "Reprovado");
+      Console.WriteLine($"Resultado: {situacao}");
+    quiz_inicial:
+      pergunta: "O que fazem, respectivamente, o operador '??', o formato '{media:F1}' e a expressão 'media >= 7 ? \"Aprovado\" : \"Estude mais\"' em C#?"
+      alternativas:
+        - "Fornece um valor padrão caso a leitura seja null; formata o número com 1 casa decimal; escolhe entre dois textos conforme a condição booleana"
+        - "Compara dois textos; arredonda para inteiro; cria um laço de repetição infinito"
+        - "Converte string em double; imprime em hexadecimal; lança uma exceção FormatException"
+        - "Concatena duas variáveis; multiplica a média por 10; encerra o programa"
+      correta_indice: 0
+      explicacao: "Conforme as páginas 3 e 5 do Tutorial Aula 1, '??' oferece um valor padrão quando ReadLine retorna null, '{media:F1}' exibe 1 casa decimal e '? :' é o operador condicional ternário."
+
+  - id: m03_colecoes_list_loops
+    ordem: 3
+    titulo: "Aula 2 (Parte 1): Coleções Genéricas List<T>, Índices Base Zero, foreach e Laço while"
+    resumo: "Armazenamento dinâmico com List<string>, operações Add(), Count e RemoveAt(indice - 1), acesso por índice começando em 0 (último = Count - 1), travessia com foreach e as 3 partes do ciclo while."
+    objetivos:
+      - "Criar e manipular listas tipadas com List<string> do namespace System.Collections.Generic"
+      - "Compreender a indexação baseada em zero (0 até Count - 1) e por que usamos RemoveAt(numero - 1)"
+      - "Percorrer coleções com foreach sem modificar a estrutura da lista durante a iteração"
+      - "Controlar repetições com while garantindo Condição, Corpo e Atualização sem loop infinito"
+    topicos:
+      - "List<string>: Add(), Count, Índices (0 a Count-1) e RemoveAt(i - 1)"
+      - "Travessia com foreach vs Repetição com Condição while"
+    arquivo_conteudo: conteudos/m03_colecoes_list_loops.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart LR
+        A["List<string> tarefas = new()"] --> B["tarefas.Add(\"Estudar C#\")"]
+        B --> C["Índice 0 (Usuário vê 1) | Count = 1"]
+        C --> D["foreach: Percorre itens"]
+        C --> E["RemoveAt(numero - 1)"]
+    exemplo_codigo: |
+      using System;
+      using System.Collections.Generic;
+
+      // Aula 02 — List<T>, Índices Base Zero, foreach e while
+      // Prof. Antonio Izo Júnior
+
+      List<string> cores = new() { "azul", "verde", "roxo" };
+      Console.WriteLine($"Primeira cor (índice 0): {cores[0]}");
+      cores[1] = "amarelo"; // Altera a 2ª posição (índice 1)
+      cores.Add("vermelho"); // Acrescenta ao final
+
+      Console.WriteLine($"Total de cores (Count): {cores.Count}");
+      Console.WriteLine($"Último índice válido (Count - 1): {cores.Count - 1}");
+
+      foreach (string cor in cores)
+      {
+          Console.WriteLine($"-> Cor: {cor}");
+      }
+    quiz_inicial:
+      pergunta: "Em uma List<string> com Count == 3 elementos, qual é o índice do primeiro item, qual é o último índice válido e por que usamos 'tarefas.RemoveAt(numero - 1)' ao remover um item escolhido pelo usuário?"
+      alternativas:
+        - "Primeiro índice é 0; último índice válido é 2 (Count - 1); usamos 'numero - 1' porque o usuário vê a lista numerada a partir de 1, mas a lista guarda a partir do índice 0"
+        - "Primeiro índice é 1; último índice válido é 3 (Count); usamos 'numero - 1' para apagar o item anterior"
+        - "Primeiro índice é 0; último índice válido é 3; usamos 'numero - 1' porque o método RemoveAt exige números negativos"
+        - "List<string> em C# não possui índices numéricos, apenas chaves de texto"
+      correta_indice: 0
+      explicacao: "Conforme os Slides 4 e 12 da Aula 02 do Prof. Antonio Izo Júnior, os índices começam em 0, o último índice válido é Count - 1, e subtraímos 1 porque a pessoa vê a tarefa 1 enquanto a lista a guarda no índice 0."
+
+  - id: m04_validacao_excecoes_depuracao
+    ordem: 4
+    titulo: "Aula 2 (Parte 2): Validação com int.TryParse, Exceções (try / catch) e Depuração (Breakpoints)"
+    resumo: "Como impedir que entradas inválidas derrubem o programa usando int.TryParse(texto, out int numero), tratamento de falhas inesperadas com try / catch (FormatException), e investigação de bugs com Breakpoint, Step Over e Inspeção."
+    objetivos:
+      - "Validar entradas numéricas do usuário com segurança usando int.TryParse(texto, out int numero)"
+      - "Diferenciar quando aplicar TryParse (entrada esperada) versus try / catch (exceção inesperada)"
+      - "Aplicar o fluxo profissional de Depuração em 3 passos: Breakpoint, Step Over e Inspeção de variáveis"
+      - "Executar uma bateria de testes com entradas ruins (texto 'abc', lista vazia, índice 0 ou acima de Count)"
+    topicos:
+      - "Validação Segura com int.TryParse vs Exceções try / catch (FormatException)"
+      - "Depuração na Prática: Breakpoint, Step Over, Inspeção e Testes de Limite"
+    arquivo_conteudo: conteudos/m04_validacao_excecoes_depuracao.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart TD
+        A["Usuário digita: texto"] --> B{"int.TryParse(texto, out int n)"}
+        B -->|true (Sucesso)| C{"1 <= n && n <= tarefas.Count?"}
+        B -->|false (Ex.: 'abc')| D["Aviso: Digite um número válido!"]
+        C -->|Sim| E["tarefas.RemoveAt(n - 1)"]
+        C -->|Não (Ex.: 0 ou 99)| F["Aviso: Posição fora dos limites!"]
+    exemplo_codigo: |
+      using System;
+
+      // Aula 02 — Validação com TryParse e Tratamento com try / catch
+      // Prof. Antonio Izo Júnior
+
+      Console.Write("Digite um número inteiro (teste digitar 'abc' ou '12'): ");
+      string? texto = Console.ReadLine();
+
+      // 1. Forma recomendada para entrada esperada do usuário: TryParse
+      if (int.TryParse(texto, out int numero))
+      {
+          Console.WriteLine($"Sucesso com TryParse! Você digitou {numero}.");
+      }
+      else
+      {
+          Console.WriteLine("Entrada inválida! Digite um número inteiro válido.");
+      }
+
+      // 2. Tratamento de exceções inesperadas com try / catch
+      try
+      {
+          int valorConvertido = int.Parse(texto ?? "0");
+          Console.WriteLine($"Dobro do valor: {valorConvertido * 2}");
+      }
+      catch (FormatException)
+      {
+          Console.WriteLine("Capturado no catch(FormatException): O texto não era um número.");
+      }
+    quiz_inicial:
+      pergunta: "Qual é a regra prática ensinada nos Slides 7 e 8 da Aula 02 sobre quando usar 'int.TryParse' e quando usar 'try / catch' em C#?"
+      alternativas:
+        - "Use TryParse para validar entradas esperadas do usuário sem lançar exceção; use try/catch para lidar com falhas inesperadas que precisam de resposta controlada"
+        - "Use try/catch para todo if/else do programa e nunca use TryParse em aplicações de console"
+        - "TryParse só funciona com números negativos, enquanto try/catch só funciona com textos"
+        - "Ambos interrompem e fecham o programa imediatamente quando o usuário digita 'abc'"
+      correta_indice: 0
+      explicacao: "Conforme o Slide 8 da Aula 02 ('Regra prática'), usamos TryParse para validar entradas esperadas do usuário (como opções de menu) e try/catch para exceções inesperadas."
+
+  - id: m05_metodos_parametros_retorno
+    ordem: 5
+    titulo: "Aula 3 (Parte 1): Métodos na Prática — Responsabilidade Única, Parâmetros, Argumentos, void vs return e Escopo"
+    resumo: "Menos repetição e mais intenção: como dividir programas em métodos com responsabilidade clara, diferença entre definir e chamar, parâmetro vs argumento, quando usar void ou tipo + return e escopo de variáveis locais."
+    objetivos:
+      - "Aplicar o princípio '1 tarefa por método' para eliminar repetição e dar intenção ao código"
+      - "Distinguir claramente Definição de Método vs Chamada de Método e Parâmetro vs Argumento"
+      - "Escolher corretamente entre método void (ação sem resposta) e método com tipo + return (cálculo com resposta)"
+      - "Compreender o escopo de variáveis locais criadas dentro de um método"
+    topicos:
+      - "Definir vs Chamar e Parâmetro (Entrada) vs Argumento (Valor Enviado)"
+      - "Escolha do Formato: void vs tipo + return e Escopo de Variáveis Locais"
+    arquivo_conteudo: conteudos/m05_metodos_parametros_retorno.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart LR
+        A["Chamada: Somar(7, 5)"] -->|Argumentos: 7 e 5| B["Método: static int Somar(int a, int b)"]
+        B -->|Execução: a + b| C["Retorno: return 12;"]
+        C -->|int total = 12| D["Console.WriteLine(total)"]
+    exemplo_codigo: |
+      using System;
+
+      // Aula 03 — Menos Repetição, Mais Intenção: Métodos na Prática
+      // Prof. Antonio Izo Júnior
+
+      // 1. Método void sem parâmetros (Ação direta)
+      static void MostrarBoasVindas()
+      {
+          Console.WriteLine("Olá, turma de C# e .NET!");
+      }
+
+      // 2. Método void com Parâmetro (string nome)
+      static void Saudar(string nome)
+      {
+          Console.WriteLine($"Olá, {nome}! Bem-vindo(a) à Aula 03.");
+      }
+
+      // 3. Método com Tipo de Retorno (int) + return
+      static int Somar(int a, int b)
+      {
+          return a + b;
+      }
+
+      // Chamadas no fluxo principal:
+      MostrarBoasVindas();
+      Saudar("Ana");  // "Ana" é o argumento enviado para o parâmetro 'nome'
+      Saudar("Ravi"); // "Ravi" é o argumento enviado para o parâmetro 'nome'
+
+      int total = Somar(7, 5);
+      Console.WriteLine($"Resultado devolvido pelo return: {total}"); // 12
+    quiz_inicial:
+      pergunta: "De acordo com os Slides 6, 8 e 14 da Aula 03 do Prof. Antonio Izo Júnior, qual é a diferença exata entre Parâmetro e Argumento, e qual é a pergunta-guia para decidir entre 'void' e 'tipo + return'?"
+      alternativas:
+        - "Parâmetro é a variável declarada na entrada do método (ex.: string nome) e argumento é o valor enviado na chamada (ex.: \"Ana\"); a pergunta-guia é: 'Quem chamou precisa receber um resultado?'"
+        - "Parâmetro e argumento são sinônimos apenas para números inteiros; usa-se void quando o método tem laço for"
+        - "Argumento é o tipo de retorno do método e parâmetro é a palavra-chave static"
+        - "Usa-se return apenas em métodos void que não devolvem nenhum valor"
+      correta_indice: 0
+      explicacao: "No Slide 6: 'O parâmetro é a entrada; o argumento é o valor enviado na chamada'. No Slide 8: 'Pergunta-guia: quem chamou precisa receber um resultado? Se não -> void; se sim -> tipo + return'."
+
+  - id: m06_projeto_tarefas_poo
+    ordem: 6
+    titulo: "Aula 3 (Parte 2): Projeto Guiado Lista de Tarefas Modularizada em C# e Introdução a Classes e Objetos"
+    resumo: "Refatoração completa do gerenciador de tarefas em métodos coesos (MostrarMenu, AdicionarTarefa, ListarTarefas, RemoverTarefa e ConcluirTarefa), proteção de limites com early return e modelagem com Classes e Objetos."
+    objetivos:
+      - "Estruturar o laço principal while para delegar cada opção do menu ao seu método especialista"
+      - "Implementar cláusulas de guarda (if (tarefas.Count == 0) return;) e validação de limites (1 até Count)"
+      - "Implementar o desafio prático ConcluirTarefa(tarefas) removendo ou marcando a tarefa escolhida"
+      - "Compreender os conceitos fundamentais de POO em C#: Classe (molde), Objeto (instância), Propriedade ({ get; set; }) e Método"
+    topicos:
+      - "Projeto Lista de Tarefas em 4 Métodos + Desafio ConcluirTarefa"
+      - "Primeira Ideia de Classes e Objetos em C# (class Pessoa, Propriedades e Métodos)"
+    arquivo_conteudo: conteudos/m06_projeto_tarefas_poo.md
+    linguagem_codigo: csharp
+    diagrama_padrao: |
+      flowchart TD
+        M["while (opcao != 4) no Fluxo Principal"] --> M1["1 -> AdicionarTarefa(tarefas)"]
+        M --> M2["2 -> ListarTarefas(tarefas)"]
+        M --> M3["3 -> RemoverTarefa(tarefas)"]
+        M --> M4["4 -> Sair do Programa"]
+        M3 --> V{"1 <= num && num <= Count?"}
+        V -->|Sim| R["tarefas.RemoveAt(num - 1)"]
+        V -->|Não| E["Mensagem de Limite Inválido"]
+    exemplo_codigo: |
+      using System;
+      using System.Collections.Generic;
+
+      // Projeto Guiado Completo (Aulas 02 e 03) — Lista de Tarefas Modularizada em C#
+      // Prof. Antonio Izo Júnior
+
+      static void MostrarMenu()
+      {
+          Console.WriteLine("\n=== GERENCIADOR DE TAREFAS ===");
+          Console.WriteLine("1 - Adicionar tarefa");
+          Console.WriteLine("2 - Listar tarefas");
+          Console.WriteLine("3 - Concluir / Remover tarefa");
+          Console.WriteLine("4 - Sair");
+          Console.Write("Escolha uma opção: ");
+      }
+
+      static void MostrarAvisoListaVazia()
+      {
+          Console.WriteLine("Aviso: Não há tarefas cadastradas.");
+      }
+
+      static void AdicionarTarefa(List<string> tarefas)
+      {
+          Console.Write("Digite a descrição da tarefa: ");
+          string texto = (Console.ReadLine() ?? "").Trim();
+          if (texto.Length == 0)
+          {
+              Console.WriteLine("Tarefa em branco não pode ser adicionada!");
+              return;
+          }
+          tarefas.Add(texto);
+          Console.WriteLine("Tarefa adicionada com sucesso!");
+      }
+
+      static void ListarTarefas(List<string> tarefas)
+      {
+          if (tarefas.Count == 0)
+          {
+              MostrarAvisoListaVazia();
+              return;
+          }
+          for (int i = 0; i < tarefas.Count; i++)
+          {
+              Console.WriteLine($"{i + 1}. {tarefas[i]}");
+          }
+      }
+
+      static void RemoverTarefa(List<string> tarefas)
+      {
+          if (tarefas.Count == 0)
+          {
+              MostrarAvisoListaVazia();
+              return;
+          }
+          ListarTarefas(tarefas);
+          Console.Write("Número da tarefa para concluir/remover: ");
+          if (int.TryParse(Console.ReadLine(), out int numero) && numero >= 1 && numero <= tarefas.Count)
+          {
+              string removida = tarefas[numero - 1];
+              tarefas.RemoveAt(numero - 1);
+              Console.WriteLine($"Tarefa '{removida}' concluída e removida!");
+          }
+          else
+          {
+              Console.WriteLine($"Número inválido! Digite um valor entre 1 e {tarefas.Count}.");
+          }
+      }
+    quiz_inicial:
+      pergunta: "No método 'ListarTarefas(List<string> tarefas)' do Slide 13 da Aula 03, por que usamos 'if (tarefas.Count == 0) { Console.WriteLine(\"Lista vazia\"); return; }' logo no início e '${i + 1}. {tarefas[i]}' no laço for?"
+      alternativas:
+        - "O 'return;' em um método void encerra a execução mais cedo quando a lista está vazia (cláusula de guarda), e '${i + 1}' exibe a numeração amigável de 1 a Count para o usuário enquanto acessa o índice real 0 a Count - 1"
+        - "O 'return;' devolve o número 0 para o método Main, e '${i + 1}' pula o primeiro elemento da lista"
+        - "Sem o 'return;', o C# apaga todos os elementos da lista automaticamente"
+        - "O laço for em C# sempre começa no índice 1, por isso somamos 1 ao índice"
+      correta_indice: 0
+      explicacao: "Em métodos void, 'return;' sem valor serve para encerrar o método imediatamente após exibir o aviso de lista vazia. No for, i vai de 0 até Count - 1, mas mostramos i + 1 para o usuário ver 1, 2, 3..."
+

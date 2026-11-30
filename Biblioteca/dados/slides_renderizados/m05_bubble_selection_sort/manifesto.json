@@ -1,0 +1,280 @@
+{
+  "modulo_id": "m05_bubble_selection_sort",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "ESTRUTURA DE DADOS",
+      "resumo_texto": "Prof. Luiz Guilherme G. F. Spolador",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=1",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Ordenação",
+      "resumo_texto": "Ordenação · Ato de colocar um conjunto de dados em uma determinada ordem · predefinida",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=2",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Ordenação",
+      "resumo_texto": "A ordenação permite que o acesso aos dados seja feito de forma · mais eficiente · É parte de muitos métodos computacionais",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=3",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Ordenação",
+      "resumo_texto": "A ordenação é baseada em uma chave · A chave de ordenação é o campo do item utilizado para comparação · Valor armazenado em um array de inteiros",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=4",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Ordenação",
+      "resumo_texto": "Podemos usar qualquer tipo de chave · Deve existir uma regra de ordenação bem definida · Alguns tipos de ordenação",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=5",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Ordenação",
+      "resumo_texto": "Independente do tipo, a ordenação pode ser · Crescente · 1, 2, 3, 4, 5",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=6",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Ordenação",
+      "resumo_texto": "Os algoritmos de ordenação podem ser classificados como de · Ordenação interna · O conjunto de dados a ser ordenado cabe todo na memória principal",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=7",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Ordenação",
+      "resumo_texto": "Os algoritmos de ordenação podem ser classificados como de · Ordenação externa · O conjunto de dados a ser ordenado não cabe na memória principal",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=8",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Ordenação",
+      "resumo_texto": "Além disso, a ordenação pode ser estável ou não · Um algoritmo de ordenação é considerado estável se a ordem dos · elementos com chaves iguais não muda durante a ordenação",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=9",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 10,
+      "pagina_original": 10,
+      "titulo": "Ordenação",
+      "resumo_texto": "Exemplo · Dados não ordenados · 5a, 2, 5b, 3, 4, 1",
+      "arquivo_png": "slide_010.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_010.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=10",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 11,
+      "pagina_original": 11,
+      "titulo": "Ordenação",
+      "resumo_texto": "Os métodos de ordenação estudados podem ser divididos em · Básicos · Fácil implementação",
+      "arquivo_png": "slide_011.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_011.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=11",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 12,
+      "pagina_original": 12,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Algoritmo Bubble Sort · Também conhecido como ordenação por bolha · É um dos algoritmos de ordenação mais conhecidos que existem",
+      "arquivo_png": "slide_012.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_012.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=12",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 13,
+      "pagina_original": 13,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Funcionamento · Compara pares de valores adjacentes e os troca de lugar se · estiverem na ordem errada",
+      "arquivo_png": "slide_013.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_013.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=13",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 14,
+      "pagina_original": 14,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "",
+      "arquivo_png": "slide_014.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_014.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=14",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 15,
+      "pagina_original": 15,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Passo a passo · 1º iteração do-while: encontra o maior valor e o movimenta até a · última posição",
+      "arquivo_png": "slide_015.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_015.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=15",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 16,
+      "pagina_original": 16,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "2º iteração do-while: encontra o segundo maior valor e o · movimenta até a penúltima posição",
+      "arquivo_png": "slide_016.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_016.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=16",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 17,
+      "pagina_original": 17,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Processo continua até todo o array estar ordenado",
+      "arquivo_png": "slide_017.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_017.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=17",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 18,
+      "pagina_original": 18,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Vantagens · Simples e de fácil entendimento e implementação · Está entre os métodos de ordenação mais difundidos existentes",
+      "arquivo_png": "slide_018.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_018.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=18",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 19,
+      "pagina_original": 19,
+      "titulo": "Algoritmo Bubble Sort",
+      "resumo_texto": "Complexidade · Considerando um array com N elementos, o tempo de execução é: · O(N), melhor caso: os elementos já estão ordenados.",
+      "arquivo_png": "slide_019.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_019.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=19",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 20,
+      "pagina_original": 20,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "Também conhecido como ordenação por seleção · É outro algoritmo de ordenação bastante simples · A cada passo ele seleciona o melhor elemento para ocupar aquela",
+      "arquivo_png": "slide_020.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_020.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=20",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 21,
+      "pagina_original": 21,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "Funcionamento · A cada passo, procura o menor valor do array e o coloca na primeira · posição do array",
+      "arquivo_png": "slide_021.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_021.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=21",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 22,
+      "pagina_original": 22,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "",
+      "arquivo_png": "slide_022.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_022.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=22",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 23,
+      "pagina_original": 23,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "Passo a passo · Para cada posição i, procura no restante do array o menor valor · para ocupá-la",
+      "arquivo_png": "slide_023.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_023.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=23",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 24,
+      "pagina_original": 24,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "Para cada posição i, procura no restante do array o menor valor · para ocupá-la",
+      "arquivo_png": "slide_024.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_024.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=24",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    },
+    {
+      "numero": 25,
+      "pagina_original": 25,
+      "titulo": "Algoritmo Selection Sort",
+      "resumo_texto": "Vantagem · Simples de ser implementado · Não requer memória adicional",
+      "arquivo_png": "slide_025.png",
+      "imagem_url": "/api/midia/slides/m05_bubble_selection_sort/slide_025.png",
+      "pdf_url": "/api/midia/pdfs/ed1_aula5_bubble_selection.pdf#page=25",
+      "origem": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+      "eh_pdf_original": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 4 — Recursividade, Pilha de Chamadas e Busca Binária em C",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Módulo 4 — Recursividade e Call Stack em C",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Recursividade e Pilha de Chamadas em C",
+      "subtitulo": "Caso Base, Passo Recursivo, rastreamento na Call Stack, recursão com ponteiros e Busca Binária O(log N)",
+      "notas": "A recursividade é a base para os algoritmos de ordenação rápida (Merge Sort e Quick Sort) que veremos a seguir."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "As Duas Partes Obrigatórias de Toda Função Recursiva",
+      "esquerda": {
+        "titulo": "1. Caso Base (Condição de Parada)",
+        "itens": [
+          "Instância trivial resolvida diretamente",
+          "Não faz nova chamada recursiva",
+          "Ex.: if (n <= 1) return 1;",
+          "Sem Caso Base → Stack Overflow!"
+        ]
+      },
+      "direita": {
+        "titulo": "2. Passo Recursivo (Redução)",
+        "itens": [
+          "Chama a própria função com problema menor",
+          "Converge obrigatoriamente ao Caso Base",
+          "Ex.: return n * fatorial(n - 1);",
+          "Empilha um novo frame na Call Stack"
+        ]
+      },
+      "notas": "Toda função recursiva precisa diminuir o problema a cada passo até bater no Caso Base."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Fatorial e Soma de Vetor com Ponteiros em C",
+      "topicos": [
+        "Em fatorial(4): empilha fat(4) → fat(3) → fat(2) → fat(1)=1 e desempilha multiplicando (24)",
+        "Em soma_vetor(V, n): avança o ponteiro com (V + 1) e reduz (n - 1)"
+      ],
+      "codigo": "long fatorial(int n) {\n    if (n <= 1) return 1; // Caso Base\n    return n * fatorial(n - 1); // Passo Recursivo\n}\n\nint soma_vetor(const int *V, int n) {\n    if (n <= 0) return 0; // Caso Base\n    return *V + soma_vetor(V + 1, n - 1);\n}",
+      "linguagem": "c",
+      "notas": "Repare como soma_vetor usa aritmética de ponteiros: *V pega o elemento atual e V + 1 aponta para o restante do vetor."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Busca Binária Recursiva em C — O(log N)",
+      "topicos": [
+        "Exige que o vetor esteja ORDENADO",
+        "Compara a chave com V[meio]",
+        "Descarta metade do vetor a cada chamada recursiva!"
+      ],
+      "codigo": "int busca_binaria_rec(const int *V, int ini, int fim, int chave) {\n    if (ini > fim) return -1; // Caso Base: nao achou\n    int meio = ini + (fim - ini) / 2;\n\n    if (V[meio] == chave) return meio;\n    if (chave < V[meio])\n        return busca_binaria_rec(V, ini, meio - 1, chave);\n    return busca_binaria_rec(V, meio + 1, fim, chave);\n}",
+      "linguagem": "c",
+      "notas": "Como dividimos o espaço de busca por 2 a cada chamada, em um vetor de 1 milhão de itens fazemos no máximo 20 comparações!"
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula — Recursividade em C",
+      "topicos": [
+        "Caso Base interrompe as chamadas; Passo Recursivo reduz a entrada",
+        "Cada chamada recursiva aloca um Stack Frame na Pilha de Execução (LIFO)",
+        "Ausência de Caso Base esgota a memória Stack (Stack Overflow)",
+        "Busca Binária Recursiva opera em O(log N) em vetores ordenados"
+      ],
+      "notas": "Agora estamos prontos para os métodos de ordenação clássicos e recursivos."
+    }
+  ]
+}
+

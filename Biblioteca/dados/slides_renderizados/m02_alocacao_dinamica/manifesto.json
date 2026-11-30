@@ -1,0 +1,78 @@
+{
+  "modulo_id": "m02_alocacao_dinamica",
+  "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Alocação Dinâmica de Memória em C",
+      "resumo_texto": "Vamos aprender a solicitar memória sob medida em tempo de execução na Heap usando a biblioteca <stdlib.h>.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Alocação Estática vs Alocação Dinâmica (Slides 24 a 27)",
+      "resumo_texto": "Na alocação dinâmica, perguntamos ao usuário quantos elementos ele quer e alocamos exatamente esse tamanho.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "O Operador sizeof e as Funções de <stdlib.h> (Slides 28 a 38)",
+      "resumo_texto": "A diferença mais cobrada em prova: malloc recebe 1 argumento e traz lixo de memória; calloc recebe 2 argumentos e zera tudo.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Exemplo Prático: malloc() + Verificação NULL + free() (Slide 32)",
+      "resumo_texto": "Se a memória RAM acabar, malloc devolve NULL. Tentar escrever em um ponteiro NULL causa falha de segmentação (crash).",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Redimensionando com calloc() e realloc() (Slides 34 a 38)",
+      "resumo_texto": "Usar um ponteiro temporário no realloc evita perder o endereço antigo caso a realocação falhe e retorne NULL.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Resumo da Aula — Alocação Dinâmica em C",
+      "resumo_texto": "Você verá malloc e free novamente na implementação do Merge Sort em C!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 2 (Parte 1) — Coleções List<T>, Índices Base Zero, foreach e Laço while",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 2 — List<T>, foreach e while (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Programação · C# e .NET · Aula 02",
+      "titulo": "Faça o Programa Repetir e Guardar Dados",
+      "subtitulo": "Coleções genéricas List<string>, Add(), Count, índices baseados em zero (Count - 1), foreach e o ciclo while",
+      "notas": "Nesta aula vamos aprender a guardar listas dinâmicas de dados na memória com List<T> e repetir ações com foreach e while."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Uma Lista Guarda Vários Valores do Mesmo Tipo (Slide 3)",
+      "topicos": [
+        "List<string> cria uma lista de textos (o tipo entre < > define o que ela aceita)",
+        "Add(...) acrescenta um item ao final da lista",
+        "Count informa quantos itens existem na lista agora"
+      ],
+      "codigo": "using System.Collections.Generic;\n\nList<string> frutas = new();\nfrutas.Add(\"maçã\");\nfrutas.Add(\"pera\");\n\nConsole.WriteLine(frutas.Count); // 2",
+      "linguagem": "csharp",
+      "notas": "Para usar List<T>, importamos o namespace System.Collections.Generic."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Os Índices Começam em Zero — Não em Um! (Slides 4 e 12)",
+      "topicos": [
+        "Posições dos 3 primeiros itens: 0 · 1 · 2",
+        "O último índice válido de qualquer lista é sempre Count - 1",
+        "Ao remover tarefa escolhida pelo usuário (1..Count), usamos RemoveAt(indice - 1)!"
+      ],
+      "codigo": "List<string> cores = new()\n{\n    \"azul\", \"verde\", \"roxo\"\n};\n\nConsole.WriteLine(cores[0]); // \"azul\"\ncores[1] = \"amarelo\";        // Troca \"verde\"\ncores.Add(\"vermelho\");       // Posição 3\n\n// Por que - 1 ao remover?\n// A pessoa vê a tarefa 1; a lista guarda no índice 0!\n// tarefas.RemoveAt(indice - 1);",
+      "linguagem": "csharp",
+      "notas": "Acessar uma posição que não existe (como cores[10]) provoca erro. Sempre confira se o índice está entre 0 e Count - 1!"
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "foreach Visita Cada Item e while Repete com Condição (Slides 5 e 6)",
+      "topicos": [
+        "foreach (1 → 2 → 3): use quando quiser fazer algo com todos os itens; NÃO use para alterar a lista enquanto percorre!",
+        "Ciclo while tem 3 partes: 1. Condição (continua?), 2. Corpo (o que repete?), 3. Atualização (o que muda?)"
+      ],
+      "codigo": "// 1. Percorrendo com foreach (Slide 5)\nforeach (string fruta in frutas)\n{\n    Console.WriteLine(fruta);\n}\n\n// 2. Repetindo com while (Slide 6)\nConsole.WriteLine(\"Digite 0 para sair\");\nstring? entrada = Console.ReadLine();\nwhile (entrada != \"0\")\n{\n    Console.WriteLine(\"Você digitou: \" + entrada);\n    entrada = Console.ReadLine(); // Evita loop infinito!\n}",
+      "linguagem": "csharp",
+      "notas": "Se a variável da condição do while nunca for atualizada dentro do bloco, o programa entra em loop infinito."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 2 (Parte 1) — List<T> e Repetição",
+      "topicos": [
+        "List<string> guarda vários textos; Add() insere no fim e Count retorna a quantidade",
+        "O primeiro item mora no índice 0 e o último índice válido é Count - 1",
+        "A pessoa vê a tarefa 1 na tela, mas a lista guarda no índice 0 → RemoveAt(indice - 1)",
+        "foreach percorre todos os itens para leitura; while repete enquanto a condição for verdadeira"
+      ],
+      "notas": "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração."
+    }
+  ]
+}
+

@@ -1,0 +1,18 @@
+[
+  {
+    "titulo": "Diagrama Oficial de Ponteiro Apontando para Endereço de Memória",
+    "topico_wiki": "Pointer (computer programming)",
+    "descricao": "In computer science, a pointer is an object in many programming languages that stores a memory address. This can be that of another value located in computer memory, or in some cases, that of memory-mapped computer hardware. A pointer refer",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pointers.svg/330px-Pointers.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  },
+  {
+    "titulo": "Linguagem C Padrão ANSI/ISO (Dennis Ritchie)",
+    "topico_wiki": "C (programming language)",
+    "descricao": "C is a general-purpose programming language created in 1972 by Dennis Ritchie. By design, C gives programmers relatively direct access to the features of typical CPU architectures, customized for the target instruction set. It has been and ",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/C1stEdition.svg/330px-C1stEdition.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

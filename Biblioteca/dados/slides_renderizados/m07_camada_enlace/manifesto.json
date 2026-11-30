@@ -1,0 +1,54 @@
+{
+  "modulo_id": "m07_camada_enlace",
+  "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Camada de Enlace: MAC, ARP e Switches",
+      "resumo_texto": "Para fechar Redes I, vamos ver como um pacote IP é finalmente entregue de uma placa de rede para outra dentro da rede local.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Endereço IP (Lógico L3) vs Endereço MAC (Físico L2)",
+      "resumo_texto": "Ao atravessar roteadores na Internet, o IP de origem e destino final permanece no pacote, mas o MAC muda a cada salto!",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Protocolo ARP e Switch Camada 2",
+      "resumo_texto": "Lembre para a prova: ARP Request vai em Broadcast (FF:FF:FF:FF:FF:FF) e ARP Reply volta em Unicast.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Resumo da Aula 7",
+      "resumo_texto": "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+    }
+  ]
+}

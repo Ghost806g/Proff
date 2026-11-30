@@ -1,0 +1,54 @@
+{
+  "modulo_id": "m04_camada_transporte",
+  "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Camada de Transporte: TCP vs UDP",
+      "resumo_texto": "Enquanto a camada IP entrega pacotes até o computador, a Camada de Transporte entrega os dados para o aplicativo certo pela porta.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Comparativo Direto: TCP vs UDP",
+      "resumo_texto": "Em uma chamada de voz ou jogo online, receber um pacote atrasado retransmitido é pior do que pular para o quadro atual — por isso usa-se UDP.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "O Three-Way Handshake do TCP Passo a Passo",
+      "resumo_texto": "Repare que no passo 2 o servidor soma 1 ao seq do cliente (ack = x+1) para provar que recebeu o SYN.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Resumo da Aula 4",
+      "resumo_texto": "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+    }
+  ]
+}

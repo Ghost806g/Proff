@@ -1,0 +1,65 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 6 — Algoritmo Insertion Sort (Ordenação por Inserção) em C",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 7 (Parte 1) — Insertion Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Insertion Sort (Ordenação por Inserção)",
+      "subtitulo": "Analogia das cartas de baralho, deslocamento V[j] = V[j-1], código em C e rastreamento em [23, 4, 67, -8, 21]",
+      "notas": "O Insertion Sort funciona exatamente como organizamos cartas de baralho na mão da esquerda para a direita."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Como Funciona o Insertion Sort? (Slides 2 a 4)",
+      "topicos": [
+        "Analogia: pegar uma carta nova (aux = V[i]) e encaixá-la na posição correta entre as cartas já ordenadas à esquerda",
+        "Em vez de trocar pares repetidamente, DESLOCA os elementos maiores uma casa para a direita (V[j] = V[j - 1])",
+        "Abre a vaga exata e insere aux de uma só vez: V[j] = aux",
+        "É ESTÁVEL, In-Place (memória O(1)) e extremamente rápido para dados quase ordenados!"
+      ],
+      "destaque": "Condição de parada do for interno:  (j > 0) && (aux < V[j - 1])",
+      "notas": "Assim que encontra um elemento à esquerda menor ou igual a aux, o laço interno para imediatamente!"
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Implementação Oficial do Insertion Sort em C (Slide 3)",
+      "topicos": [
+        "Laço externo começa em i = 1 (considera V[0] já na mão)",
+        "aux = V[i] guarda a carta atual",
+        "V[j] = V[j - 1] empurra as cartas maiores para a frente"
+      ],
+      "codigo": "void insertionSort(int *V, int N) {\n    int i, j, aux;\n    for (i = 1; i < N; i++) {\n        aux = V[i];\n        for (j = i; (j > 0) && (aux < V[j - 1]); j--) {\n            V[j] = V[j - 1];\n        }\n        V[j] = aux;\n    }\n}",
+      "linguagem": "c",
+      "notas": "Repare na elegância: são apenas 8 linhas de código em C."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Passo a Passo em V = [23, 4, 67, -8, 21] (Slides 4 a 6)",
+      "cabecalho": ["Passo (i)", "Carta (aux)", "Deslocamentos para a Frente", "Vetor Após Inserção"],
+      "linhas": [
+        ["Inicial", "—", "V[0]=23 já começa na mão", "[23, 4, 67, -8, 21]"],
+        ["i = 1", "aux = 4", "23 > 4 → move 23 p/ V[1]; insere 4 em V[0]", "[4, 23, 67, -8, 21]"],
+        ["i = 2", "aux = 67", "23 < 67 → manter! (0 deslocamentos)", "[4, 23, 67, -8, 21]"],
+        ["i = 3", "aux = -8", "Move 67, 23 e 4 uma casa à frente; insere -8 em V[0]", "[-8, 4, 23, 67, 21]"],
+        ["i = 4", "aux = 21", "Move 67 e 23 p/ frente; insere 21 em V[2]", "[-8, 4, 21, 23, 67]"]
+      ],
+      "nota": "No passo i = 3 (aux = -8), os 3 valores maiores (4, 23 e 67) avançam uma posição para abrir a vaga V[0].",
+      "notas": "Esse rastreamento com aux = -8 no Slide 4 é pergunta clássica de prova!"
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)",
+      "topicos": [
+        "Melhor Caso: O(N) — quando o vetor já está ordenado, o for interno nunca executa",
+        "Pior Caso: O(N²) — quando o vetor está em ordem inversamente ordenada (decrescente)",
+        "É um algoritmo ESTÁVEL (não troca elementos de chaves iguais)",
+        "Método ideal para vetores pequenos ou para adicionar novos itens a uma tabela já ordenada"
+      ],
+      "notas": "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos."
+    }
+  ]
+}
+

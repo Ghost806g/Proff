@@ -1,0 +1,9 @@
+Pasta reservada para arquivos .zim da Wikipédia / Wikibooks offline (Kiwix).
+
+Como ativar a Wikipédia 100% offline no Windows:
+1. Baixe um arquivo .zim (ex: wikipedia_pt_all_mini ou wikipedia_pt_computer) em:
+   https://library.kiwix.org/
+2. Salve o arquivo .zim aqui dentro de Biblioteca/dados/kiwix/
+3. Baixe o Kiwix Tools (kiwix-serve.exe) no site oficial da Kiwix e execute:
+   kiwix-serve --port=8888 Biblioteca/dados/kiwix/*.zim
+4. O plugin Kiwix do ProjetoProfessor detecta o servidor local automaticamente em http://127.0.0.1:8888.

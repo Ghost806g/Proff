@@ -1,0 +1,61 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 4 — Camada de Transporte: TCP vs UDP e Three-Way Handshake",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 4 — Camada de Transporte (TCP e UDP)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 4",
+      "titulo": "Camada de Transporte: TCP vs UDP",
+      "subtitulo": "Multiplexação por portas lógicas, Three-Way Handshake (SYN, SYN-ACK, ACK) e controle de fluxo",
+      "notas": "Enquanto a camada IP entrega pacotes até o computador, a Camada de Transporte entrega os dados para o aplicativo certo pela porta."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Comparativo Direto: TCP vs UDP",
+      "esquerda": {
+        "titulo": "TCP (Confiável e Orientado a Conexão)",
+        "itens": [
+          "Exige Three-Way Handshake antes de enviar dados",
+          "Garante entrega, ordem (Seq) e retransmissão (ACK)",
+          "Possui controle de fluxo e de congestionamento",
+          "Usado em: Web (HTTP/HTTPS), SSH, E-mail, Bancos"
+        ]
+      },
+      "direita": {
+        "titulo": "UDP (Rápido e Sem Conexão)",
+        "itens": [
+          "Envia imediatamente sem handshake prévio",
+          "Não retransmite pacotes perdidos (menor latência)",
+          "Cabeçalho mínimo de apenas 8 bytes",
+          "Usado em: DNS (53), Jogos Online, VoIP, Streaming ao vivo"
+        ]
+      },
+      "notas": "Em uma chamada de voz ou jogo online, receber um pacote atrasado retransmitido é pior do que pular para o quadro atual — por isso usa-se UDP."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O Three-Way Handshake do TCP Passo a Passo",
+      "topicos": [
+        "1º Passo (SYN): Cliente pede abertura de conexão e envia número de sequência inicial x",
+        "2º Passo (SYN-ACK): Servidor confirma ack = x + 1 e envia sua sequência y",
+        "3º Passo (ACK): Cliente confirma ack = y + 1 e a conexão fica ESTABLISHED"
+      ],
+      "codigo": "Cliente                               Servidor\n  |                                      |\n  |--- 1. SYN (seq = x) ---------------->|\n  |                                      |\n  |<-- 2. SYN + ACK (seq = y, ack = x+1)-|\n  |                                      |\n  |--- 3. ACK (seq = x+1, ack = y+1) --->|\n  |                                      |\n  |==== CONEXAO TCP ESTABELECIDA ========|",
+      "linguagem": "text",
+      "notas": "Repare que no passo 2 o servidor soma 1 ao seq do cliente (ack = x+1) para provar que recebeu o SYN."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 4",
+      "topicos": [
+        "Portas lógicas (0 a 65535) identificam o processo/aplicação (80=HTTP, 443=HTTPS, 53=DNS, 22=SSH)",
+        "TCP garante confiabilidade e ordem via números de sequência, ACKs e Three-Way Handshake",
+        "UDP prioriza baixa latência e mínimo overhead sem estabelecimento de conexão"
+      ],
+      "notas": "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes."
+    }
+  ]
+}
+

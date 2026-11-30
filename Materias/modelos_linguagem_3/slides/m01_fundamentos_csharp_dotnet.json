@@ -1,0 +1,75 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 1 (Parte 1) — Plataforma .NET, CLI dotnet, Variáveis, Tipos e camelCase em C#",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 1 — C# e .NET (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Modelos de Linguagens de Programação III · C# e .NET",
+      "titulo": "Primeiros Passos com C# e Plataforma .NET",
+      "subtitulo": "Diferença entre C# e .NET, comandos do SDK (dotnet), variáveis, tipos de dados (string, int, double, bool) e camelCase",
+      "notas": "Bem-vindos a Modelos de Linguagens de Programação III! Vamos começar entendendo a diferença entre a linguagem C# e a plataforma .NET."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Linguagem C# vs Plataforma .NET (Tutorial Aula 1, p. 2)",
+      "esquerda": {
+        "titulo": "Linguagem C# (C-Sharp)",
+        "itens": [
+          "Forma de escrever as instruções do programa",
+          "Linguagem moderna, fortemente tipada e orientada a objetos",
+          "Cria apps de console, sistemas web, APIs, serviços e jogos"
+        ]
+      },
+      "direita": {
+        "titulo": "Plataforma .NET (SDK + Runtime)",
+        "itens": [
+          "Conjunto de ferramentas e ambiente que constrói e roda o programa",
+          "Inclui o compilador, bibliotecas base e CLI dotnet",
+          "Roda no Windows, Linux e macOS"
+        ]
+      },
+      "notas": "Pense no C# como o idioma em que você escreve as instruções, e no .NET como o motor e a caixa de ferramentas que compilam e executam o código."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Comandos Essenciais do SDK .NET no Terminal (Página 2)",
+      "cabecalho": ["Comando no Terminal", "O que executa na prática"],
+      "linhas": [
+        ["dotnet --version", "Verifica se o SDK do .NET está instalado e mostra a versão ativa"],
+        ["dotnet new console -n MeuPrimeiroApp", "Cria uma nova aplicação de console C# na pasta MeuPrimeiroApp"],
+        ["dotnet run --project MeuPrimeiroApp", "Compila o arquivo Program.cs e executa o programa no console"],
+        ["Console.WriteLine(\"Olá, mundo!\");", "Exibe a mensagem na tela e pula para a linha seguinte"]
+      ],
+      "nota": "No arquivo Program.cs do .NET moderno, o programa pode começar diretamente com Console.WriteLine!",
+      "notas": "Sempre confira primeiro com dotnet --version se o SDK está disponível na máquina."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Variáveis, Tipos de Dados e camelCase (Página 3 — Figura 2)",
+      "topicos": [
+        "string representa texto entre aspas duplas",
+        "int representa números inteiros; double números com casas decimais",
+        "bool guarda apenas true (verdadeiro) ou false (falso)",
+        "Use camelCase para variáveis: nomeDoCliente, totalCompra, gostaDeCSharp"
+      ],
+      "codigo": "// 02 — Variáveis e tipos em C#\nstring nome = \"Ana\";\nint idade = 20;\ndouble altura = 1.68;\nbool gostaDeCSharp = true;\n\nConsole.WriteLine(nome);\nConsole.WriteLine(idade);\nConsole.WriteLine(altura);\nConsole.WriteLine(gostaDeCSharp);",
+      "linguagem": "csharp",
+      "notas": "Em C#, toda variável tem um nome e um tipo. Prefira nomes claros em camelCase em vez de x ou dado."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Os 5 Erros Comuns e Como Investigar (Página 6)",
+      "topicos": [
+        "1. Erro de escrita (Case-Sensitivity): Console e console não são a mesma coisa em C#!",
+        "2. Ponto e vírgula (;): coloque ; ao final de cada instrução",
+        "3. Chaves ({ }): confira se cada { que abre possui uma } correspondente que fecha",
+        "4. Mensagem de erro: leia a 1ª mensagem com atenção (ela indica o arquivo e a linha exata)",
+        "5. Mudança sem efeito: sempre salve o arquivo (Ctrl+S) antes de rodar o programa!"
+      ],
+      "notas": "Quando aparecerem vários erros no terminal, corrija sempre o primeiro da lista e compile novamente."
+    }
+  ]
+}
+

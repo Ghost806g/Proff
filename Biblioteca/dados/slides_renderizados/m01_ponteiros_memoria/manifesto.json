@@ -1,0 +1,114 @@
+{
+  "modulo_id": "m01_ponteiros_memoria",
+  "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Ponteiros em C: Memória, Vetores, Structs e Swap",
+      "resumo_texto": "Ponteiros são o coração da linguagem C. Vamos entender como variáveis moram na memória RAM e como manipulá-las pelo endereço.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "O que é um Ponteiro em C? (Slides 2 a 4)",
+      "resumo_texto": "Pense na memória RAM como um prédio cheio de gavetas numeradas: o ponteiro é um papel onde anotamos o número da gaveta.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Os Dois Operadores Essenciais: & vs *",
+      "resumo_texto": "O & descobre o endereço; o * viaja até o endereço e mexe no valor guardado lá dentro.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Exemplo Clássico: idade e ptr_idade (Slide 6)",
+      "resumo_texto": "Observe a linha *ptr_idade = 30: não tocamos no nome idade, mas o valor de idade na main mudou de 25 para 30.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Por que ponteiros têm tipo? Aritmética ptr++ (Slides 5 e 15)",
+      "resumo_texto": "O tipo do ponteiro ensina ao compilador quantos bytes pular a cada ptr++ para cair exatamente no próximo elemento.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Ponteiros e Vetores: *(ptr + i) == v[i] (Slides 7 a 12)",
+      "resumo_texto": "Como o vetor ocupa blocos vizinhos na RAM, somar 1 ao ponteiro salta exatamente 4 bytes para o próximo int.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Ponteiros para Structs (->) e **pp_x (Slides 14 e 17)",
+      "resumo_texto": "Em C usamos ponto (joao.matricula) quando temos a struct, e seta (ptr_aluno->matricula) quando temos um ponteiro para a struct.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Passagem por Valor vs Referência: Swap (Slides 21 a 23)",
+      "resumo_texto": "Essa comparação entre swap_errado e swap_correto é questão clássica de prova: lembre de passar &x e &y e usar *a e *b.",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Resumo da Aula — Ponteiros em C",
+      "resumo_texto": "Domine esses 5 pontos antes de avançar para Alocação Dinâmica com malloc e free.",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m01_ponteiros_memoria/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m01_ponteiros_memoria_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uO3bJ6Zc1DlrsYeY5UITSv1pCxeal3wEp8V7tso551c/edit"
+    }
+  ]
+}

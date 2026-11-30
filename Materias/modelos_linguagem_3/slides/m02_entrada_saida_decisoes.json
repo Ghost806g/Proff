@@ -1,0 +1,63 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 1 (Parte 2) — Entrada/Saída, Interpolação ($), ??, if/else, for e Calculadora de Média",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 1 — Entrada, Decisões e Média (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Modelos de Linguagens de Programação III · C# e .NET",
+      "titulo": "Entrada/Saída, Decisões (if/else) e Calculadora de Média",
+      "subtitulo": "Console.ReadLine(), coalescência nula (??), interpolação ($), operadores relacionais, laço for e operador ternário",
+      "notas": "Agora vamos tornar nossos programas C# interativos: ler dados do teclado, tomar decisões com if/else e construir a Calculadora de Média."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Entrada de Dados, Operador ?? e Interpolação $ (Página 3)",
+      "topicos": [
+        "Console.ReadLine() lê uma linha digitada pelo usuário",
+        "O operador ?? entrega um texto padrão (\"visitante\") caso a leitura seja null",
+        "O símbolo $ antes das aspas ativa a interpolação de strings com {nome}"
+      ],
+      "codigo": "// 03 — Entrada e saída (Figura 3)\nConsole.Write(\"Qual é o seu nome? \");\nstring nome = Console.ReadLine() ?? \"visitante\";\n\nConsole.WriteLine($\"Olá, {nome}!\");",
+      "linguagem": "csharp",
+      "notas": "A interpolação $\"Olá, {nome}!\" deixa o código muito mais limpo do que concatenar vários pedaços com o sinal de +."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Decisões com if / else e Repetição com for (Página 4)",
+      "topicos": [
+        "if executa quando a condição é verdadeira; else executa caso contrário",
+        "Atenção: == compara dois valores; = atribui um valor à variável!",
+        "O laço for é ideal quando sabemos quantas repetições queremos (1 até 5)"
+      ],
+      "codigo": "// 04 — Decisões com if / else\nint idade = 18;\nif (idade >= 18)\n    Console.WriteLine(\"Maior de idade\");\nelse\n    Console.WriteLine(\"Menor de idade\");\n\n// 05 — Repetição com for (1 a 5)\nfor (int numero = 1; numero <= 5; numero++)\n{\n    Console.WriteLine(numero);\n}",
+      "linguagem": "csharp",
+      "notas": "No laço for, numero começa em 1, continua enquanto numero <= 5 e numero++ soma 1 a cada volta."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Mini Projeto: Calculadora de Média (Página 5 — Figura 8)",
+      "topicos": [
+        "double.Parse converte o texto digitado para número decimal",
+        "O formato {media:F1} exibe a média com 1 casa decimal",
+        "media >= 7 ? \"Aprovado\" : \"Estude mais\" é o operador condicional ternário"
+      ],
+      "codigo": "// 08 — Mini projeto: média (Figura 8)\nConsole.Write(\"Nota 1: \");\ndouble nota1 = double.Parse(Console.ReadLine() ?? \"0\");\n\nConsole.Write(\"Nota 2: \");\ndouble nota2 = double.Parse(Console.ReadLine() ?? \"0\");\n\ndouble media = (nota1 + nota2) / 2;\nConsole.WriteLine($\"Média: {media:F1}\");\nConsole.WriteLine(media >= 7 ? \"Aprovado\" : \"Estude mais\");",
+      "linguagem": "csharp",
+      "notas": "Nunca esqueça os parênteses em (nota1 + nota2) / 2, senão a divisão é feita apenas na nota2!"
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo e Desafios da Aula 1",
+      "topicos": [
+        "Console.ReadLine() ?? \"padrão\" evita valores nulos na leitura do teclado",
+        "Interpolação $\"Média: {media:F1}\" formata números reais com 1 casa decimal",
+        "Em C#, == compara igualdade, != testa diferença e = faz atribuição",
+        "Operador ternário (condicao ? texto1 : texto2) escolhe entre dois resultados em 1 linha"
+      ],
+      "notas": "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!"
+    }
+  ]
+}
+

@@ -1,0 +1,54 @@
+{
+  "modulo_id": "m02_osi_tcpip",
+  "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Modelo OSI, Pilha TCP/IP e Encapsulamento",
+      "resumo_texto": "Dividir a rede em camadas permite trocar o Wi-Fi por fibra óptica na Camada 1 sem precisar alterar uma linha do navegador HTTP na Camada 7.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "As 7 Camadas do Modelo OSI e suas PDUs",
+      "resumo_texto": "Memorize as 4 PDUs principais de cima para baixo: Mensagem (L7) → Segmento (L4) → Pacote (L3) → Quadro (L2) → Bits (L1).",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Como Funciona o Encapsulamento?",
+      "resumo_texto": "É exatamente como colocar uma carta dentro de um envelope interno (TCP), depois em uma caixa com CEP (IP) e por fim no caminhão (Ethernet).",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Resumo da Aula 2",
+      "resumo_texto": "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+    }
+  ]
+}

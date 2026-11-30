@@ -1,0 +1,66 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 3 (Parte 2) — Projeto Lista de Tarefas com Métodos e Introdução a Classes e Objetos",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 3 — Projeto Guiado e Classes em C# (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Programação · C# e .NET · Aula 03",
+      "titulo": "Projeto Guiado: Lista de Tarefas + Classes em C#",
+      "subtitulo": "Separando a lista de tarefas em 4 métodos, proteção de limites com return; e primeira ideia de Classes e Objetos",
+      "notas": "Vamos concluir a Aula 03 montando a Lista de Tarefas 100% modularizada em métodos e revisando a modelagem com Classes e Objetos."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Separando a Lista de Tarefas em 4 Ações (Slide 11)",
+      "cabecalho": ["Ordem", "Assinatura do Método", "Responsabilidade Clara"],
+      "linhas": [
+        ["01", "MostrarMenu()", "Exibe as opções numeradas (1 a 4) na tela"],
+        ["02", "AdicionarTarefa(tarefas)", "Lê e guarda um texto válido na List<string>"],
+        ["03", "ListarTarefas(tarefas)", "Se vazia, avisa e dá return; senão mostra itens 1..Count"],
+        ["04", "RemoverTarefa(tarefas) / Concluir", "Confirma que o número está entre 1 e Count e faz RemoveAt(n - 1)"]
+      ],
+      "nota": "Cada método recebe a lista por parâmetro, faz uma única tarefa e deixa o menu while continuar no controle!",
+      "notas": "Planejar os métodos antes de codificar evita misturar leitura, validação e impressão no mesmo bloco."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O Menu Escolhe a Ação; o Método Executa o Detalhe (Slide 12)",
+      "topicos": [
+        "1. Deixe o while (opcao != 4) responsável por repetir o menu",
+        "2. Chame o método adequado conforme a opção escolhida",
+        "3. Implemente cada método abaixo do fluxo principal"
+      ],
+      "codigo": "using System.Collections.Generic;\n\nList<string> tarefas = new();\nint opcao = 0;\n\nwhile (opcao != 4)\n{\n    MostrarMenu();\n    int.TryParse(Console.ReadLine(), out opcao);\n\n    if (opcao == 1)\n        AdicionarTarefa(tarefas);\n    else if (opcao == 2)\n        ListarTarefas(tarefas);\n    else if (opcao == 3)\n        RemoverTarefa(tarefas);\n}",
+      "linguagem": "csharp",
+      "notas": "Olhe como o laço while principal ficou limpo e fácil de ler: você bate o olho e entende tudo o que o programa faz."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Proteja os Limites Antes de Alterar a Lista (Slide 13)",
+      "topicos": [
+        "Em ListarTarefas: se tarefas.Count == 0, avisa e usa return; para sair mais cedo",
+        "No for: exibe ${i + 1}. {tarefas[i]} (numeração 1..Count para o usuário)",
+        "Ao remover/concluir: confirme 1 <= numero <= Count e use RemoveAt(numero - 1)"
+      ],
+      "codigo": "static void ListarTarefas(List<string> tarefas)\n{\n    if (tarefas.Count == 0)\n    {\n        Console.WriteLine(\"Lista vazia\");\n        return;\n    }\n    for (int i = 0; i < tarefas.Count; i++)\n        Console.WriteLine($\"{i + 1}. {tarefas[i]}\");\n}",
+      "linguagem": "csharp",
+      "notas": "Teste sempre os 4 cenários do Slide 13: A) Listar vazia, B) Adicionar em branco, C) Remover 0, válido e acima do total, D) Sair."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Primeira Ideia de Classes e Objetos em C# (Tutorial Aula 1, p. 5)",
+      "topicos": [
+        "Classe (class Pessoa): é o molde que descreve um tipo de objeto",
+        "Objeto (new Pessoa()): é cada instância criada a partir do molde com seus próprios dados",
+        "Propriedade (Nome { get; set; }): guarda informação",
+        "Método (Apresentar()): executa uma ação"
+      ],
+      "codigo": "// 07 — Classes e objetos (Figura 7)\nclass Pessoa\n{\n    public string Nome { get; set; } = \"\";\n\n    public void Apresentar()\n    {\n        Console.WriteLine($\"Olá, sou {Nome}.\");\n    }\n}\n\n// Criando um objeto a partir do molde:\nPessoa p = new Pessoa { Nome = \"Ana\" };\np.Apresentar(); // Olá, sou Ana.",
+      "linguagem": "csharp",
+      "notas": "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!"
+    }
+  ]
+}
+

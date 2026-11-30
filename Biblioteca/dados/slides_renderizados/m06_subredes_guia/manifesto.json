@@ -1,0 +1,114 @@
+{
+  "modulo_id": "m06_subredes_guia",
+  "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Sub-redes na Prática: Guia Visual",
+      "resumo_texto": "Nesta aula vamos dominar o cálculo de sub-redes pelo Método do Salto (256 - máscara) sem precisar converter tudo para binário na hora da prova.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "A Matemática de 1 Octeto (Slides 3 e 4)",
+      "resumo_texto": "Todo octeto tem 8 bits com pesos fixos de 128 até 1. Na máscara, os bits 1 ficam sempre acumulados à esquerda.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Regra de Ouro da Máscara e Fórmulas (Slides 5 a 7)",
+      "resumo_texto": "Basta contar quantos bits zero restaram na máscara para achar o total de IPs e de computadores válidos.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Tabela de Consulta Rápida (/24 até /30 — Slide 8)",
+      "resumo_texto": "Repare que a cada bit emprestado para a rede, o salto cai pela metade e o número de sub-redes dobra.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "A Fórmula do Salto Mágico (Slide 11)",
+      "resumo_texto": "O Salto diz de quanto em quanto os endereços de Rede avançam: 0, 64, 128, 192.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "O Método dos 6 Passos (Slide 10)",
+      "resumo_texto": "Seguindo essa ordem (Rede -> Próxima Rede -> Broadcast = Próxima Rede - 1), você nunca erra um cálculo.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Tabela Completa do Cenário /26 (Salto 64 — Slide 15)",
+      "resumo_texto": "Como 20 e 55 caem dentro da faixa .1 até .62 da 1ª sub-rede, as duas máquinas conversam diretamente pelo Switch.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Desafio 2: Classe B no 3º Octeto (Slide 21)",
+      "resumo_texto": "Quando o octeto misto está no 3º octeto (255.255.192.0), o salto 64 acontece no 3º octeto, e o 4º octeto vai de 0 até 255.",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "As 3 Regras de Ouro do Roteamento (Slide 23)",
+      "resumo_texto": "Essas 3 regras eliminam 80% das pegadinhas de prova em segundos: viu Rede ímpar ou Broadcast par, já sabe que a alternativa está errada.",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m06_subredes_guia/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m06_subredes_guia_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D5pgN-YMKNfKJJ45DCPtXpjPSrmhpVxjjzwGvbaiAFM/edit"
+    }
+  ]
+}

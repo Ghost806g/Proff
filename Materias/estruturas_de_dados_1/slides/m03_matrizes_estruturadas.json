@@ -1,0 +1,74 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 3 — Matrizes em C, Triângulo de Pascal e Problemas Práticos",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 4 — Dados Estruturados: Matriz em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Dados Estruturados: Matrizes em C",
+      "subtitulo": "Declaração mat[L][C], laços aninhados, Diagonal Principal (i == j), Triângulo de Pascal e Fazenda",
+      "notas": "Nesta aula unificamos todo o conteúdo de matrizes bidimensionais em C e o algoritmo dos 3 passos do Triângulo de Pascal."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "O que é uma Matriz Bidimensional em C? (Slides 2 a 6)",
+      "topicos": [
+        "Estrutura homogênea organizada em Linhas (i) e Colunas (j): tipo nome[L][C];",
+        "Uma matriz int mat[3][4] possui 3 linhas (0..2) e 4 colunas (0..3) = 12 inteiros",
+        "Na memória RAM, o C armazena a matriz como um vetor de vetores contíguo (Row-Major)",
+        "Exige 2 laços for aninhados: o externo percorre a linha i e o interno percorre a coluna j"
+      ],
+      "destaque": "Diagonal Principal de uma matriz quadrada N x N: elementos onde a linha é igual à coluna (i == j)!",
+      "notas": "Sempre lembre que em C os índices começam em 0: a primeira célula é mat[0][0] e a última é mat[L-1][C-1]."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Leitura, Impressão e Diagonal Principal (Slides 7 a 9)",
+      "topicos": [
+        "for (i = 0; i < N; i++) controla a linha",
+        "for (j = 0; j < N; j++) controla a coluna",
+        "if (i == j) filtra a Diagonal Principal"
+      ],
+      "codigo": "#include <stdio.h>\n\nint main() {\n    int mat[3][3] = {\n        {10, 20, 30},\n        {40, 50, 60},\n        {70, 80, 90}\n    };\n    int soma_diag = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            if (i == j) soma_diag += mat[i][j];\n        }\n    }\n    printf(\"Soma Diagonal: %d\\n\", soma_diag); // 150\n    return 0;\n}",
+      "linguagem": "c",
+      "notas": "A diagonal principal aqui soma mat[0][0] (10) + mat[1][1] (50) + mat[2][2] (90) = 150."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Algoritmo dos 3 Passos do Triângulo de Pascal (Slides 10 a 14)",
+      "topicos": [
+        "Passo 1: Construir uma matriz quadrada a[n][n] inicializada inteiramente com zeros (0)",
+        "Passo 2: Preencher toda a primeira coluna (j == 0) com o valor 1 → a[i][0] = 1",
+        "Passo 3: Para cada linha i = 1..n-1 e coluna j = 1..i, somar os dois elementos acima:",
+        "Fórmula oficial em C:  a[i][j] = a[i - 1][j - 1] + a[i - 1][j];"
+      ],
+      "destaque": "a[i-1][j-1] é o vizinho acima-esquerda  |  a[i-1][j] é o vizinho exatamente acima.",
+      "notas": "Esse algoritmo de 3 passos do Prof. Luiz Guilherme cai direto em prova: memorize a fórmula a[i][j] = a[i-1][j-1] + a[i-1][j]."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Implementação em C do Triângulo de Pascal (Slide 14)",
+      "topicos": [
+        "O laço interno no Passo 3 vai apenas até j <= i (triângulo inferior)",
+        "Imprime 1, depois 1 1, depois 1 2 1, depois 1 3 3 1, depois 1 4 6 4 1"
+      ],
+      "codigo": "int a[5][5] = {0}; // Passo 1: matriz de zeros\n\nfor (int i = 0; i < 5; i++) {\n    a[i][0] = 1; // Passo 2: 1a coluna recebe 1\n}\n\nfor (int i = 1; i < 5; i++) {\n    for (int j = 1; j <= i; j++) {\n        // Passo 3: soma acima-esq + acima\n        a[i][j] = a[i - 1][j - 1] + a[i - 1][j];\n    }\n}",
+      "linguagem": "c",
+      "notas": "Veja como o código em C traduz literalmente os 3 passos dos slides."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)",
+      "topicos": [
+        "Soma de Linha i (ex.: total produzido em um ano i): fixa i e varia j nas colunas",
+        "Soma de Coluna j (ex.: total de uma cultura j): fixa j e varia i nas linhas",
+        "Média Ponderada: multiplica cada nota mat[i][j] pelo peso[j] e divide pela soma dos pesos",
+        "Com ponteiro simples int *p = &mat[0][0], *(p + k) percorre toda a matriz linearmente!"
+      ],
+      "notas": "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes."
+    }
+  ]
+}
+

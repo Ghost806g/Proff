@@ -1,0 +1,10 @@
+[
+  {
+    "titulo": "Fluxograma de Decisão Condicional if / else e Operador Ternário",
+    "topico_wiki": "Conditional (computer programming)",
+    "descricao": "In computer programming, a conditional statement directs program control flow based on the value of a condition; a Boolean expression. A conditional expression evaluates to a value without the side-effect of changing control flow.",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/If-Then-Else-diagram.svg/330px-If-Then-Else-diagram.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Conditional_(computer_programming)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

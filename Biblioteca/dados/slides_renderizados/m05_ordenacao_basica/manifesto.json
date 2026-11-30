@@ -1,0 +1,78 @@
+{
+  "modulo_id": "m05_ordenacao_basica",
+  "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Ordenação: Bubble Sort e Selection Sort",
+      "resumo_texto": "Vamos estudar os conceitos fundamentais de ordenação e os dois primeiros algoritmos em C dos slides do Prof. Luiz Guilherme.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Fundamentos e Estabilidade (Slides 2 a 9)",
+      "resumo_texto": "Estabilidade é fundamental quando ordenamos structs (ex.: ordenar alunos por nome e depois por turma mantendo a ordem alfabética).",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Bubble Sort em C (Método da Bolha — Slides 10 a 14)",
+      "resumo_texto": "Essa implementação com do-while(continua != 0) e fim-- é exatamente a cobrada nos slides do Prof. Luiz Guilherme.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Rastreamento do Bubble Sort em V = [23, 4, 67, -8, 21] (Slides 15 a 17)",
+      "resumo_texto": "Veja que a cada passada do laço externo, o maior valor restante flutua até a direita.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Selection Sort em C (Ordenação por Seleção — Slides 19 a 22)",
+      "resumo_texto": "Mesmo que o vetor já esteja 100% ordenado, o laço interno j procura o menor até o fim, resultando sempre em O(N²).",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)",
+      "resumo_texto": "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+    }
+  ]
+}

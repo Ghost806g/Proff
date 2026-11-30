@@ -1,0 +1,78 @@
+{
+  "modulo_id": "m03_matrizes_estruturadas",
+  "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Dados Estruturados: Matrizes em C",
+      "resumo_texto": "Nesta aula unificamos todo o conteúdo de matrizes bidimensionais em C e o algoritmo dos 3 passos do Triângulo de Pascal.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "O que é uma Matriz Bidimensional em C? (Slides 2 a 6)",
+      "resumo_texto": "Sempre lembre que em C os índices começam em 0: a primeira célula é mat[0][0] e a última é mat[L-1][C-1].",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Leitura, Impressão e Diagonal Principal (Slides 7 a 9)",
+      "resumo_texto": "A diagonal principal aqui soma mat[0][0] (10) + mat[1][1] (50) + mat[2][2] (90) = 150.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Algoritmo dos 3 Passos do Triângulo de Pascal (Slides 10 a 14)",
+      "resumo_texto": "Esse algoritmo de 3 passos do Prof. Luiz Guilherme cai direto em prova: memorize a fórmula a[i][j] = a[i-1][j-1] + a[i-1][j].",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Implementação em C do Triângulo de Pascal (Slide 14)",
+      "resumo_texto": "Veja como o código em C traduz literalmente os 3 passos dos slides.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)",
+      "resumo_texto": "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+    }
+  ]
+}

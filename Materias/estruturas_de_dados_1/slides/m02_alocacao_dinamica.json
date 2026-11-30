@@ -1,0 +1,88 @@
+{
+  "materia_id": "estruturas_de_dados_1",
+  "titulo_deck": "ED1 · Aula 2 — Alocação Dinâmica em C (malloc, calloc, realloc, free e sizeof)",
+  "disciplina": "Estruturas de Dados I (Linguagem C)",
+  "rodape": "Estruturas de Dados I · Aula 6 (Parte 2) — Alocação Dinâmica em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estruturas de Dados I · Linguagem C",
+      "titulo": "Alocação Dinâmica de Memória em C",
+      "subtitulo": "Biblioteca <stdlib.h>: operador sizeof, malloc(), calloc(), realloc(), free() e prevenção de Memory Leak",
+      "notas": "Vamos aprender a solicitar memória sob medida em tempo de execução na Heap usando a biblioteca <stdlib.h>."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Alocação Estática vs Alocação Dinâmica (Slides 24 a 27)",
+      "esquerda": {
+        "titulo": "Estática (Stack — int v[100])",
+        "itens": [
+          "Tamanho fixo decidido na compilação",
+          "Se usar só 5 posições: desperdício de RAM",
+          "Se precisar de 150: Buffer Overflow",
+          "Memória contígua limitada pela Stack"
+        ]
+      },
+      "direita": {
+        "titulo": "Dinâmica (Heap — <stdlib.h>)",
+        "itens": [
+          "Tamanho decidido em tempo de execução",
+          "Cresce ou diminui conforme a necessidade",
+          "Usa a memória livre do sistema (Heap)",
+          "Liberada manualmente pelo programador com free()"
+        ]
+      },
+      "notas": "Na alocação dinâmica, perguntamos ao usuário quantos elementos ele quer e alocamos exatamente esse tamanho."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "O Operador sizeof e as Funções de <stdlib.h> (Slides 28 a 38)",
+      "cabecalho": ["Recurso", "Sintaxe em C", "Inicializa?", "Comportamento Principal"],
+      "linhas": [
+        ["sizeof", "sizeof(int)", "—", "Retorna quantos bytes o tipo ocupa (char=1, int=4, double=8)"],
+        ["malloc", "malloc(N * sizeof(int))", "NÃO (Lixo)", "Aloca N * 4 bytes brutos na Heap; retorna NULL se falhar"],
+        ["calloc", "calloc(N, sizeof(int))", "SIM (Zeros)", "Aloca espaço para N elementos e zera todos os bits (0)"],
+        ["realloc", "realloc(p, M * sizeof(int))", "Mantém dados", "Redimensiona o bloco existente para M elementos"],
+        ["free", "free(p); p = NULL;", "Libera RAM", "Devolve a memória alocada ao Sistema Operacional"]
+      ],
+      "nota": "Regra de Ouro: para cada malloc/calloc/realloc bem-sucedido, deve existir um free() correspondente!",
+      "notas": "A diferença mais cobrada em prova: malloc recebe 1 argumento e traz lixo de memória; calloc recebe 2 argumentos e zera tudo."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Exemplo Prático: malloc() + Verificação NULL + free() (Slide 32)",
+      "topicos": [
+        "Sempre multiplique a quantidade por sizeof(tipo)",
+        "Verifique if (p == NULL) antes de usar o ponteiro",
+        "Ao terminar, libere com free(p)"
+      ],
+      "codigo": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = (int *) malloc(5 * sizeof(int));\n    if (p == NULL) {\n        printf(\"Erro: Sem memoria!\\n\");\n        return 1;\n    }\n    for (int i = 0; i < 5; i++) {\n        p[i] = (i + 1) * 10;\n        printf(\"p[%d] = %d\\n\", i, p[i]);\n    }\n    free(p);\n    p = NULL;\n    return 0;\n}",
+      "linguagem": "c",
+      "notas": "Se a memória RAM acabar, malloc devolve NULL. Tentar escrever em um ponteiro NULL causa falha de segmentação (crash)."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Redimensionando com calloc() e realloc() (Slides 34 a 38)",
+      "topicos": [
+        "calloc(5, sizeof(int)) já entrega todas as 5 posições valendo 0",
+        "realloc(p, 10 * sizeof(int)) expande o vetor de 5 para 10 inteiros preservando os 5 primeiros"
+      ],
+      "codigo": "// 1. Aloca 5 inteiros já zerados com calloc\nint *p = (int *) calloc(5, sizeof(int));\n\n// 2. Expande o bloco de 5 para 10 inteiros\nint *temp = (int *) realloc(p, 10 * sizeof(int));\nif (temp != NULL) {\n    p = temp;\n    p[5] = 60;\n}\n\n// 3. Libera ao final do programa\nfree(p);\np = NULL;",
+      "linguagem": "c",
+      "notas": "Usar um ponteiro temporário no realloc evita perder o endereço antigo caso a realocação falhe e retorne NULL."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula — Alocação Dinâmica em C",
+      "topicos": [
+        "Inclua sempre <stdlib.h> e use sizeof(tipo) para portabilidade",
+        "malloc(bytes) é rápido mas contém lixo de memória",
+        "calloc(qtd, tam) inicializa todos os elementos com zero (0)",
+        "realloc(ptr, novo_tam) aumenta ou diminui um bloco dinâmico",
+        "Sempre cheque if (ptr == NULL) e chame free(ptr) ao final para evitar Memory Leak"
+      ],
+      "notas": "Você verá malloc e free novamente na implementação do Merge Sort em C!"
+    }
+  ]
+}
+

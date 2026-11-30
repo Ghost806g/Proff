@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m06_projeto_tarefas_poo",
+  "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Projeto Guiado: Lista de Tarefas + Classes em C#",
+      "resumo_texto": "Vamos concluir a Aula 03 montando a Lista de Tarefas 100% modularizada em métodos e revisando a modelagem com Classes e Objetos.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "Separando a Lista de Tarefas em 4 Ações (Slide 11)",
+      "resumo_texto": "Planejar os métodos antes de codificar evita misturar leitura, validação e impressão no mesmo bloco.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "O Menu Escolhe a Ação; o Método Executa o Detalhe (Slide 12)",
+      "resumo_texto": "Olhe como o laço while principal ficou limpo e fácil de ler: você bate o olho e entende tudo o que o programa faz.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Proteja os Limites Antes de Alterar a Lista (Slide 13)",
+      "resumo_texto": "Teste sempre os 4 cenários do Slide 13: A) Listar vazia, B) Adicionar em branco, C) Remover 0, válido e acima do total, D) Sair.",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Primeira Ideia de Classes e Objetos em C# (Tutorial Aula 1, p. 5)",
+      "resumo_texto": "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+    }
+  ]
+}

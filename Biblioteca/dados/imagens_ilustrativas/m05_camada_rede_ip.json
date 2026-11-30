@@ -1,0 +1,18 @@
+[
+  {
+    "titulo": "Estrutura de 32 Bits (4 Octetos) do Endereço IPv4",
+    "topico_wiki": "IPv4",
+    "descricao": "Internet Protocol version 4 (IPv4) is the first version of the Internet Protocol (IP) as a standalone specification. It is one of the core protocols of standards-based internetworking methods in the Internet and other packet-switched networ",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/IPv4_Packet-en.svg/330px-IPv4_Packet-en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/IPv4",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  },
+  {
+    "titulo": "Roteador Interligando Redes Distintas (Gateway Padrão)",
+    "topico_wiki": "Router (computing)",
+    "descricao": "A router is a computer and networking device that forwards data packets between computer networks, including internetworks such as the global Internet.",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/ASR9006.jpg/330px-ASR9006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Router_(computing)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

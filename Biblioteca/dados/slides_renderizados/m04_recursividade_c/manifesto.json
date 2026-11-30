@@ -1,0 +1,66 @@
+{
+  "modulo_id": "m04_recursividade_c",
+  "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit",
+  "slides": [
+    {
+      "numero": 1,
+      "pagina_original": 1,
+      "titulo": "Recursividade e Pilha de Chamadas em C",
+      "resumo_texto": "A recursividade é a base para os algoritmos de ordenação rápida (Merge Sort e Quick Sort) que veremos a seguir.",
+      "arquivo_png": "slide_001.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_001.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=1",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+    },
+    {
+      "numero": 2,
+      "pagina_original": 2,
+      "titulo": "As Duas Partes Obrigatórias de Toda Função Recursiva",
+      "resumo_texto": "Toda função recursiva precisa diminuir o problema a cada passo até bater no Caso Base.",
+      "arquivo_png": "slide_002.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_002.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=2",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+    },
+    {
+      "numero": 3,
+      "pagina_original": 3,
+      "titulo": "Fatorial e Soma de Vetor com Ponteiros em C",
+      "resumo_texto": "Repare como soma_vetor usa aritmética de ponteiros: *V pega o elemento atual e V + 1 aponta para o restante do vetor.",
+      "arquivo_png": "slide_003.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_003.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=3",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+    },
+    {
+      "numero": 4,
+      "pagina_original": 4,
+      "titulo": "Busca Binária Recursiva em C — O(log N)",
+      "resumo_texto": "Como dividimos o espaço de busca por 2 a cada chamada, em um vetor de 1 milhão de itens fazemos no máximo 20 comparações!",
+      "arquivo_png": "slide_004.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_004.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=4",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Resumo da Aula — Recursividade em C",
+      "resumo_texto": "Agora estamos prontos para os métodos de ordenação clássicos e recursivos.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+    }
+  ]
+}

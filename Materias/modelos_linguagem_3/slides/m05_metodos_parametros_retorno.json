@@ -1,0 +1,74 @@
+{
+  "materia_id": "modelos_linguagem_3",
+  "titulo_deck": "MLP3 · Aula 3 (Parte 1) — Métodos na Prática: Parâmetros, Argumentos, void vs return e Escopo",
+  "disciplina": "Modelos de Linguagens de Programação III (C# e .NET)",
+  "rodape": "Modelos de Linguagens de Programação III · Aula 3 — Métodos em C# e .NET (Prof. Antonio Izo Júnior)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Programação · C# e .NET · Aula 03",
+      "titulo": "Menos Repetição. Mais Intenção: Métodos",
+      "subtitulo": "1 tarefa por método, Definir vs Chamar, Parâmetro vs Argumento, void vs tipo + return e Escopo Local",
+      "notas": "Quando tudo cresce dentro do mesmo bloco while, fica difícil achar erros. Hoje vamos dividir o programa em métodos claros."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "1 Tarefa por Método: Definir vs Chamar (Slides 4 e 5)",
+      "topicos": [
+        "Método é um bloco de código com nome, criado para executar uma ação que faz sentido por si só",
+        "A. Definição: ensina ao programa a ação (não executa sozinha)",
+        "B. Chamada: pede para executar; os parênteses () e o ponto e vírgula ; importam!"
+      ],
+      "codigo": "// 1 — DEFINA (Ensina a ação ao programa)\nstatic void MostrarBoasVindas()\n{\n    Console.WriteLine(\"Olá, turma!\");\n}\n\n// 2 — CHAME (Pede para executar)\nMostrarBoasVindas();\nMostrarBoasVindas(); // Imprime duas vezes!",
+      "linguagem": "csharp",
+      "notas": "Escrever o método não é o mesmo que executá-lo: ele só roda quando fazemos a chamada MostrarBoasVindas();"
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Parâmetros vs Argumentos e Valor de Retorno (Slides 6 e 7)",
+      "topicos": [
+        "Parâmetro é a variável de entrada na definição (string nome)",
+        "Argumento é o valor real enviado na chamada (\"Ana\", \"Ravi\")",
+        "return entrega o resultado calculado a quem chamou; o tipo (int) precisa combinar com o resultado!"
+      ],
+      "codigo": "// PARÂMETRO: string nome\nstatic void Saudar(string nome)\n{\n    Console.WriteLine($\"Olá, {nome}!\");\n}\nSaudar(\"Ana\");  // ARGUMENTO: \"Ana\"\nSaudar(\"Ravi\"); // ARGUMENTO: \"Ravi\"\n\n// VALOR DE RETORNO: int + return\nstatic int Somar(int a, int b)\n{\n    return a + b;\n}\nint total = Somar(7, 5); // total recebe 12",
+      "linguagem": "csharp",
+      "notas": "Guarde para o Bilhete de Saída (Slide 14): O parâmetro é a entrada declarada no método; o argumento é o valor enviado na chamada."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "O Método Faz uma Ação ou Responde com um Valor? (Slide 8)",
+      "esquerda": {
+        "titulo": "AÇÃO · SEM RESPOSTA → void",
+        "itens": [
+          "Mostrar menu, imprimir tarefas, exibir aviso",
+          "Quem chamou NÃO precisa receber um valor de volta",
+          "Ex.: static void MostrarMenu()"
+        ]
+      },
+      "direita": {
+        "titulo": "CÁLCULO · COM RESPOSTA → tipo + return",
+        "itens": [
+          "Calcular total, validar ou produzir um resultado",
+          "Quem chamou PRECISA receber o resultado com return",
+          "Ex.: static int Somar(int a, int b)"
+        ]
+      },
+      "notas": "Pergunta-guia do Slide 8: Quem chamou precisa receber um resultado? Se não -> void; se sim -> tipo + return."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Escopo: Variáveis Locais Pertencem ao Método (Slide 9)",
+      "topicos": [
+        "1. Deixe cada método cuidar de uma responsabilidade pequena",
+        "2. Envie o que ele precisa por parâmetros",
+        "3. Devolva um resultado com return quando fizer sentido",
+        "Evite depender de variáveis escondidas ou repetir a mesma lógica!"
+      ],
+      "codigo": "static void ExibirQuantidade()\n{\n    int quantidade = 3;\n    Console.WriteLine(quantidade);\n}\n\n// ERRO se tentar usar 'quantidade' aqui fora:\n// 'quantidade' NÃO existe fora de ExibirQuantidade()!",
+      "linguagem": "csharp",
+      "notas": "Variáveis locais nascem quando o método começa e desaparecem quando o método termina."
+    }
+  ]
+}
+

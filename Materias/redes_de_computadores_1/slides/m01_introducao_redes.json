@@ -1,0 +1,63 @@
+{
+  "materia_id": "redes_de_computadores_1",
+  "titulo_deck": "RC1 · Aula 1 — Fundamentos, Comutação de Pacotes e Atrasos",
+  "disciplina": "Redes de Computadores I",
+  "rodape": "Redes de Computadores I · Aula 1 — Comutação de Pacotes e Atrasos",
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "Redes de Computadores I · Aula 1",
+      "titulo": "Fundamentos, Comutação de Pacotes e Atrasos",
+      "subtitulo": "Borda vs Núcleo da rede, Comutação de Pacotes vs Circuitos e as 4 componentes do atraso nodal",
+      "notas": "Bem-vindos a Redes de Computadores I! Vamos começar entendendo como dados viajam em pacotes e de onde vem a latência."
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Comutação de Circuitos vs Comutação de Pacotes",
+      "esquerda": {
+        "titulo": "Comutação de Circuitos",
+        "itens": [
+          "Reserva banda física dedicada antes da conversa",
+          "Ex.: telefonia tradicional fixa",
+          "Garante taxa constante sem fila",
+          "Desperdiça capacidade durante períodos de silêncio"
+        ]
+      },
+      "direita": {
+        "titulo": "Comutação de Pacotes (Internet)",
+        "itens": [
+          "Divide mensagens em blocos chamados pacotes",
+          "Multiplexação estatística: compartilha o enlace sob demanda",
+          "Store-and-Forward: roteador recebe inteiro antes de repassar",
+          "Pode sofrer fila e perda se o buffer lotar"
+        ]
+      },
+      "notas": "A Internet usa comutação de pacotes porque aproveita muito melhor a largura de banda disponível."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "As 4 Componentes do Atraso Nodal (Latência)",
+      "cabecalho": ["Componente", "Símbolo / Fórmula", "O que significa na prática"],
+      "linhas": [
+        ["1. Processamento", "d_proc", "Tempo para checar erros de bit e consultar a tabela de roteamento (µs)"],
+        ["2. Fila (Queueing)", "d_fila", "Tempo esperando no buffer de saída; cresce com o congestionamento"],
+        ["3. Transmissão", "d_trans = L / R", "Tempo para empurrar todos os L bits do pacote no enlace de taxa R bps"],
+        ["4. Propagação", "d_prop = d / s", "Tempo físico do sinal viajar a distância d na fibra/cobre (s ≈ 2×10⁸ m/s)"]
+      ],
+      "nota": "Atraso Total de 1 Salto:  d_nodal = d_proc + d_fila + (L / R) + (d / s)",
+      "notas": "Nunca confunda Transmissão (L/R, depende da velocidade em Mbps) com Propagação (d/s, depende da distância em km)."
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Resumo da Aula 1",
+      "topicos": [
+        "A Internet opera por Comutação de Pacotes com roteamento Store-and-Forward",
+        "Atraso de Transmissão = L / R (bits do pacote divididos pela taxa do link em bps)",
+        "Atraso de Propagação = d / s (distância física dividida pela velocidade da luz no meio)",
+        "Perda de pacotes (Packet Loss) ocorre quando a fila (buffer) do roteador enche"
+      ],
+      "notas": "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP."
+    }
+  ]
+}
+
