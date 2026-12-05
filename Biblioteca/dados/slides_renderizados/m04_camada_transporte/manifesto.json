@@ -1,6 +1,6 @@
 {
   "modulo_id": "m04_camada_transporte",
-  "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
     },
     {
       "numero": 3,
@@ -36,19 +36,55 @@
       "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Resumo da Aula 4",
-      "resumo_texto": "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes.",
+      "titulo": "Analogia Real: Carta Registrada com Aviso (TCP) vs Cartão-Postal (UDP)",
+      "resumo_texto": "Baseado nas especificações oficiais RFC 9293 (TCP) e RFC 768 (UDP).",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Passo a Passo do TCP Three-Way Handshake (Abertura de Conexão)",
+      "resumo_texto": "Memorize a sequência exata: SYN → SYN-ACK → ACK!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Comparativo Completo para a Prova: TCP vs UDP",
+      "resumo_texto": "A diferença de cabeçalho (20 bytes no TCP vs 8 bytes no UDP) explica por que UDP tem menor overhead.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Síntese do Módulo 4: Camada de Transporte (TCP vs UDP)",
+      "resumo_texto": "Teste a simulação do Three-Way Handshake no diagrama interativo da Lousa!",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m04_camada_transporte/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m04_camada_transporte_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit"
     }
   ]
 }

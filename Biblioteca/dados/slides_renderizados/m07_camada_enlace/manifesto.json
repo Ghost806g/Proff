@@ -1,6 +1,6 @@
 {
   "modulo_id": "m07_camada_enlace",
-  "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
     },
     {
       "numero": 3,
@@ -36,19 +36,55 @@
       "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Resumo da Aula 7",
-      "resumo_texto": "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!",
+      "titulo": "Analogia Real: CPF (MAC 48 bits) vs Endereço Residencial (IP 32 bits)",
+      "resumo_texto": "Referência oficial: RFC 826 (ARP) + Padrão IEEE 802.3 Ethernet.",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Passo a Passo do Protocolo ARP (RFC 826) & Autoaprendizado do Switch",
+      "resumo_texto": "Pegadinha clássica: o Switch aprende sempre pelo endereço MAC de ORIGEM dos quadros recebidos.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Hub (Camada 1) vs Switch L2 (Camada 2) vs Roteador L3 (Camada 3)",
+      "resumo_texto": "Resumo de ouro: Switch separa domínios de COLISÃO; Roteador separa domínios de BROADCAST!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Síntese do Módulo 7: Camada de Enlace (MAC, ARP e Switches L2)",
+      "resumo_texto": "Agora você tem a visão completa de todas as camadas TCP/IP da Física até a Aplicação!",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m07_camada_enlace/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m07_camada_enlace_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit"
     }
   ]
 }

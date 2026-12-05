@@ -22,6 +22,7 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || ""
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const resp = await fetch(`${API_BASE}${url}`, {
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       ...(init?.headers ?? {}),

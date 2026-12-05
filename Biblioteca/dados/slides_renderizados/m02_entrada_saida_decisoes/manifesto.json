@@ -1,6 +1,6 @@
 {
   "modulo_id": "m02_entrada_saida_decisoes",
-  "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Resumo e Desafios da Aula 1",
-      "resumo_texto": "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!",
+      "titulo": "Por que Console.ReadLine() Precisa do Operador ?? (Nullability C#)",
+      "resumo_texto": "Referência oficial: Microsoft Learn — Operadores ?? e ??= em C#.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Especificadores de Formatação na Interpolação $\"...\" em C#",
+      "resumo_texto": "Os especificadores de formato numérico padrão são documentados no Microsoft Learn.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "if/else Tradicional vs Operador Ternário (? :) e Laço for",
+      "resumo_texto": "Na Calculadora de Média da Aula 1, o operador ternário escolhe entre 'Aprovado' e 'Estude mais' em 1 linha.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Síntese da Aula 1 (Parte 2): E/S, Decisões e Laço for",
+      "resumo_texto": "Experimente alterar as notas no campo stdin da Lousa e rodar a Calculadora de Média em C#!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m02_entrada_saida_decisoes/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m02_entrada_saida_decisoes_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit"
     }
   ]
 }

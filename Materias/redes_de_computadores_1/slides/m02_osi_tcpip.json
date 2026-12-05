@@ -14,15 +14,55 @@
     {
       "tipo": "tabela",
       "titulo": "As 7 Camadas do Modelo OSI e suas PDUs",
-      "cabecalho": ["Camada OSI", "PDU (Unidade de Dados)", "Protocolos / Equipamentos", "Equivalente TCP/IP"],
+      "cabecalho": [
+        "Camada OSI",
+        "PDU (Unidade de Dados)",
+        "Protocolos / Equipamentos",
+        "Equivalente TCP/IP"
+      ],
       "linhas": [
-        ["7. Aplicação", "Mensagem / Dados", "HTTP, HTTPS, DNS, SMTP, SSH", "Aplicação"],
-        ["6. Apresentação", "Dados", "TLS/SSL, JSON, UTF-8, JPEG", "Aplicação"],
-        ["5. Sessão", "Dados", "Controle de sessão / RPC", "Aplicação"],
-        ["4. Transporte", "Segmento (TCP) / Datagrama (UDP)", "TCP, UDP (Portas lógicas)", "Transporte"],
-        ["3. Rede", "Pacote (Datagrama IP)", "IPv4, IPv6, ICMP · Roteador L3", "Rede (Internet)"],
-        ["2. Enlace", "Quadro (Frame)", "Ethernet, Wi-Fi, ARP · Switch L2", "Enlace (Acesso)"],
-        ["1. Física", "Bits (0 e 1)", "Fibra, Par Trançado, Rádio · Hub", "Física"]
+        [
+          "7. Aplicação",
+          "Mensagem / Dados",
+          "HTTP, HTTPS, DNS, SMTP, SSH",
+          "Aplicação"
+        ],
+        [
+          "6. Apresentação",
+          "Dados",
+          "TLS/SSL, JSON, UTF-8, JPEG",
+          "Aplicação"
+        ],
+        [
+          "5. Sessão",
+          "Dados",
+          "Controle de sessão / RPC",
+          "Aplicação"
+        ],
+        [
+          "4. Transporte",
+          "Segmento (TCP) / Datagrama (UDP)",
+          "TCP, UDP (Portas lógicas)",
+          "Transporte"
+        ],
+        [
+          "3. Rede",
+          "Pacote (Datagrama IP)",
+          "IPv4, IPv6, ICMP · Roteador L3",
+          "Rede (Internet)"
+        ],
+        [
+          "2. Enlace",
+          "Quadro (Frame)",
+          "Ethernet, Wi-Fi, ARP · Switch L2",
+          "Enlace (Acesso)"
+        ],
+        [
+          "1. Física",
+          "Bits (0 e 1)",
+          "Fibra, Par Trançado, Rádio · Hub",
+          "Física"
+        ]
       ],
       "notas": "Memorize as 4 PDUs principais de cima para baixo: Mensagem (L7) → Segmento (L4) → Pacote (L3) → Quadro (L2) → Bits (L1)."
     },
@@ -39,15 +79,98 @@
       "notas": "É exatamente como colocar uma carta dentro de um envelope interno (TCP), depois em uma caixa com CEP (IP) e por fim no caminhão (Ethernet)."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 2",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Correios & Envelopes Aninhados (Encapsulamento)",
       "topicos": [
-        "Modelo OSI possui 7 camadas teóricas; a pilha TCP/IP prática agrupa L5–L7 em Aplicação",
-        "Switch opera na Camada 2 (Enlace — endereço MAC); Roteador opera na Camada 3 (Rede — endereço IP)",
-        "Encapsulamento empacota Mensagem → Segmento → Pacote → Quadro → Bits"
+        "Você escreve uma carta (Dados da Aplicação) e coloca no envelope de Transporte (Segmento com Portas)",
+        "Esse envelope entra no pacote da Camada de Rede (Pacote/Datagrama com IP Origem e IP Destino)",
+        "O pacote entra na caixa da Camada de Enlace (Quadro Ethernet com MAC Origem e MAC Destino)",
+        "No destino ocorre o DESENCAPSULAMENTO: cada camada remove seu próprio cabeçalho de baixo para cima!"
       ],
-      "notas": "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS."
+      "destaque": "Sequência obrigatória das PDUs: Dados (Aplicação) → Segmento (Transporte) → Pacote (Rede) → Quadro (Enlace) → Bits (Física).",
+      "notas": "Referência: Wikibooks Redes de Computadores (Modelo OSI & TCP/IP) + RFC 1122.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Mapeamento Oficial: Modelo OSI (7 Camadas) vs Pilha TCP/IP (5 Camadas)",
+      "cabecalho": [
+        "Camada OSI",
+        "Equivalente TCP/IP",
+        "PDU",
+        "Protocolos / Equipamentos"
+      ],
+      "linhas": [
+        [
+          "7. Aplicação / 6. Apres. / 5. Sessão",
+          "Aplicação",
+          "Dados / Mensagem",
+          "HTTP, HTTPS, DNS, SMTP, SSH"
+        ],
+        [
+          "4. Transporte",
+          "Transporte",
+          "Segmento / Datagrama",
+          "TCP (confiável), UDP (rápido)"
+        ],
+        [
+          "3. Rede",
+          "Rede (Internet)",
+          "Pacote / Datagrama IP",
+          "IPv4, IPv6, ICMP · Roteador L3"
+        ],
+        [
+          "2. Enlace de Dados",
+          "Enlace",
+          "Quadro (Frame)",
+          "Ethernet, Wi-Fi, ARP · Switch L2"
+        ],
+        [
+          "1. Física",
+          "Física",
+          "Bits (Sinais)",
+          "Fibra, Par Trançado, Ondas Rádio · Hub"
+        ]
+      ],
+      "nota": "Dica de prova: Switch opera na Camada 2 (MAC/Quadros); Roteador opera na Camada 3 (IP/Pacotes)!",
+      "notas": "Memorize qual equipamento pertence a qual camada e o nome exato de cada PDU.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Endereçamento por Camada: Porta vs IP vs MAC (Nunca Confunda!)",
+      "esquerda": {
+        "titulo": "CAMADAS SUPERIORES (FIM-A-FIM)",
+        "itens": [
+          "Camada 4 (Porta TCP/UDP): identifica o PROCESSO/APP (ex.: 80, 443, 53)",
+          "Camada 3 (IPv4 32 bits): identifica o HOST na Internet (lógico)",
+          "IP de origem e destino permanecem os mesmos do início ao fim (salvo NAT)",
+          "Roteadores olham o IP de destino para escolher a próxima rota"
+        ]
+      },
+      "direita": {
+        "titulo": "CAMADA DE ENLACE (SALTO-A-SALTO)",
+        "itens": [
+          "Camada 2 (MAC 48 bits): endereço físico gravado na placa de rede",
+          "O MAC de origem e destino MUDA a cada roteador atravessado!",
+          "Switch L2 encaminha quadros usando apenas a tabela MAC",
+          "ARP traduz o IP do próximo salto no endereço MAC da LAN"
+        ]
+      },
+      "notas": "Essa distinção (IP fim-a-fim vs MAC salto-a-salto) é uma das perguntas mais cobradas em provas de Redes!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 2: Modelo OSI, TCP/IP e Encapsulamento",
+      "topicos": [
+        "Divisão em camadas isola responsabilidades e permite trocar Wi-Fi por Fibra sem mudar o navegador",
+        "PDUs: Dados → Segmento → Pacote → Quadro → Bits",
+        "Equipamentos: Hub (L1), Switch (L2 - MAC), Roteador (L3 - IP)",
+        "Fontes da Biblioteca: Currículo RC1 + Wikibooks Redes + IETF RFCs"
+      ],
+      "notas": "Use o diagrama Mermaid interativo na aba Simulador & Diagrama para revisar o fluxo completo.",
+      "_expansao": true
     }
   ]
 }
-

@@ -1,6 +1,6 @@
 {
   "modulo_id": "m01_introducao_redes",
-  "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
     },
     {
       "numero": 3,
@@ -36,19 +36,55 @@
       "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Resumo da Aula 1",
-      "resumo_texto": "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP.",
+      "titulo": "Analogia Real: Comutação de Circuitos vs Comutação de Pacotes",
+      "resumo_texto": "Referência complementar: Kurose & Ross + Padrões IETF.",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Os 4 Componentes do Atraso Nodal Total (Fórmulas de Prova!)",
+      "resumo_texto": "Pegadinha clássica: d_trans depende do TAMANHO do pacote e da TAXA do link; d_prop depende apenas da DISTÂNCIA e do MEIO físico.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Erros Comuns de Cálculo em Provas de Redes vs Forma Correta",
+      "resumo_texto": "Lembre-se do gargalo: se um caminho tem links de 100 Mbps e 10 Mbps, a vazão máxima fim-a-fim é 10 Mbps!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Síntese do Módulo 1: Fundamentos, Pacotes e Atrasos",
+      "resumo_texto": "Experimente testar diferentes valores de L, R e d no script simulador da aba Código!",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m01_introducao_redes/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m01_introducao_redes_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit"
     }
   ]
 }

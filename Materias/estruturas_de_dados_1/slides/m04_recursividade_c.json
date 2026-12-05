@@ -58,16 +58,90 @@
       "notas": "Como dividimos o espaço de busca por 2 a cada chamada, em um vetor de 1 milhão de itens fazemos no máximo 20 comparações!"
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula — Recursividade em C",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Bonecas Russas (Matrioskas) e a Pilha de Chamadas",
       "topicos": [
-        "Caso Base interrompe as chamadas; Passo Recursivo reduz a entrada",
-        "Cada chamada recursiva aloca um Stack Frame na Pilha de Execução (LIFO)",
-        "Ausência de Caso Base esgota a memória Stack (Stack Overflow)",
-        "Busca Binária Recursiva opera em O(log N) em vetores ordenados"
+        "Cada chamada recursiva abre uma boneca menor (reduzindo o problema até o Caso Base)",
+        "Na memória RAM, cada chamada cria um Stack Frame na Call Stack com suas variáveis locais",
+        "Quando o Caso Base é atingido, as bonecas vão se fechando de volta (Desempilhamento)",
+        "Sem Caso Base convergente, a pilha enche até estourar a memória: Stack Overflow!"
       ],
-      "notas": "Agora estamos prontos para os métodos de ordenação clássicos e recursivos."
+      "destaque": "Toda função recursiva correta em C exige 2 pilares: (1) Caso Base de parada e (2) Passo Recursivo convergente.",
+      "notas": "Referência complementar: Wikibooks PT-BR — Programar em C/Recursividade.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Teste de Mesa: Busca Binária Recursiva em [-8, 4, 21, 23, 54, 67, 90]",
+      "cabecalho": [
+        "Chamada",
+        "Intervalo [ini..fim]",
+        "meio",
+        "V[meio]",
+        "Decisão (Alvo = 21)"
+      ],
+      "linhas": [
+        [
+          "1ª chamada",
+          "[0 .. 6]",
+          "3",
+          "23",
+          "21 < 23 → desce à ESQUERDA [0..2]"
+        ],
+        [
+          "2ª chamada",
+          "[0 .. 2]",
+          "1",
+          "4",
+          "21 > 4 → desce à DIREITA [2..2]"
+        ],
+        [
+          "3ª chamada",
+          "[2 .. 2]",
+          "2",
+          "21",
+          "V[2] == 21 → ACHOU! Retorna índice 2"
+        ]
+      ],
+      "nota": "A cada comparação, metade do vetor é descartada: para 1.000.000 de itens, bastam no máximo 20 passos (O(log N))!",
+      "notas": "Pré-requisito obrigatório da Busca Binária: o vetor DEVE estar previamente ordenado!",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Recursão vs Iteração (for/while) em Linguagem C",
+      "esquerda": {
+        "titulo": "RECURSIVIDADE",
+        "itens": [
+          "Código mais limpo e elegante para árvores, Merge Sort e Quick Sort",
+          "Usa memória implícita da Call Stack a cada nível de chamada",
+          "Risco de Stack Overflow se a profundidade for muito grande",
+          "Indispensável no paradigma Dividir para Conquistar"
+        ]
+      },
+      "direita": {
+        "titulo": "ITERAÇÃO (for / while)",
+        "itens": [
+          "Sem overhead de criar Stack Frames a cada repetição",
+          "Memória auxiliar constante O(1) em laços simples",
+          "Ideal para cálculos lineares simples (fatorial, soma de vetor)",
+          "Evita risco de estouro de pilha em entradas gigantes"
+        ]
+      },
+      "notas": "Na prática de ED1, recursão brilha em Busca Binária, Merge Sort e Quick Sort.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Checklist de Prova: Recursividade & Busca Binária em C",
+      "topicos": [
+        "Caso Base: condição que retorna valor direto sem nova chamada (evita loop infinito / Stack Overflow)",
+        "Aritmética de ponteiros na recursão: soma(V + 1, N - 1) avança para &V[1] reduzindo o tamanho",
+        "Busca Binária Recursiva: exige vetor ordenado e garante complexidade O(log N)",
+        "Fontes da Biblioteca: Currículo ED1 + Wikibooks PT-BR + Stack Overflow Curado"
+      ],
+      "notas": "Teste a função busca_binaria_rec() diretamente no compilador GCC da Lousa!",
+      "_expansao": true
     }
   ]
 }
-

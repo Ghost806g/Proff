@@ -1,6 +1,6 @@
 {
   "modulo_id": "m06_insertion_sort",
-  "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)",
-      "resumo_texto": "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos.",
+      "titulo": "Analogia Real: Ordenando Cartas de Baralho na Mão (Online)",
+      "resumo_texto": "Aula 7 (Slides 2 a 8) enriquecida com análise de algoritmos Wikibooks.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Teste de Mesa Detalhado: Insertion Sort em [23, 4, 67, -8, 21]",
+      "resumo_texto": "Repare na iteração i = 2: apenas 1 comparação bastou porque 67 já era maior que 23.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Quando o Insertion Sort VENCE até o Quick Sort? (Questão de Prova!)",
+      "resumo_texto": "Fato real: TimSort (Python/Java) e IntroSort (C++) usam Insertion Sort internamente para subvetores pequenos!",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Checklist de Prova — Aula 7 (Parte 1: Insertion Sort)",
+      "resumo_texto": "Atenção especial à conexão entre Insertion Sort O(N) e o pior caso O(N²) do Quick Sort!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m06_insertion_sort/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m06_insertion_sort_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit"
     }
   ]
 }

@@ -38,27 +38,123 @@
     {
       "tipo": "tabela",
       "titulo": "Depurar é Observar o Programa Enquanto Ele Roda (Slides 9 e 13)",
-      "cabecalho": ["Etapa", "Ação no Editor (VS / VS Code)", "Objetivo na Investigação"],
+      "cabecalho": [
+        "Etapa",
+        "Ação no Editor (VS / VS Code)",
+        "Objetivo na Investigação"
+      ],
       "linhas": [
-        ["01. Breakpoint", "Clique na margem ao lado de uma linha", "Pausar a execução exatamente naquela linha"],
-        ["02. Step over", "Avance uma linha por vez (F10)", "Acompanhar qual caminho o fluxo está tomando"],
-        ["03. Inspecione", "Confira variáveis (opcao, Count, while)", "Comparar o valor esperado com o valor real"],
-        ["Checklist", "Teste entradas ruins (abc, vazio, 0, >Count)", "Garantir que o programa sobrevive a erros do usuário"]
+        [
+          "01. Breakpoint",
+          "Clique na margem ao lado de uma linha",
+          "Pausar a execução exatamente naquela linha"
+        ],
+        [
+          "02. Step over",
+          "Avance uma linha por vez (F10)",
+          "Acompanhar qual caminho o fluxo está tomando"
+        ],
+        [
+          "03. Inspecione",
+          "Confira variáveis (opcao, Count, while)",
+          "Comparar o valor esperado com o valor real"
+        ],
+        [
+          "Checklist",
+          "Teste entradas ruins (abc, vazio, 0, >Count)",
+          "Garantir que o programa sobrevive a erros do usuário"
+        ]
       ],
       "nota": "Pergunta-chave da Depuração (Slide 9): “Qual valor eu esperava nesta linha — e qual valor existe de verdade?”",
       "notas": "Quando algo falhar: 1. Reproduza o erro → 2. Pause em um breakpoint → 3. Confira valores e condição → 4. Corrija uma coisa e teste de novo."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 2 (Parte 2) — Validação e Depuração",
+      "tipo": "topicos",
+      "titulo": "Por que Validar Entradas? Programação Defensiva no .NET",
       "topicos": [
-        "int.TryParse(texto, out int n) converte com segurança sem lançar exceção quando a entrada é inválida",
-        "try / catch (FormatException) captura falhas inesperadas em tempo de execução",
-        "Os 3 passos da depuração são: 01 Breakpoint, 02 Step over e 03 Inspecione",
-        "Um bom programa sempre é testado com entradas ruins (abc, lista vazia, índice 0 ou acima de Count)"
+        "Regra de ouro em engenharia de software: NUNCA confie cegamente no que o usuário digita",
+        "Se o usuário digitar 'abc' ou apertar Enter vazio em int.Parse(), o app fecha com FormatException!",
+        "Com int.TryParse(texto, out int numero), testamos antes sem gerar erro nem travar",
+        "Exceções (try/catch) ficam reservadas para falhas imprevistas e proteção de blocos críticos"
       ],
-      "notas": "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!"
+      "destaque": "int.TryParse() retorna true/false e preenche a variável 'out' — é a forma recomendada pela Microsoft!",
+      "notas": "Referência oficial: Microsoft Learn — Exception Handling & TryParse Pattern.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "int.Parse() + try/catch  vs  int.TryParse(texto, out int n)",
+      "esquerda": {
+        "titulo": "int.Parse() COM try/catch",
+        "itens": [
+          "Se entrada for inválida ('abc'), lança FormatException",
+          "Fluxo salta imediatamente para o bloco catch",
+          "Mais pesado em desempenho se ocorrer muitas vezes",
+          "Bom quando você quer capturar vários tipos de erro no bloco"
+        ]
+      },
+      "direita": {
+        "titulo": "int.TryParse() (PREFERIDO)",
+        "itens": [
+          "Retorna bool: true se converteu, false se falhou",
+          "Não lança exceção nem interrompe o fluxo normal",
+          "Se falhar, coloca 0 na variável 'out int numero'",
+          "Perfeito para laços de validação: while (!int.TryParse(...))"
+        ]
+      },
+      "notas": "Ambas as abordagens evitam que o programa quebre, mas TryParse é mais limpo para validação de formulários e menus.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Caixa de Ferramentas do Depurador (Debugger no VS Code / Visual Studio)",
+      "cabecalho": [
+        "Recurso de Depuração",
+        "Atalho",
+        "Para que Serve na Prática"
+      ],
+      "linhas": [
+        [
+          "Breakpoint (Ponto Vermelho)",
+          "F9",
+          "Pausa o programa exatamente antes de executar aquela linha"
+        ],
+        [
+          "Iniciar Depuração",
+          "F5",
+          "Executa com o depurador conectado até atingir um Breakpoint"
+        ],
+        [
+          "Step Over (Passar por Cima)",
+          "F10",
+          "Executa a linha atual inteira e avança para a próxima"
+        ],
+        [
+          "Step Into (Entrar no Método)",
+          "F11",
+          "Entra dentro do método chamado para rastrear linha a linha"
+        ],
+        [
+          "Inspeção (Locals / Watch)",
+          "Painel",
+          "Mostra em tempo real os valores de variáveis e List<T>"
+        ]
+      ],
+      "nota": "Depurar é muito mais rápido e preciso do que encher o código de Console.WriteLine() temporários!",
+      "notas": "Conteúdo da Aula 2 (Parte 2) complementado com o guia de Debugging da Microsoft.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Checklist de Prova — Aula 2 (Parte 2: Validação & Depuração)",
+      "topicos": [
+        "int.TryParse(entrada, out int valor): padrão seguro para converter texto em número sem travar",
+        "try { ... } catch (FormatException) { ... }: captura e trata exceções sem fechar o programa",
+        "Depuração: Breakpoint (pausa), Step Over (linha a linha) e Inspeção (valores das variáveis)",
+        "Fontes da Biblioteca: Tutorial Aula 2 + Microsoft Learn Exceptions + Stack Overflow"
+      ],
+      "notas": "Teste digitar letras no campo stdin com TryParse no executor C# da Lousa!",
+      "_expansao": true
     }
   ]
 }
-

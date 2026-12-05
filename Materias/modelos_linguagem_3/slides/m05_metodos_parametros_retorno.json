@@ -68,7 +68,69 @@
       "codigo": "static void ExibirQuantidade()\n{\n    int quantidade = 3;\n    Console.WriteLine(quantidade);\n}\n\n// ERRO se tentar usar 'quantidade' aqui fora:\n// 'quantidade' NÃO existe fora de ExibirQuantidade()!",
       "linguagem": "csharp",
       "notas": "Variáveis locais nascem quando o método começa e desaparecem quando o método termina."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Cozinha Profissional & Responsabilidade Única",
+      "topicos": [
+        "Colocar todo o código no Main é como 1 pessoa cozinhar, servir, lavar e cobrar sozinha",
+        "Modularizar em métodos divide o sistema em especialistas: 1 tarefa clara por método!",
+        "Benefícios diretos: reutilização sem copiar/colar, leitura rápida e manutenção localizada",
+        "Se houver um bug no cálculo da média, você corrige em 1 único método e todo o sistema melhora"
+      ],
+      "destaque": "Princípio da Coesão: cada método deve ter nome de verbo claro (AdicionarTarefa, CalcularMedia) e fazer 1 tarefa.",
+      "notas": "Referência: Tutorial Aula 3 (Prof. Antonio Izo Jr.) + Microsoft Learn Methods.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Parâmetro vs Argumento  e  void vs Tipo com return",
+      "esquerda": {
+        "titulo": "PARÂMETRO vs ARGUMENTO",
+        "itens": [
+          "Parâmetro: variável declarada na DEFINIÇÃO do método",
+          "Ex.: static double Somar(double a, double b) → 'a' e 'b'",
+          "Argumento: valor REAL enviado na CHAMADA do método",
+          "Ex.: Somar(7.5, 8.5) → '7.5' e '8.5' são os argumentos"
+        ]
+      },
+      "direita": {
+        "titulo": "void vs RETORNO TIPADO",
+        "itens": [
+          "void: executa uma ação (ex.: MostrarMenu) e NÃO retorna valor",
+          "Tipo (int, double, string, bool): OBRIGA comando 'return'",
+          "O valor retornado pode ser guardado numa variável ou impresso",
+          "Escopo local: variáveis internas morrem ao sair do método"
+        ]
+      },
+      "notas": "Questão clássica de prova: diferenciar Definir vs Chamar e Parâmetro vs Argumento!",
+      "_expansao": true
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Exemplo Completo: Fluxo de Chamada, Retorno e Escopo Local em C#",
+      "topicos": [
+        "Main fica limpo: lê dados, chama métodos e exibe o resultado",
+        "CalcularMedia recebe parâmetros n1 e n2 e devolve double",
+        "A variável 'media' dentro de CalcularMedia tem escopo LOCAL",
+        "ObterSituacao usa o retorno de CalcularMedia como argumento!"
+      ],
+      "codigo": "static double CalcularMedia(double n1, double n2) {\n    double media = (n1 + n2) / 2.0; // Escopo local!\n    return media;\n}\n\nstatic string ObterSituacao(double m) {\n    return m >= 7.0 ? \"Aprovado\" : \"Recuperacao\";\n}\n\n// No Main:\ndouble res = CalcularMedia(7.5, 8.5); // 7.5 e 8.5 = argumentos\nConsole.WriteLine($\"Media: {res:F1} -> {ObterSituacao(res)}\");",
+      "linguagem": "csharp",
+      "notas": "Observe como encadeamos métodos pequenos e reutilizáveis sem repetir nenhuma fórmula.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Checklist de Prova — Aula 3 (Parte 1: Modularização com Métodos)",
+      "topicos": [
+        "Definir (criar a receita do método) ≠ Chamar (executar o método com argumentos)",
+        "Parâmetros vivem na assinatura do método; Argumentos são os valores passados na chamada",
+        "void não retorna dado; métodos com tipo (int, double, string) exigem return compatível",
+        "Fontes da Biblioteca: Tutorial Aula 3 (Prof. Antonio) + Microsoft Learn Docs"
+      ],
+      "notas": "Treine dividir funções grandes em métodos de 5 a 15 linhas cada!",
+      "_expansao": true
     }
   ]
 }
-

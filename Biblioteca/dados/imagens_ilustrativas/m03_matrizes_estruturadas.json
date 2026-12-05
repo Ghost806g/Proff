@@ -1,0 +1,18 @@
+[
+  {
+    "titulo": "Disposição Linear de Matrizes 2D na Memória RAM em C",
+    "topico_wiki": "Row- and column-major order",
+    "descricao": "In computing, row-major order and column-major order are methods for storing multidimensional arrays in linear storage such as random access memory.",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Row_and_column_major_order.svg/330px-Row_and_column_major_order.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Row-_and_column-major_order",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  },
+  {
+    "titulo": "Estrutura Matricial de Linhas (i) e Colunas (j)",
+    "topico_wiki": "Matrix (mathematics)",
+    "descricao": "In mathematics, a matrix is a rectangular array of numbers or other mathematical objects with elements or entries arranged in rows and columns, usually satisfying certain properties of addition and multiplication.",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/MatrixLabelled.svg/330px-MatrixLabelled.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Matrix_(mathematics)",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

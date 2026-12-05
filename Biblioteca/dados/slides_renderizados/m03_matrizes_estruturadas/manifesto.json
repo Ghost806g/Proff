@@ -1,6 +1,6 @@
 {
   "modulo_id": "m03_matrizes_estruturadas",
-  "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     },
     {
       "numero": 5,
@@ -60,19 +60,55 @@
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     },
     {
       "numero": 6,
       "pagina_original": 6,
-      "titulo": "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)",
-      "resumo_texto": "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes.",
+      "titulo": "Como o Computador Guarda uma Matriz 2D na Memória RAM (Row-Major)",
+      "resumo_texto": "Referência complementar: Wikibooks PT-BR — Programar em C/Matrizes.",
       "arquivo_png": "slide_006.png",
       "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_006.png",
       "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=6",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Rastreio Visual: Construção do Triângulo de Pascal (n = 5)",
+      "resumo_texto": "Note como cada linha começa e termina em 1 porque a coluna 0 foi inicializada com 1 e o restante com 0.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Erros Comuns com Matrizes em C vs Forma Correta",
+      "resumo_texto": "Em C, a[i, j] usa o operador vírgula e avalia apenas a[j] — sempre use a[i][j]!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Síntese do Módulo 3: Matrizes & Aplicações em C",
+      "resumo_texto": "Pratique o código do Triângulo de Pascal no executor GCC direto na aba Código!",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m03_matrizes_estruturadas/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m03_matrizes_estruturadas_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit"
     }
   ]
 }

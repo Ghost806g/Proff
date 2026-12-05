@@ -67,9 +67,9 @@ FONTES_PDF_INICIAIS: list[dict[str, Any]] = [
         "modulos": [
             {
                 "materia_id": "estruturas_de_dados_1",
-                "modulo_id": "m05_bubble_selection_sort",
+                "modulo_id": "m05_ordenacao_basica",
                 "pagina_inicio": 1,
-                "pagina_fim": 25,
+                "pagina_fim": 26,
                 "rotulo": "Aula 5 — Ordenação Bubble Sort e Selection Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
             }
         ],
@@ -85,16 +85,31 @@ FONTES_PDF_INICIAIS: list[dict[str, Any]] = [
                 "materia_id": "estruturas_de_dados_1",
                 "modulo_id": "m06_insertion_sort",
                 "pagina_inicio": 1,
-                "pagina_fim": 10,
+                "pagina_fim": 9,
                 "rotulo": "Aula 7 (Parte 1) — Algoritmo Insertion Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
             },
             {
                 "materia_id": "estruturas_de_dados_1",
                 "modulo_id": "m07_merge_quick_sort",
-                "pagina_inicio": 11,
-                "pagina_fim": 26,
-                "rotulo": "Aula 7 (Parte 2) — Ordenação Recursiva: Merge Sort e Quick Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+                "pagina_inicio": 10,
+                "pagina_fim": 18,
+                "rotulo": "Aula 7 (Parte 2) — Algoritmo Merge Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
             },
+        ],
+    },
+    {
+        "arquivo_destino": "ed1_aula8_quicksort.pdf",
+        "caminhos_origem": [
+            r"D:\ProjetoProfessor\Biblioteca\dados\slides_pdf\ed1_aula8_quicksort.pdf",
+        ],
+        "modulos": [
+            {
+                "materia_id": "estruturas_de_dados_1",
+                "modulo_id": "m07_merge_quick_sort",
+                "pagina_inicio": 1,
+                "pagina_fim": 16,
+                "rotulo": "Aula 8 — Algoritmo Quick Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+            }
         ],
     },
     {
@@ -149,12 +164,12 @@ TOPICOS_IMAGENS_WIKIMEDIA: dict[str, list[tuple[str, str, str]]] = {
         ("en", "Row-_and_column-major_order", "Disposição Linear de Matrizes 2D na Memória RAM em C"),
         ("en", "Matrix_(mathematics)", "Estrutura Matricial de Linhas (i) e Colunas (j)"),
     ],
-    "m04_recursividade": [
+    "m04_recursividade_c": [
         ("en", "Recursion_(computer_science)", "Árvore de Chamadas Recursivas e Divisão de Subproblemas"),
         ("en", "Call_stack", "Empilhamento de Stack Frames na Pilha de Execução (Call Stack)"),
         ("en", "Binary_search", "Busca Binária Recursiva Dividindo o Vetor Ordenado ao Meio"),
     ],
-    "m05_bubble_selection_sort": [
+    "m05_ordenacao_basica": [
         ("en", "Bubble_sort", "Visualização do Algoritmo Bubble Sort (Flutuação do Maior Valor)"),
         ("en", "Selection_sort", "Visualização do Selection Sort (Seleção do Menor Elemento)"),
         ("en", "Sorting_algorithm", "Comparativo Visual de Complexidade e Estabilidade na Ordenação"),
@@ -610,14 +625,23 @@ class PluginSlidesImagens:
         return total_slides
 
     def obter_slides_modulo(self, materia_id: str, modulo_id: str) -> list[dict[str, Any]]:
-        """Retorna a lista de slides PNG renderizados de um módulo."""
+        """Retorna a lista de slides PNG renderizados de um módulo com cache-busting (?v=mtime)."""
         meta_path = self.pasta_renderizados / modulo_id / "manifesto.json"
         if not meta_path.exists():
             self.preparar_todos_os_slides()
         if meta_path.exists():
             try:
                 dados = json.loads(meta_path.read_text(encoding="utf-8"))
-                return dados.get("slides", [])
+                slides = dados.get("slides", [])
+                for s in slides:
+                    arq_png = s.get("arquivo_png")
+                    if arq_png:
+                        png_path = self.pasta_renderizados / modulo_id / arq_png
+                        if png_path.exists():
+                            versao = int(png_path.stat().st_mtime)
+                            url_base = str(s.get("imagem_url", "")).split("?")[0]
+                            s["imagem_url"] = f"{url_base}?v={versao}"
+                return slides
             except Exception:
                 return []
         return []

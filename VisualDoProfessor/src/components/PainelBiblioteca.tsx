@@ -76,7 +76,7 @@ export function PainelBiblioteca({
       setPlugins(resp.plugins);
       const s = resp.sincronizado;
       setAvisoSync(
-        `Sincronizado para ${materiaAtiva.codigo}: Wikipédia (${s.wikipedia ?? 0}), GitHub (${s.github ?? 0}), Kiwix (${s.kiwix ?? 0}), Embeddings (${s.embeddings ?? 0}).`
+        `Sincronizado para ${materiaAtiva.codigo}: Microsoft Learn (${s.microsoft_learn ?? 0}), IETF RFCs (${s.ietf_rfcs ?? 0}), Wikibooks C (${s.wikibooks_c ?? 0}), StackOverflow (${s.stackoverflow ?? 0}), Wikipédia (${s.wikipedia ?? 0}), GitHub (${s.github ?? 0}), Kiwix (${s.kiwix ?? 0}).`
       );
     } catch (err) {
       setAvisoSync(err instanceof Error ? err.message : "Erro ao sincronizar fontes.");
@@ -99,7 +99,7 @@ export function PainelBiblioteca({
                 Biblioteca de Conhecimento & Plugins
               </h2>
               <p className="text-xs text-slate-400">
-                GitHub curado + Wikipédia PT-BR + Kiwix (.zim offline) + Currículo local
+                9 Plugins Ativos: Microsoft Learn (.NET) · IETF RFCs (TCP/IP) · Wikibooks ISO C · Stack Overflow · GitHub · Wikipédia · Kiwix (.zim) · Slides HD · Currículo Local
               </p>
             </div>
           </div>

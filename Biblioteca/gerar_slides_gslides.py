@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -48,17 +49,26 @@ def _gslides_exe() -> str:
     return exe
 
 
-def _rodar(args: list[str]) -> str:
-    proc = subprocess.run(
-        [_gslides_exe(), *args],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(f"gslides {' '.join(args[:3])} falhou:\n{proc.stdout}\n{proc.stderr}")
-    return proc.stdout
+def _rodar(args: list[str], tentativas: int = 3) -> str:
+    ultimo_erro = ""
+    for tentativa in range(1, tentativas + 1):
+        try:
+            proc = subprocess.run(
+                [_gslides_exe(), *args],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=90,
+            )
+            if proc.returncode == 0:
+                return proc.stdout
+            ultimo_erro = f"gslides {' '.join(args[:3])} falhou:\n{proc.stdout}\n{proc.stderr}"
+        except subprocess.TimeoutExpired:
+            ultimo_erro = f"gslides {' '.join(args[:3])} excedeu timeout de 90s"
+        if tentativa < tentativas:
+            time.sleep(3 * tentativa)
+    raise RuntimeError(ultimo_erro)
 
 
 # ---------------------------------------------------------------- elementos
@@ -146,6 +156,13 @@ def _tamanho_codigo(codigo: str) -> float:
 # ---------------------------------------------------------------- tipos de slide
 
 def _slide_capa(sid: str, s: dict[str, Any], deck: dict[str, Any]) -> list[dict[str, Any]]:
+    eh_mlp3 = deck.get("materia_id") == "modelos_linguagem_3"
+    autor_padrao = (
+        "Prof. Antonio Izo Júnior  ·  C# e .NET\nAdaptado e Expandido pelo Prof. Atlas — ProjetoProfessor"
+        if eh_mlp3
+        else "Prof. Luiz Guilherme G. F. Spolador  ·  MULTIVIX\nAdaptado e Expandido pelo Prof. Atlas — ProjetoProfessor"
+    )
+    autor = deck.get("autor", autor_padrao)
     ops: list[dict[str, Any]] = [
         {"op": "set-background", "slide": sid, "color": "#FFFFFF"},
         _forma(sid, 0, 0, 22, H, VERMELHO),
@@ -155,7 +172,7 @@ def _slide_capa(sid: str, s: dict[str, Any], deck: dict[str, Any]) -> list[dict[
         _caixa(sid, s["titulo"], 60, 124, 560, 120, font_size=34 if len(s["titulo"]) < 50 else 28,
                bold=True, color=PRETO, content_alignment="TOP"),
         _caixa(sid, s.get("subtitulo", ""), 60, 248, 520, 60, font_size=16, color=CINZA_TEXTO),
-        _caixa(sid, "Prof. Luiz Guilherme G. F. Spolador  ·  MULTIVIX\nAdaptado pelo Prof. Atlas — ProjetoProfessor",
+        _caixa(sid, autor,
                60, 330, 480, 40, font_size=10.5, color=CINZA_SUAVE),
         *_pontos(sid, 560, 250, 8, 7, passo=17, tam=6),
     ]
@@ -342,10 +359,11 @@ def main(filtro: list[str]) -> None:
         specs = [p for p in specs if p.stem in filtro]
     for spec in specs:
         try:
+            print(f"... Gerando {spec.stem} ...", flush=True)
             info = gerar_modulo(spec, registro)
-            print(f"OK  {spec.stem}: {info['total_slides']} slides -> {info['url']}")
+            print(f"OK  {spec.stem}: {info['total_slides']} slides -> {info['url']}", flush=True)
         except Exception as exc:  # noqa: BLE001
-            print(f"ERRO {spec.stem}: {exc}")
+            print(f"ERRO {spec.stem}: {exc}", flush=True)
 
 
 if __name__ == "__main__":

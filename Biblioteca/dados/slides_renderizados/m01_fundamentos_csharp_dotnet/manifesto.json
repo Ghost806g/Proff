@@ -1,6 +1,6 @@
 {
   "modulo_id": "m01_fundamentos_csharp_dotnet",
-  "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Os 5 Erros Comuns e Como Investigar (Página 6)",
-      "resumo_texto": "Quando aparecerem vários erros no terminal, corrija sempre o primeiro da lista e compile novamente.",
+      "titulo": "Arquitetura .NET: Como seu Código C# Vira Programa (Microsoft Learn)",
+      "resumo_texto": "Referência oficial: Microsoft Learn — Introdução à plataforma .NET.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Guia Rápido da CLI dotnet & Convenções Oficiais de Nomenclatura",
+      "resumo_texto": "Baseado na documentação oficial Microsoft Learn C# Coding Conventions.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Erros Comuns de Iniciantes em C# vs Código Correto (Stack Overflow)",
+      "resumo_texto": "Aspas simples ('A') em C# servem apenas para o tipo char (1 único caractere).",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Síntese da Aula 1 (Parte 1): Fundamentos C# e .NET",
+      "resumo_texto": "Teste o código da Aula 1 direto na aba Código em C# (.NET) da Lousa!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m01_fundamentos_csharp_dotnet/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m01_fundamentos_csharp_dotnet_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit"
     }
   ]
 }

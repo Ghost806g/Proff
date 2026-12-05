@@ -59,16 +59,110 @@
       "notas": "Veja como o código em C traduz literalmente os 3 passos dos slides."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)",
+      "tipo": "topicos",
+      "titulo": "Como o Computador Guarda uma Matriz 2D na Memória RAM (Row-Major)",
       "topicos": [
-        "Soma de Linha i (ex.: total produzido em um ano i): fixa i e varia j nas colunas",
-        "Soma de Coluna j (ex.: total de uma cultura j): fixa j e varia i nas linhas",
-        "Média Ponderada: multiplica cada nota mat[i][j] pelo peso[j] e divide pela soma dos pesos",
-        "Com ponteiro simples int *p = &mat[0][0], *(p + k) percorre toda a matriz linearmente!"
+        "A memória RAM é linear (1D): não existem linhas e colunas físicas nos chips",
+        "Em C, a matriz a[L][C] é armazenada linha após linha (ordem Row-Major)",
+        "Endereço de a[i][j] = base + (i * C + j) * sizeof(tipo)",
+        "Por isso um único ponteiro int *p = &a[0][0] percorre todos os L * C elementos em sequência!"
       ],
-      "notas": "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes."
+      "destaque": "Cálculo de índice em C: para int a[3][2], os 6 inteiros ocupam 24 bytes contíguos na RAM.",
+      "notas": "Referência complementar: Wikibooks PT-BR — Programar em C/Matrizes.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Rastreio Visual: Construção do Triângulo de Pascal (n = 5)",
+      "cabecalho": [
+        "Linha i",
+        "Col 0",
+        "Col 1",
+        "Col 2",
+        "Col 3",
+        "Col 4"
+      ],
+      "linhas": [
+        [
+          "i = 0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "i = 1",
+          "1",
+          "1 (1+0)",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "i = 2",
+          "1",
+          "2 (1+1)",
+          "1 (1+0)",
+          "0",
+          "0"
+        ],
+        [
+          "i = 3",
+          "1",
+          "3 (1+2)",
+          "3 (2+1)",
+          "1 (1+0)",
+          "0"
+        ],
+        [
+          "i = 4",
+          "1",
+          "4 (1+3)",
+          "6 (3+3)",
+          "4 (3+1)",
+          "1 (1+0)"
+        ]
+      ],
+      "nota": "Fórmula central de prova: a[i][j] = a[i - 1][j - 1] + a[i - 1][j] (soma do vizinho acima à esquerda + acima).",
+      "notas": "Note como cada linha começa e termina em 1 porque a coluna 0 foi inicializada com 1 e o restante com 0.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Erros Comuns com Matrizes em C vs Forma Correta",
+      "esquerda": {
+        "titulo": "ARMADILHAS EM C",
+        "itens": [
+          "Acessar a[3][2] numa matriz int a[3][2] (índices vão de 0..2 e 0..1)",
+          "Omitir o número de colunas no parâmetro: void f(int m[][])",
+          "Usar vírgula em vez de colchetes: a[i, j] (erro lógico grave!)",
+          "Esquecer de zerar o acumulador 'soma = 0' a cada linha"
+        ]
+      },
+      "direita": {
+        "titulo": "CÓDIGO CORRETO EM C",
+        "itens": [
+          "Laços sempre com i < LINS e j < COLS (base zero)",
+          "Informar colunas no parâmetro: void f(int m[][4], int lins)",
+          "Usar dois pares de colchetes: a[i][j]",
+          "Reiniciar float soma = 0.0f dentro do laço externo (por aluno)"
+        ]
+      },
+      "notas": "Em C, a[i, j] usa o operador vírgula e avalia apenas a[j] — sempre use a[i][j]!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 3: Matrizes & Aplicações em C",
+      "topicos": [
+        "Matriz bidimensional a[L][C] é um vetor de vetores armazenado de forma contígua (Row-Major)",
+        "Triângulo de Pascal: 3 passos (zerar matriz → coluna 0 = 1 → a[i][j] = a[i-1][j-1] + a[i-1][j])",
+        "Média Ponderada / Fazenda: multiplicação de cada linha da matriz por um vetor de pesos/preços",
+        "Fontes da Biblioteca: Slides Aula 4 (Prof. Luiz) + Wikibooks PT-BR (Programar em C)"
+      ],
+      "notas": "Pratique o código do Triângulo de Pascal no executor GCC direto na aba Código!",
+      "_expansao": true
     }
   ]
 }
-

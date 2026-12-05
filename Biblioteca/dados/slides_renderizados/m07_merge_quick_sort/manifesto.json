@@ -1,78 +1,114 @@
 {
   "modulo_id": "m07_merge_quick_sort",
-  "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit",
   "slides": [
     {
       "numero": 1,
       "pagina_original": 1,
-      "titulo": "Ordenação Recursiva: Merge Sort e Quick Sort",
-      "resumo_texto": "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação.",
+      "titulo": "Merge Sort e Quick Sort em C",
+      "resumo_texto": "Unimos na mesma apresentação a Parte 2 da Aula 7 (Merge Sort) e os 16 slides completos da Aula 8 (Quick Sort) do Prof. Luiz Guilherme.",
       "arquivo_png": "slide_001.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_001.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     },
     {
       "numero": 2,
       "pagina_original": 2,
-      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
-      "resumo_texto": "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM.",
+      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort",
+      "resumo_texto": "Merge Sort garante O(N log N) sempre e é estável; Quick Sort economiza memória RAM e costuma ser o mais rápido na prática para grandes conjuntos.",
       "arquivo_png": "slide_002.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_002.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     },
     {
       "numero": 3,
       "pagina_original": 3,
-      "titulo": "Função Recursiva mergeSort em C (Slide 12)",
-      "resumo_texto": "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna.",
+      "titulo": "Merge Sort em C: mergeSort() e merge() com malloc/free (Aula 7)",
+      "resumo_texto": "No vetor [23, 4, 67, -8, 90, 54, 21], a intercalação final combina [-8, 4, 23, 67] e [21, 54, 90] gerando [-8, 4, 21, 23, 54, 67, 90].",
       "arquivo_png": "slide_003.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_003.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Função merge() com malloc e free em C (Slide 13)",
-      "resumo_texto": "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!",
+      "titulo": "Quick Sort em C: quickSort() e particiona() (Aula 8 — Slides 7 e 8)",
+      "resumo_texto": "Atenção na prova: o código oficial do Prof. Luiz Guilherme escolhe pivo = V[inicio] e ao final do while executa V[inicio] = V[dir]; V[dir] = pivo; return dir;",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
-      "resumo_texto": "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!",
+      "titulo": "Teste de Mesa: particiona(V, 0, 6) em [23, 4, 67, -8, 90, 54, 21]",
+      "resumo_texto": "Passo a passo idêntico aos Slides 9 a 13 da Aula 8: após particiona(V, 0, 6), o 23 vai definitivamente para o índice 3.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     },
     {
       "numero": 6,
       "pagina_original": 6,
-      "titulo": "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)",
-      "resumo_texto": "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I.",
+      "titulo": "Pegadinha de Prova: Pior Caso do Quick Sort vs Insertion Sort (Slide 16)",
+      "resumo_texto": "Essa é uma das perguntas mais cobradas em provas de Estruturas de Dados I!",
       "arquivo_png": "slide_006.png",
       "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_006.png",
       "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=6",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Tabela Definitiva dos 5 Algoritmos de Ordenação (Aulas 5, 7 e 8)",
+      "resumo_texto": "Memorize esta tabela para a prova: apenas Merge Sort garante O(N log N) no pior caso; Bubble, Insertion e Merge são estáveis; Selection é sempre O(N²).",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Árvore Passo a Passo do Merge Sort em [23, 4, 67, -8, 90, 54, 21]",
+      "resumo_texto": "Veja a simetria perfeita da árvore: sempre log2(N) níveis com custo N por nível = O(N log N) garantido!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Erros Comuns em Prova: Merge Sort vs Quick Sort (Aulas 7 e 8)",
+      "resumo_texto": "Releia essas 4 regras antes da prova — elas concentram as questões de maior peso das Aulas 7 e 8!",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m07_merge_quick_sort/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m07_merge_quick_sort_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit"
     }
   ]
 }

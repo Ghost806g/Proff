@@ -71,17 +71,20 @@
   },
   "m02_alocacao_dinamica": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8",
-    "url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit",
+    "presentation_id": "1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q",
+    "url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit",
     "pdf": "m02_alocacao_dinamica_deck.pdf",
-    "total_slides": 6,
+    "total_slides": 9,
     "notas": [
       "Vamos aprender a solicitar memória sob medida em tempo de execução na Heap usando a biblioteca <stdlib.h>.",
       "Na alocação dinâmica, perguntamos ao usuário quantos elementos ele quer e alocamos exatamente esse tamanho.",
       "A diferença mais cobrada em prova: malloc recebe 1 argumento e traz lixo de memória; calloc recebe 2 argumentos e zera tudo.",
       "Se a memória RAM acabar, malloc devolve NULL. Tentar escrever em um ponteiro NULL causa falha de segmentação (crash).",
       "Usar um ponteiro temporário no realloc evita perder o endereço antigo caso a realocação falhe e retorne NULL.",
-      "Você verá malloc e free novamente na implementação do Merge Sort em C!"
+      "Fonte complementar: Wikibooks PT-BR / Referência ISO C (<stdlib.h>).",
+      "Guia extraído do plugin Stack Overflow Curado & Referência C ISO.",
+      "Se você sobrescrever 'notas' diretamente quando realloc retorna NULL, perde o único endereço para dar free() no bloco antigo.",
+      "Revise a diferença de argumentos entre malloc (1 arg) e calloc (2 args) antes da prova!"
     ],
     "titulos": [
       "Alocação Dinâmica de Memória em C",
@@ -89,22 +92,28 @@
       "O Operador sizeof e as Funções de <stdlib.h> (Slides 28 a 38)",
       "Exemplo Prático: malloc() + Verificação NULL + free() (Slide 32)",
       "Redimensionando com calloc() e realloc() (Slides 34 a 38)",
-      "Resumo da Aula — Alocação Dinâmica em C"
+      "Analogia Real: Stack (Fixa) vs Heap (Alocação Sob Demanda)",
+      "Erros Clássicos na Heap vs Boas Práticas em C (Stack Overflow)",
+      "Padrão Profissional com realloc() Seguro e Ponteiro Temporário",
+      "Checklist de Prova: Alocação Dinâmica em C (Aula 6 — Parte 2)"
     ]
   },
   "m03_matrizes_estruturadas": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ",
-    "url": "https://docs.google.com/presentation/d/1ExqgOtMlORKNR7QPsfTfv6q21rC8Q2bMJ_RWBE4TOKQ/edit",
+    "presentation_id": "1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8",
+    "url": "https://docs.google.com/presentation/d/1cZLwOpF_Xajvd6GZygjf7KJXaQaHpB55whBPxl7pUo8/edit",
     "pdf": "m03_matrizes_estruturadas_deck.pdf",
-    "total_slides": 6,
+    "total_slides": 9,
     "notas": [
       "Nesta aula unificamos todo o conteúdo de matrizes bidimensionais em C e o algoritmo dos 3 passos do Triângulo de Pascal.",
       "Sempre lembre que em C os índices começam em 0: a primeira célula é mat[0][0] e a última é mat[L-1][C-1].",
       "A diagonal principal aqui soma mat[0][0] (10) + mat[1][1] (50) + mat[2][2] (90) = 150.",
       "Esse algoritmo de 3 passos do Prof. Luiz Guilherme cai direto em prova: memorize a fórmula a[i][j] = a[i-1][j-1] + a[i-1][j].",
       "Veja como o código em C traduz literalmente os 3 passos dos slides.",
-      "Saber acumular por linha versus acumular por coluna resolve qualquer questão prática de matrizes."
+      "Referência complementar: Wikibooks PT-BR — Programar em C/Matrizes.",
+      "Note como cada linha começa e termina em 1 porque a coluna 0 foi inicializada com 1 e o restante com 0.",
+      "Em C, a[i, j] usa o operador vírgula e avalia apenas a[j] — sempre use a[i][j]!",
+      "Pratique o código do Triângulo de Pascal no executor GCC direto na aba Código!"
     ],
     "titulos": [
       "Dados Estruturados: Matrizes em C",
@@ -112,43 +121,56 @@
       "Leitura, Impressão e Diagonal Principal (Slides 7 a 9)",
       "Algoritmo dos 3 Passos do Triângulo de Pascal (Slides 10 a 14)",
       "Implementação em C do Triângulo de Pascal (Slide 14)",
-      "Problemas Práticos (Média Ponderada e Fazenda — Slides 15 a 19)"
+      "Como o Computador Guarda uma Matriz 2D na Memória RAM (Row-Major)",
+      "Rastreio Visual: Construção do Triângulo de Pascal (n = 5)",
+      "Erros Comuns com Matrizes em C vs Forma Correta",
+      "Síntese do Módulo 3: Matrizes & Aplicações em C"
     ]
   },
   "m04_recursividade_c": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc",
-    "url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit",
+    "presentation_id": "1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM",
+    "url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit",
     "pdf": "m04_recursividade_c_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "A recursividade é a base para os algoritmos de ordenação rápida (Merge Sort e Quick Sort) que veremos a seguir.",
       "Toda função recursiva precisa diminuir o problema a cada passo até bater no Caso Base.",
       "Repare como soma_vetor usa aritmética de ponteiros: *V pega o elemento atual e V + 1 aponta para o restante do vetor.",
       "Como dividimos o espaço de busca por 2 a cada chamada, em um vetor de 1 milhão de itens fazemos no máximo 20 comparações!",
-      "Agora estamos prontos para os métodos de ordenação clássicos e recursivos."
+      "Referência complementar: Wikibooks PT-BR — Programar em C/Recursividade.",
+      "Pré-requisito obrigatório da Busca Binária: o vetor DEVE estar previamente ordenado!",
+      "Na prática de ED1, recursão brilha em Busca Binária, Merge Sort e Quick Sort.",
+      "Teste a função busca_binaria_rec() diretamente no compilador GCC da Lousa!"
     ],
     "titulos": [
       "Recursividade e Pilha de Chamadas em C",
       "As Duas Partes Obrigatórias de Toda Função Recursiva",
       "Fatorial e Soma de Vetor com Ponteiros em C",
       "Busca Binária Recursiva em C — O(log N)",
-      "Resumo da Aula — Recursividade em C"
+      "Analogia Real: Bonecas Russas (Matrioskas) e a Pilha de Chamadas",
+      "Teste de Mesa: Busca Binária Recursiva em [-8, 4, 21, 23, 54, 67, 90]",
+      "Recursão vs Iteração (for/while) em Linguagem C",
+      "Checklist de Prova: Recursividade & Busca Binária em C"
     ]
   },
   "m05_ordenacao_basica": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk",
-    "url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit",
+    "presentation_id": "192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg",
+    "url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit",
     "pdf": "m05_ordenacao_basica_deck.pdf",
-    "total_slides": 6,
+    "total_slides": 10,
     "notas": [
       "Vamos estudar os conceitos fundamentais de ordenação e os dois primeiros algoritmos em C dos slides do Prof. Luiz Guilherme.",
       "Estabilidade é fundamental quando ordenamos structs (ex.: ordenar alunos por nome e depois por turma mantendo a ordem alfabética).",
       "Essa implementação com do-while(continua != 0) e fim-- é exatamente a cobrada nos slides do Prof. Luiz Guilherme.",
       "Veja que a cada passada do laço externo, o maior valor restante flutua até a direita.",
       "Mesmo que o vetor já esteja 100% ordenado, o laço interno j procura o menor até o fim, resultando sempre em O(N²).",
-      "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas."
+      "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas.",
+      "Conteúdo da Aula 5 (Slides 2 a 10) enriquecido com Wikibooks Algoritmos.",
+      "Atenção na prova: o maior elemento restante SEMPRE chega à última posição ativa a cada iteração!",
+      "Memorize: Selection Sort faz no máximo N - 1 trocas, mas SEMPRE faz N(N-1)/2 comparações (sempre O(N²)).",
+      "Execute o código completo dos dois algoritmos na aba Código para conferir a saída ao vivo!"
     ],
     "titulos": [
       "Ordenação: Bubble Sort e Selection Sort",
@@ -156,127 +178,167 @@
       "Bubble Sort em C (Método da Bolha — Slides 10 a 14)",
       "Rastreamento do Bubble Sort em V = [23, 4, 67, -8, 21] (Slides 15 a 17)",
       "Selection Sort em C (Ordenação por Seleção — Slides 19 a 22)",
-      "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)"
+      "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)",
+      "Analogia Real: Por que Ordenar Dados e o que é Estabilidade?",
+      "Teste de Mesa Completo: Bubble Sort em [23, 4, 67, -8, 21]",
+      "Teste de Mesa Completo: Selection Sort em [23, 4, 67, -8, 21]",
+      "Guia de Prova — Aula 5 (Bubble Sort vs Selection Sort)"
     ]
   },
   "m06_insertion_sort": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og",
-    "url": "https://docs.google.com/presentation/d/13HXEpZm7S1ngzr1OdZXZBgoiW8wxtUeX0Swnx15x1Og/edit",
+    "presentation_id": "1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY",
+    "url": "https://docs.google.com/presentation/d/1_s4kauX2yNaFh5YjGvapxyLNTyvO0UXfxKIHLpW8lMY/edit",
     "pdf": "m06_insertion_sort_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "O Insertion Sort funciona exatamente como organizamos cartas de baralho na mão da esquerda para a direita.",
       "Assim que encontra um elemento à esquerda menor ou igual a aux, o laço interno para imediatamente!",
       "Repare na elegância: são apenas 8 linhas de código em C.",
       "Esse rastreamento com aux = -8 no Slide 4 é pergunta clássica de prova!",
-      "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos."
+      "Aula 7 (Slides 2 a 8) enriquecida com análise de algoritmos Wikibooks.",
+      "Repare na iteração i = 2: apenas 1 comparação bastou porque 67 já era maior que 23.",
+      "Fato real: TimSort (Python/Java) e IntroSort (C++) usam Insertion Sort internamente para subvetores pequenos!",
+      "Atenção especial à conexão entre Insertion Sort O(N) e o pior caso O(N²) do Quick Sort!"
     ],
     "titulos": [
       "Insertion Sort (Ordenação por Inserção)",
       "Como Funciona o Insertion Sort? (Slides 2 a 4)",
       "Implementação Oficial do Insertion Sort em C (Slide 3)",
       "Passo a Passo em V = [23, 4, 67, -8, 21] (Slides 4 a 6)",
-      "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)"
+      "Analogia Real: Ordenando Cartas de Baralho na Mão (Online)",
+      "Teste de Mesa Detalhado: Insertion Sort em [23, 4, 67, -8, 21]",
+      "Quando o Insertion Sort VENCE até o Quick Sort? (Questão de Prova!)",
+      "Checklist de Prova — Aula 7 (Parte 1: Insertion Sort)"
     ]
   },
   "m07_merge_quick_sort": {
     "materia_id": "estruturas_de_dados_1",
-    "presentation_id": "16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04",
-    "url": "https://docs.google.com/presentation/d/16VaMnctP3AaaHD7stZ-N67_NsjqCjIBMt4qQzeMSK04/edit",
+    "presentation_id": "1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg",
+    "url": "https://docs.google.com/presentation/d/1jebDE7bSL5q17lkJl3oDpERHGSpKnfEZR7HeFRp2rXg/edit",
     "pdf": "m07_merge_quick_sort_deck.pdf",
-    "total_slides": 6,
+    "total_slides": 9,
     "notas": [
-      "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação.",
-      "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM.",
-      "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna.",
-      "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!",
-      "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!",
-      "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I."
+      "Unimos na mesma apresentação a Parte 2 da Aula 7 (Merge Sort) e os 16 slides completos da Aula 8 (Quick Sort) do Prof. Luiz Guilherme.",
+      "Merge Sort garante O(N log N) sempre e é estável; Quick Sort economiza memória RAM e costuma ser o mais rápido na prática para grandes conjuntos.",
+      "No vetor [23, 4, 67, -8, 90, 54, 21], a intercalação final combina [-8, 4, 23, 67] e [21, 54, 90] gerando [-8, 4, 21, 23, 54, 67, 90].",
+      "Atenção na prova: o código oficial do Prof. Luiz Guilherme escolhe pivo = V[inicio] e ao final do while executa V[inicio] = V[dir]; V[dir] = pivo; return dir;",
+      "Passo a passo idêntico aos Slides 9 a 13 da Aula 8: após particiona(V, 0, 6), o 23 vai definitivamente para o índice 3.",
+      "Essa é uma das perguntas mais cobradas em provas de Estruturas de Dados I!",
+      "Memorize esta tabela para a prova: apenas Merge Sort garante O(N log N) no pior caso; Bubble, Insertion e Merge são estáveis; Selection é sempre O(N²).",
+      "Veja a simetria perfeita da árvore: sempre log2(N) níveis com custo N por nível = O(N log N) garantido!",
+      "Releia essas 4 regras antes da prova — elas concentram as questões de maior peso das Aulas 7 e 8!"
     ],
     "titulos": [
-      "Ordenação Recursiva: Merge Sort e Quick Sort",
-      "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
-      "Função Recursiva mergeSort em C (Slide 12)",
-      "Função merge() com malloc e free em C (Slide 13)",
-      "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
-      "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)"
+      "Merge Sort e Quick Sort em C",
+      "Dividir para Conquistar: Merge Sort vs Quick Sort",
+      "Merge Sort em C: mergeSort() e merge() com malloc/free (Aula 7)",
+      "Quick Sort em C: quickSort() e particiona() (Aula 8 — Slides 7 e 8)",
+      "Teste de Mesa: particiona(V, 0, 6) em [23, 4, 67, -8, 90, 54, 21]",
+      "Pegadinha de Prova: Pior Caso do Quick Sort vs Insertion Sort (Slide 16)",
+      "Tabela Definitiva dos 5 Algoritmos de Ordenação (Aulas 5, 7 e 8)",
+      "Árvore Passo a Passo do Merge Sort em [23, 4, 67, -8, 90, 54, 21]",
+      "Erros Comuns em Prova: Merge Sort vs Quick Sort (Aulas 7 e 8)"
     ]
   },
   "m01_introducao_redes": {
     "materia_id": "redes_de_computadores_1",
-    "presentation_id": "1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8",
-    "url": "https://docs.google.com/presentation/d/1kVxkqeiZayGrc7PbJxDZx8TwhU7-0nvikIS4T6Gupi8/edit",
+    "presentation_id": "1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM",
+    "url": "https://docs.google.com/presentation/d/1D00zEHcnCn8fBu2TtUXA5ML1PN15oL7jZe2GpZ89KqM/edit",
     "pdf": "m01_introducao_redes_deck.pdf",
-    "total_slides": 4,
+    "total_slides": 7,
     "notas": [
       "Bem-vindos a Redes de Computadores I! Vamos começar entendendo como dados viajam em pacotes e de onde vem a latência.",
       "A Internet usa comutação de pacotes porque aproveita muito melhor a largura de banda disponível.",
       "Nunca confunda Transmissão (L/R, depende da velocidade em Mbps) com Propagação (d/s, depende da distância em km).",
-      "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP."
+      "Referência complementar: Kurose & Ross + Padrões IETF.",
+      "Pegadinha clássica: d_trans depende do TAMANHO do pacote e da TAXA do link; d_prop depende apenas da DISTÂNCIA e do MEIO físico.",
+      "Lembre-se do gargalo: se um caminho tem links de 100 Mbps e 10 Mbps, a vazão máxima fim-a-fim é 10 Mbps!",
+      "Experimente testar diferentes valores de L, R e d no script simulador da aba Código!"
     ],
     "titulos": [
       "Fundamentos, Comutação de Pacotes e Atrasos",
       "Comutação de Circuitos vs Comutação de Pacotes",
       "As 4 Componentes do Atraso Nodal (Latência)",
-      "Resumo da Aula 1"
+      "Analogia Real: Comutação de Circuitos vs Comutação de Pacotes",
+      "Os 4 Componentes do Atraso Nodal Total (Fórmulas de Prova!)",
+      "Erros Comuns de Cálculo em Provas de Redes vs Forma Correta",
+      "Síntese do Módulo 1: Fundamentos, Pacotes e Atrasos"
     ]
   },
   "m02_osi_tcpip": {
     "materia_id": "redes_de_computadores_1",
-    "presentation_id": "1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs",
-    "url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit",
+    "presentation_id": "16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ",
+    "url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit",
     "pdf": "m02_osi_tcpip_deck.pdf",
-    "total_slides": 4,
+    "total_slides": 7,
     "notas": [
       "Dividir a rede em camadas permite trocar o Wi-Fi por fibra óptica na Camada 1 sem precisar alterar uma linha do navegador HTTP na Camada 7.",
       "Memorize as 4 PDUs principais de cima para baixo: Mensagem (L7) → Segmento (L4) → Pacote (L3) → Quadro (L2) → Bits (L1).",
       "É exatamente como colocar uma carta dentro de um envelope interno (TCP), depois em uma caixa com CEP (IP) e por fim no caminhão (Ethernet).",
-      "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS."
+      "Referência: Wikibooks Redes de Computadores (Modelo OSI & TCP/IP) + RFC 1122.",
+      "Memorize qual equipamento pertence a qual camada e o nome exato de cada PDU.",
+      "Essa distinção (IP fim-a-fim vs MAC salto-a-salto) é uma das perguntas mais cobradas em provas de Redes!",
+      "Use o diagrama Mermaid interativo na aba Simulador & Diagrama para revisar o fluxo completo."
     ],
     "titulos": [
       "Modelo OSI, Pilha TCP/IP e Encapsulamento",
       "As 7 Camadas do Modelo OSI e suas PDUs",
       "Como Funciona o Encapsulamento?",
-      "Resumo da Aula 2"
+      "Analogia Real: Correios & Envelopes Aninhados (Encapsulamento)",
+      "Mapeamento Oficial: Modelo OSI (7 Camadas) vs Pilha TCP/IP (5 Camadas)",
+      "Endereçamento por Camada: Porta vs IP vs MAC (Nunca Confunda!)",
+      "Síntese do Módulo 2: Modelo OSI, TCP/IP e Encapsulamento"
     ]
   },
   "m03_camada_aplicacao": {
     "materia_id": "redes_de_computadores_1",
-    "presentation_id": "1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY",
-    "url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit",
+    "presentation_id": "1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs",
+    "url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit",
     "pdf": "m03_camada_aplicacao_deck.pdf",
-    "total_slides": 4,
+    "total_slides": 7,
     "notas": [
       "Vamos entender como o navegador traduz um nome como www.multivix.edu.br em um endereço IP usando o DNS e busca a página via HTTP.",
       "O DNS usa UDP na porta 53 por padrão para ser extremamente rápido (1 pergunta e 1 resposta sem handshake).",
       "O HTTP/1.1 é stateless (não guarda sessão sozinho), por isso usamos Cookies ou tokens JWT nos cabeçalhos.",
-      "Na próxima aula veremos como a Camada de Transporte entrega esses dados com TCP e UDP."
+      "Baseado nas especificações oficiais RFC 9110 (HTTP Semantics) e RFC 1035 (DNS).",
+      "Lembre-se: 4xx = culpa do Cliente (URL errada, sem permissão 401/403); 5xx = falha no Servidor!",
+      "O cache DNS (controlado pelo TTL) faz a maioria das páginas abrir sem precisar consultar o servidor Raiz.",
+      "Revise as portas padrão: HTTP=80, HTTPS=443, DNS=53, SSH=22, SMTP=25."
     ],
     "titulos": [
       "Camada de Aplicação: HTTP, HTTPS e DNS",
       "Protocolo DNS (Porta 53 / UDP) e Tipos de Registros",
       "Protocolo HTTP (Porta 80) / HTTPS (Porta 443) — Métodos e Status",
-      "Resumo da Aula 3"
+      "Analogia Real: DNS (Agenda Telefônica) e HTTP (Pedido no Restaurante)",
+      "Métodos HTTP, Códigos de Status (RFC 9110) e Registros DNS (RFC 1035)",
+      "Consulta DNS Recursiva vs Iterativa (O que Cai na Prova)",
+      "Síntese do Módulo 3: Camada de Aplicação (HTTP, HTTPS e DNS)"
     ]
   },
   "m04_camada_transporte": {
     "materia_id": "redes_de_computadores_1",
-    "presentation_id": "1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY",
-    "url": "https://docs.google.com/presentation/d/1AFi_7vOulSIsjwbBEQq-fE4B_QRG5jlBPNj4j8F4suY/edit",
+    "presentation_id": "15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8",
+    "url": "https://docs.google.com/presentation/d/15tF5NsIG0_pu8wMowru1GiEvBkznpXPm8IXhprelP_8/edit",
     "pdf": "m04_camada_transporte_deck.pdf",
-    "total_slides": 4,
+    "total_slides": 7,
     "notas": [
       "Enquanto a camada IP entrega pacotes até o computador, a Camada de Transporte entrega os dados para o aplicativo certo pela porta.",
       "Em uma chamada de voz ou jogo online, receber um pacote atrasado retransmitido é pior do que pular para o quadro atual — por isso usa-se UDP.",
       "Repare que no passo 2 o servidor soma 1 ao seq do cliente (ack = x+1) para provar que recebeu o SYN.",
-      "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes."
+      "Baseado nas especificações oficiais RFC 9293 (TCP) e RFC 768 (UDP).",
+      "Memorize a sequência exata: SYN → SYN-ACK → ACK!",
+      "A diferença de cabeçalho (20 bytes no TCP vs 8 bytes no UDP) explica por que UDP tem menor overhead.",
+      "Teste a simulação do Three-Way Handshake no diagrama interativo da Lousa!"
     ],
     "titulos": [
       "Camada de Transporte: TCP vs UDP",
       "Comparativo Direto: TCP vs UDP",
       "O Three-Way Handshake do TCP Passo a Passo",
-      "Resumo da Aula 4"
+      "Analogia Real: Carta Registrada com Aviso (TCP) vs Cartão-Postal (UDP)",
+      "Passo a Passo do TCP Three-Way Handshake (Abertura de Conexão)",
+      "Comparativo Completo para a Prova: TCP vs UDP",
+      "Síntese do Módulo 4: Camada de Transporte (TCP vs UDP)"
     ]
   },
   "m06_subredes_guia": {
@@ -310,147 +372,193 @@
   },
   "m07_camada_enlace": {
     "materia_id": "redes_de_computadores_1",
-    "presentation_id": "1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU",
-    "url": "https://docs.google.com/presentation/d/1KuaXG2Z5wSOsEw61XctGuFrwje4-zF4m1QfZieXJkvU/edit",
+    "presentation_id": "1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8",
+    "url": "https://docs.google.com/presentation/d/1X_v7yP9nAmz3VvshRQstwFanCIO-8-waN8YBQm4WUB8/edit",
     "pdf": "m07_camada_enlace_deck.pdf",
-    "total_slides": 4,
+    "total_slides": 7,
     "notas": [
       "Para fechar Redes I, vamos ver como um pacote IP é finalmente entregue de uma placa de rede para outra dentro da rede local.",
       "Ao atravessar roteadores na Internet, o IP de origem e destino final permanece no pacote, mas o MAC muda a cada salto!",
       "Lembre para a prova: ARP Request vai em Broadcast (FF:FF:FF:FF:FF:FF) e ARP Reply volta em Unicast.",
-      "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!"
+      "Referência oficial: RFC 826 (ARP) + Padrão IEEE 802.3 Ethernet.",
+      "Pegadinha clássica: o Switch aprende sempre pelo endereço MAC de ORIGEM dos quadros recebidos.",
+      "Resumo de ouro: Switch separa domínios de COLISÃO; Roteador separa domínios de BROADCAST!",
+      "Agora você tem a visão completa de todas as camadas TCP/IP da Física até a Aplicação!"
     ],
     "titulos": [
       "Camada de Enlace: MAC, ARP e Switches",
       "Endereço IP (Lógico L3) vs Endereço MAC (Físico L2)",
       "Protocolo ARP e Switch Camada 2",
-      "Resumo da Aula 7"
+      "Analogia Real: CPF (MAC 48 bits) vs Endereço Residencial (IP 32 bits)",
+      "Passo a Passo do Protocolo ARP (RFC 826) & Autoaprendizado do Switch",
+      "Hub (Camada 1) vs Switch L2 (Camada 2) vs Roteador L3 (Camada 3)",
+      "Síntese do Módulo 7: Camada de Enlace (MAC, ARP e Switches L2)"
     ]
   },
   "m01_fundamentos_csharp_dotnet": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk",
-    "url": "https://docs.google.com/presentation/d/1tftWaPaaj2_yCUP9dVEUTQH_NCViDYlVmlYN-ZApaZk/edit",
+    "presentation_id": "16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0",
+    "url": "https://docs.google.com/presentation/d/16qL-1QnGRpyvv1vIZ7Z5LwGmozgqKjQgFUSEVYgIOw0/edit",
     "pdf": "m01_fundamentos_csharp_dotnet_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "Bem-vindos a Modelos de Linguagens de Programação III! Vamos começar entendendo a diferença entre a linguagem C# e a plataforma .NET.",
       "Pense no C# como o idioma em que você escreve as instruções, e no .NET como o motor e a caixa de ferramentas que compilam e executam o código.",
       "Sempre confira primeiro com dotnet --version se o SDK está disponível na máquina.",
       "Em C#, toda variável tem um nome e um tipo. Prefira nomes claros em camelCase em vez de x ou dado.",
-      "Quando aparecerem vários erros no terminal, corrija sempre o primeiro da lista e compile novamente."
+      "Referência oficial: Microsoft Learn — Introdução à plataforma .NET.",
+      "Baseado na documentação oficial Microsoft Learn C# Coding Conventions.",
+      "Aspas simples ('A') em C# servem apenas para o tipo char (1 único caractere).",
+      "Teste o código da Aula 1 direto na aba Código em C# (.NET) da Lousa!"
     ],
     "titulos": [
       "Primeiros Passos com C# e Plataforma .NET",
       "Linguagem C# vs Plataforma .NET (Tutorial Aula 1, p. 2)",
       "Comandos Essenciais do SDK .NET no Terminal (Página 2)",
       "Variáveis, Tipos de Dados e camelCase (Página 3 — Figura 2)",
-      "Os 5 Erros Comuns e Como Investigar (Página 6)"
+      "Arquitetura .NET: Como seu Código C# Vira Programa (Microsoft Learn)",
+      "Guia Rápido da CLI dotnet & Convenções Oficiais de Nomenclatura",
+      "Erros Comuns de Iniciantes em C# vs Código Correto (Stack Overflow)",
+      "Síntese da Aula 1 (Parte 1): Fundamentos C# e .NET"
     ]
   },
   "m02_entrada_saida_decisoes": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs",
-    "url": "https://docs.google.com/presentation/d/1M5AenxgxBRXsymJaJJb5cWpGlqYQ7LGgT3qV9Z1CgAs/edit",
+    "presentation_id": "1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8",
+    "url": "https://docs.google.com/presentation/d/1cx7Bwsx4IhlTKcmeSuuZg2kalhZkLESoeNe-bhhxwh8/edit",
     "pdf": "m02_entrada_saida_decisoes_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "Agora vamos tornar nossos programas C# interativos: ler dados do teclado, tomar decisões com if/else e construir a Calculadora de Média.",
       "A interpolação $\"Olá, {nome}!\" deixa o código muito mais limpo do que concatenar vários pedaços com o sinal de +.",
       "No laço for, numero começa em 1, continua enquanto numero <= 5 e numero++ soma 1 a cada volta.",
       "Nunca esqueça os parênteses em (nota1 + nota2) / 2, senão a divisão é feita apenas na nota2!",
-      "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!"
+      "Referência oficial: Microsoft Learn — Operadores ?? e ??= em C#.",
+      "Os especificadores de formato numérico padrão são documentados no Microsoft Learn.",
+      "Na Calculadora de Média da Aula 1, o operador ternário escolhe entre 'Aprovado' e 'Estude mais' em 1 linha.",
+      "Experimente alterar as notas no campo stdin da Lousa e rodar a Calculadora de Média em C#!"
     ],
     "titulos": [
       "Entrada/Saída, Decisões (if/else) e Calculadora de Média",
       "Entrada de Dados, Operador ?? e Interpolação $ (Página 3)",
       "Decisões com if / else e Repetição com for (Página 4)",
       "Mini Projeto: Calculadora de Média (Página 5 — Figura 8)",
-      "Resumo e Desafios da Aula 1"
+      "Por que Console.ReadLine() Precisa do Operador ?? (Nullability C#)",
+      "Especificadores de Formatação na Interpolação $\"...\" em C#",
+      "if/else Tradicional vs Operador Ternário (? :) e Laço for",
+      "Síntese da Aula 1 (Parte 2): E/S, Decisões e Laço for"
     ]
   },
   "m03_colecoes_list_loops": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s",
-    "url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit",
+    "presentation_id": "1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI",
+    "url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit",
     "pdf": "m03_colecoes_list_loops_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "Nesta aula vamos aprender a guardar listas dinâmicas de dados na memória com List<T> e repetir ações com foreach e while.",
       "Para usar List<T>, importamos o namespace System.Collections.Generic.",
       "Acessar uma posição que não existe (como cores[10]) provoca erro. Sempre confira se o índice está entre 0 e Count - 1!",
       "Se a variável da condição do while nunca for atualizada dentro do bloco, o programa entra em loop infinito.",
-      "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração."
+      "Referência oficial: Microsoft Learn — System.Collections.Generic.List<T>.",
+      "Por isso o usuário escolhe '2' no menu (base 1), mas no código passamos RemoveAt(numero - 1)!",
+      "Referência: Tutorial Aula 2 (Prof. Antonio Izo Jr.) + Microsoft Learn.",
+      "Revise a diferença entre Count (propriedade de List<T>) e Length (propriedade de arrays)."
     ],
     "titulos": [
       "Faça o Programa Repetir e Guardar Dados",
       "Uma Lista Guarda Vários Valores do Mesmo Tipo (Slide 3)",
       "Os Índices Começam em Zero — Não em Um! (Slides 4 e 12)",
       "foreach Visita Cada Item e while Repete com Condição (Slides 5 e 6)",
-      "Resumo da Aula 2 (Parte 1) — List<T> e Repetição"
+      "Analogia Real: Array Fixo vs Lista Dinâmica Genérica List<T>",
+      "Teste de Mesa: Operações em List<string> tarefas (Base Zero)",
+      "Qual Laço Escolher em C#: for vs foreach vs while?",
+      "Checklist de Prova — Aula 2 (Parte 1: List<T> e Loops)"
     ]
   },
   "m04_validacao_excecoes_depuracao": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4",
-    "url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit",
+    "presentation_id": "1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A",
+    "url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit",
     "pdf": "m04_validacao_excecoes_depuracao_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 8,
     "notas": [
       "O usuário pode digitar 'abc' onde o programa esperava um número. Vamos aprender a validar entradas e investigar falhas com o depurador.",
       "Teste digitando 'abc' e depois '12': com TryParse o programa continua rodando normalmente nos dois casos.",
       "Guarde a regra prática do Slide 8 para a prova: TryParse para entrada esperada do usuário; try/catch para exceções que precisam de resposta controlada.",
       "Quando algo falhar: 1. Reproduza o erro → 2. Pause em um breakpoint → 3. Confira valores e condição → 4. Corrija uma coisa e teste de novo.",
-      "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!"
+      "Referência oficial: Microsoft Learn — Exception Handling & TryParse Pattern.",
+      "Ambas as abordagens evitam que o programa quebre, mas TryParse é mais limpo para validação de formulários e menus.",
+      "Conteúdo da Aula 2 (Parte 2) complementado com o guia de Debugging da Microsoft.",
+      "Teste digitar letras no campo stdin com TryParse no executor C# da Lousa!"
     ],
     "titulos": [
       "Tratar Entradas, Exceções e Depurar",
       "Tratar Entradas Inválidas com int.TryParse (Slide 7)",
       "Exceções: try / catch Lida com Falhas Inesperadas (Slide 8)",
       "Depurar é Observar o Programa Enquanto Ele Roda (Slides 9 e 13)",
-      "Resumo da Aula 2 (Parte 2) — Validação e Depuração"
+      "Por que Validar Entradas? Programação Defensiva no .NET",
+      "int.Parse() + try/catch  vs  int.TryParse(texto, out int n)",
+      "Caixa de Ferramentas do Depurador (Debugger no VS Code / Visual Studio)",
+      "Checklist de Prova — Aula 2 (Parte 2: Validação & Depuração)"
     ]
   },
   "m05_metodos_parametros_retorno": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA",
-    "url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit",
+    "presentation_id": "1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE",
+    "url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit",
     "pdf": "m05_metodos_parametros_retorno_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 9,
     "notas": [
       "Quando tudo cresce dentro do mesmo bloco while, fica difícil achar erros. Hoje vamos dividir o programa em métodos claros.",
       "Escrever o método não é o mesmo que executá-lo: ele só roda quando fazemos a chamada MostrarBoasVindas();",
       "Guarde para o Bilhete de Saída (Slide 14): O parâmetro é a entrada declarada no método; o argumento é o valor enviado na chamada.",
       "Pergunta-guia do Slide 8: Quem chamou precisa receber um resultado? Se não -> void; se sim -> tipo + return.",
-      "Variáveis locais nascem quando o método começa e desaparecem quando o método termina."
+      "Variáveis locais nascem quando o método começa e desaparecem quando o método termina.",
+      "Referência: Tutorial Aula 3 (Prof. Antonio Izo Jr.) + Microsoft Learn Methods.",
+      "Questão clássica de prova: diferenciar Definir vs Chamar e Parâmetro vs Argumento!",
+      "Observe como encadeamos métodos pequenos e reutilizáveis sem repetir nenhuma fórmula.",
+      "Treine dividir funções grandes em métodos de 5 a 15 linhas cada!"
     ],
     "titulos": [
       "Menos Repetição. Mais Intenção: Métodos",
       "1 Tarefa por Método: Definir vs Chamar (Slides 4 e 5)",
       "Parâmetros vs Argumentos e Valor de Retorno (Slides 6 e 7)",
       "O Método Faz uma Ação ou Responde com um Valor? (Slide 8)",
-      "Escopo: Variáveis Locais Pertencem ao Método (Slide 9)"
+      "Escopo: Variáveis Locais Pertencem ao Método (Slide 9)",
+      "Analogia Real: Cozinha Profissional & Responsabilidade Única",
+      "Parâmetro vs Argumento  e  void vs Tipo com return",
+      "Exemplo Completo: Fluxo de Chamada, Retorno e Escopo Local em C#",
+      "Checklist de Prova — Aula 3 (Parte 1: Modularização com Métodos)"
     ]
   },
   "m06_projeto_tarefas_poo": {
     "materia_id": "modelos_linguagem_3",
-    "presentation_id": "1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I",
-    "url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit",
+    "presentation_id": "1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk",
+    "url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit",
     "pdf": "m06_projeto_tarefas_poo_deck.pdf",
-    "total_slides": 5,
+    "total_slides": 9,
     "notas": [
       "Vamos concluir a Aula 03 montando a Lista de Tarefas 100% modularizada em métodos e revisando a modelagem com Classes e Objetos.",
       "Planejar os métodos antes de codificar evita misturar leitura, validação e impressão no mesmo bloco.",
       "Olhe como o laço while principal ficou limpo e fácil de ler: você bate o olho e entende tudo o que o programa faz.",
       "Teste sempre os 4 cenários do Slide 13: A) Listar vazia, B) Adicionar em branco, C) Remover 0, válido e acima do total, D) Sair.",
-      "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!"
+      "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!",
+      "Referência oficial: Microsoft Learn — Classes, objetos e propriedades em C#.",
+      "A Lista de Tarefas modularizada da Aula 3 faz a ponte natural entre métodos e Programação Orientada a Objetos.",
+      "Você pode compilar e executar essa classe Pessoa agora mesmo na aba Código em C# (.NET)!",
+      "Com isso você conclui toda a trilha de MLP3 pronta para o Simulado Oficial de 20 questões!"
     ],
     "titulos": [
       "Projeto Guiado: Lista de Tarefas + Classes em C#",
       "Separando a Lista de Tarefas em 4 Ações (Slide 11)",
       "O Menu Escolhe a Ação; o Método Executa o Detalhe (Slide 12)",
       "Proteja os Limites Antes de Alterar a Lista (Slide 13)",
-      "Primeira Ideia de Classes e Objetos em C# (Tutorial Aula 1, p. 5)"
+      "Primeira Ideia de Classes e Objetos em C# (Tutorial Aula 1, p. 5)",
+      "Analogia Real de POO: Planta da Casa (Classe) vs Casas (Objetos)",
+      "Programação Procedural (Main Gigante) vs Modular + Orientada a Objetos",
+      "Evolução Real: Combinando List<T> com Objetos da Classe Pessoa",
+      "Síntese da Aula 3 (Parte 2): Projeto Modularizado & POO em C#"
     ]
   }
 }

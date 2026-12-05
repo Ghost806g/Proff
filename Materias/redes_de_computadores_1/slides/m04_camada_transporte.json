@@ -47,15 +47,86 @@
       "notas": "Repare que no passo 2 o servidor soma 1 ao seq do cliente (ack = x+1) para provar que recebeu o SYN."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 4",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Carta Registrada com Aviso (TCP) vs Cartão-Postal (UDP)",
       "topicos": [
-        "Portas lógicas (0 a 65535) identificam o processo/aplicação (80=HTTP, 443=HTTPS, 53=DNS, 22=SSH)",
-        "TCP garante confiabilidade e ordem via números de sequência, ACKs e Three-Way Handshake",
-        "UDP prioriza baixa latência e mínimo overhead sem estabelecimento de conexão"
+        "TCP (RFC 9293): como carta registrada — confirma recebimento (ACK), reenvia se perder e entrega na ordem",
+        "UDP (RFC 768): como jogar cartões-postais no correio — cabeçalho mínimo (8 bytes), super rápido, sem garantia",
+        "Multiplexação por Portas (0 a 65535): permite abrir navegador, Spotify e jogo ao mesmo tempo no mesmo IP!",
+        "Socket = (Endereço IP + Número da Porta) identifica exatamente uma aplicação em comunicação"
       ],
-      "notas": "Com a Camada de Transporte dominada, as Aulas 5 e 6 mergulham no Endereçamento IPv4 e Sub-redes."
+      "destaque": "TCP prioriza CONFIABILIDADE (Web, E-mail, Arquivos); UDP prioriza BAIXA LATÊNCIA (DNS, VoIP, Jogos, Live).",
+      "notas": "Baseado nas especificações oficiais RFC 9293 (TCP) e RFC 768 (UDP).",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Passo a Passo do TCP Three-Way Handshake (Abertura de Conexão)",
+      "cabecalho": [
+        "Passo",
+        "Sentido",
+        "Flags TCP",
+        "O que Acontece na Conexão"
+      ],
+      "linhas": [
+        [
+          "1º Passo",
+          "Cliente → Servidor",
+          "SYN (seq = x)",
+          "Cliente pede para abrir conexão e envia seu nº de sequência inicial"
+        ],
+        [
+          "2º Passo",
+          "Servidor → Cliente",
+          "SYN-ACK (seq = y, ack = x+1)",
+          "Servidor aceita, reserva buffers e confirma o seq do cliente"
+        ],
+        [
+          "3º Passo",
+          "Cliente → Servidor",
+          "ACK (ack = y+1)",
+          "Cliente confirma o servidor → Conexão ESTABLISHED (dados fluem!)"
+        ]
+      ],
+      "nota": "No encerramento ordenado da conexão TCP ocorre a troca de flags FIN e ACK (Four-Way Tear Down).",
+      "notas": "Memorize a sequência exata: SYN → SYN-ACK → ACK!",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Comparativo Completo para a Prova: TCP vs UDP",
+      "esquerda": {
+        "titulo": "TCP (RFC 9293)",
+        "itens": [
+          "Orientado à conexão (Three-Way Handshake)",
+          "Entrega confiável, ordenada e sem duplicatas (ACK + Retransmissão)",
+          "Controle de Fluxo (rwnd) e Congestionamento (cwnd)",
+          "Cabeçalho mínimo de 20 bytes · Ex.: HTTP, HTTPS, FTP, SSH"
+        ]
+      },
+      "direita": {
+        "titulo": "UDP (RFC 768)",
+        "itens": [
+          "Sem conexão (envia direto sem handshake prévio)",
+          "Melhor esforço (pode perder ou chegar fora de ordem)",
+          "Sem controle de congestionamento (envia na taxa da app)",
+          "Cabeçalho enxuto de 8 bytes · Ex.: DNS, VoIP, Streaming, Jogos"
+        ]
+      },
+      "notas": "A diferença de cabeçalho (20 bytes no TCP vs 8 bytes no UDP) explica por que UDP tem menor overhead.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 4: Camada de Transporte (TCP vs UDP)",
+      "topicos": [
+        "Portas multiplexam múltiplas aplicações no mesmo host (Socket = IP + Porta)",
+        "TCP (RFC 9293): Handshake SYN → SYN-ACK → ACK, confiabilidade, controle de fluxo e congestionamento",
+        "UDP (RFC 768): 8 bytes de cabeçalho, sem conexão, ideal para aplicações em tempo real",
+        "Fontes da Biblioteca: Currículo RC1 + Plugin IETF RFCs (RFC 9293 & RFC 768)"
+      ],
+      "notas": "Teste a simulação do Three-Way Handshake no diagrama interativo da Lousa!",
+      "_expansao": true
     }
   ]
 }
-

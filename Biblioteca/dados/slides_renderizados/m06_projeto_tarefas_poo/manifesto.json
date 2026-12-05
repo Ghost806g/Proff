@@ -1,6 +1,6 @@
 {
   "modulo_id": "m06_projeto_tarefas_poo",
-  "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
     },
     {
       "numero": 5,
@@ -60,7 +60,55 @@
       "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1RmYKW9AwI5hNww5ZILzS7GvBk-MghrtF_5czGpyrU5I/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Analogia Real de POO: Planta da Casa (Classe) vs Casas (Objetos)",
+      "resumo_texto": "Referência oficial: Microsoft Learn — Classes, objetos e propriedades em C#.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Programação Procedural (Main Gigante) vs Modular + Orientada a Objetos",
+      "resumo_texto": "A Lista de Tarefas modularizada da Aula 3 faz a ponte natural entre métodos e Programação Orientada a Objetos.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Evolução Real: Combinando List<T> com Objetos da Classe Pessoa",
+      "resumo_texto": "Você pode compilar e executar essa classe Pessoa agora mesmo na aba Código em C# (.NET)!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Síntese da Aula 3 (Parte 2): Projeto Modularizado & POO em C#",
+      "resumo_texto": "Com isso você conclui toda a trilha de MLP3 pronta para o Simulado Oficial de 20 questões!",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m06_projeto_tarefas_poo/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m06_projeto_tarefas_poo_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1b63oiAlq00QJ5-wWnJzs-H1TzZJZhk_0ri1L0YkPZGk/edit"
     }
   ]
 }

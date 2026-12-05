@@ -38,12 +38,32 @@
     {
       "tipo": "tabela",
       "titulo": "Rastreamento do Bubble Sort em V = [23, 4, 67, -8, 21] (Slides 15 a 17)",
-      "cabecalho": ["Etapa", "Estado do Vetor V", "O que aconteceu na rodada"],
+      "cabecalho": [
+        "Etapa",
+        "Estado do Vetor V",
+        "O que aconteceu na rodada"
+      ],
       "linhas": [
-        ["Inicial", "[23, 4, 67, -8, 21]", "Início do do-while (fim = 5)"],
-        ["Fim da 1ª Iteração", "[4, 23, -8, 21, 67]", "Trocou (23,4), (67,-8) e (67,21) → 67 chegou ao fim!"],
-        ["Fim da 2ª Iteração", "[4, -8, 21, 23, 67]", "Trocou (23,-8) e (23,21) → 23 chegou à penúltima posição!"],
-        ["Fim da 3ª Iteração", "[-8, 4, 21, 23, 67]", "Trocou (4,-8); na 4ª rodada continua == 0 e termina!"]
+        [
+          "Inicial",
+          "[23, 4, 67, -8, 21]",
+          "Início do do-while (fim = 5)"
+        ],
+        [
+          "Fim da 1ª Iteração",
+          "[4, 23, -8, 21, 67]",
+          "Trocou (23,4), (67,-8) e (67,21) → 67 chegou ao fim!"
+        ],
+        [
+          "Fim da 2ª Iteração",
+          "[4, -8, 21, 23, 67]",
+          "Trocou (23,-8) e (23,21) → 23 chegou à penúltima posição!"
+        ],
+        [
+          "Fim da 3ª Iteração",
+          "[-8, 4, 21, 23, 67]",
+          "Trocou (4,-8); na 4ª rodada continua == 0 e termina!"
+        ]
       ],
       "nota": "Complexidade do Bubble Sort: Melhor Caso O(N) (já ordenado) | Médio e Pior Caso O(N²) | Estável: SIM.",
       "notas": "Veja que a cada passada do laço externo, o maior valor restante flutua até a direita."
@@ -63,17 +83,159 @@
     {
       "tipo": "tabela",
       "titulo": "Rastreamento do Selection Sort em V = [23, 4, 67, -8, 21] (Slides 23 e 24)",
-      "cabecalho": ["Rodada (i)", "Menor Encontrado", "Troca Realizada", "Vetor Resultante"],
+      "cabecalho": [
+        "Rodada (i)",
+        "Menor Encontrado",
+        "Troca Realizada",
+        "Vetor Resultante"
+      ],
       "linhas": [
-        ["Inicial", "—", "—", "[23, 4, 67, -8, 21]"],
-        ["i = 0", "V[3] = -8", "Troca V[0] (23) ↔ V[3] (-8)", "[-8, 4, 67, 23, 21]"],
-        ["i = 1", "V[1] = 4", "Nenhuma (i == menor)", "[-8, 4, 67, 23, 21]"],
-        ["i = 2", "V[4] = 21", "Troca V[2] (67) ↔ V[4] (21)", "[-8, 4, 21, 23, 67]"],
-        ["i = 3", "V[3] = 23", "Nenhuma → Finalizado!", "[-8, 4, 21, 23, 67]"]
+        [
+          "Inicial",
+          "—",
+          "—",
+          "[23, 4, 67, -8, 21]"
+        ],
+        [
+          "i = 0",
+          "V[3] = -8",
+          "Troca V[0] (23) ↔ V[3] (-8)",
+          "[-8, 4, 67, 23, 21]"
+        ],
+        [
+          "i = 1",
+          "V[1] = 4",
+          "Nenhuma (i == menor)",
+          "[-8, 4, 67, 23, 21]"
+        ],
+        [
+          "i = 2",
+          "V[4] = 21",
+          "Troca V[2] (67) ↔ V[4] (21)",
+          "[-8, 4, 21, 23, 67]"
+        ],
+        [
+          "i = 3",
+          "V[3] = 23",
+          "Nenhuma → Finalizado!",
+          "[-8, 4, 21, 23, 67]"
+        ]
       ],
       "nota": "Ordenou todo o vetor realizando apenas 2 trocas físicas de memória!",
       "notas": "O Selection Sort é ótimo quando escrever na memória é caro, pois minimiza o número de trocas."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Por que Ordenar Dados e o que é Estabilidade?",
+      "topicos": [
+        "Imagine procurar um nome em uma lista telefônica embaralhada vs em ordem alfabética",
+        "Ordenação Interna: tudo cabe na RAM (rápido) | Externa: arquivo gigante em disco",
+        "Estabilidade na prática: ordenar alunos por NOTA mantendo a ordem ALFABÉTICA em empates",
+        "No exemplo 5a, 2, 5b, 3, 4, 1: estável gera 1, 2, 3, 4, 5a, 5b; não-estável troca 5b antes de 5a"
+      ],
+      "destaque": "Bubble Sort é ESTÁVEL (troca só se V[i] > V[i+1]); Selection Sort NÃO é estável (trocas longas podem inverter iguais).",
+      "notas": "Conteúdo da Aula 5 (Slides 2 a 10) enriquecido com Wikibooks Algoritmos.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Teste de Mesa Completo: Bubble Sort em [23, 4, 67, -8, 21]",
+      "cabecalho": [
+        "Iteração",
+        "Comparação / Troca Principal",
+        "continua",
+        "fim",
+        "Vetor ao Final da Passada"
+      ],
+      "linhas": [
+        [
+          "Início",
+          "Vetor original desordenado",
+          "—",
+          "5",
+          "[23, 4, 67, -8, 21]"
+        ],
+        [
+          "1ª do-while",
+          "Troca (23,4), (67,-8), (67,21)",
+          "3",
+          "4",
+          "[4, 23, -8, 21, |67|]"
+        ],
+        [
+          "2ª do-while",
+          "Troca (23,-8), (23,21)",
+          "2",
+          "3",
+          "[4, -8, 21, |23, 67|]"
+        ],
+        [
+          "3ª do-while",
+          "Troca (4,-8); mantém (4,21)",
+          "0 → FIM",
+          "2",
+          "[-8, 4, 21, 23, 67]"
+        ]
+      ],
+      "nota": "Se o vetor já entrar ordenado, nenhuma troca ocorre na 1ª passada (continua == 0) → Melhor Caso O(N)!",
+      "notas": "Atenção na prova: o maior elemento restante SEMPRE chega à última posição ativa a cada iteração!",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Teste de Mesa Completo: Selection Sort em [23, 4, 67, -8, 21]",
+      "cabecalho": [
+        "Passo i",
+        "V[i] atual",
+        "Índice menor achado",
+        "Troca (if i != menor)",
+        "Vetor Resultante"
+      ],
+      "linhas": [
+        [
+          "i = 0",
+          "23",
+          "menor = 3 (-8)",
+          "Troca V[0] ↔ V[3]",
+          "[-8|, 4, 67, 23, 21]"
+        ],
+        [
+          "i = 1",
+          "4",
+          "menor = 1 (4)",
+          "Não troca (i == menor)",
+          "[-8, 4|, 67, 23, 21]"
+        ],
+        [
+          "i = 2",
+          "67",
+          "menor = 4 (21)",
+          "Troca V[2] ↔ V[4]",
+          "[-8, 4, 21|, 23, 67]"
+        ],
+        [
+          "i = 3",
+          "23",
+          "menor = 3 (23)",
+          "Não troca → ORDENADO",
+          "[-8, 4, 21, 23, 67]"
+        ]
+      ],
+      "nota": "Apenas 2 trocas no total! Mesmo sendo O(N²) em todos os casos, supera o Bubble Sort na prática.",
+      "notas": "Memorize: Selection Sort faz no máximo N - 1 trocas, mas SEMPRE faz N(N-1)/2 comparações (sempre O(N²)).",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Guia de Prova — Aula 5 (Bubble Sort vs Selection Sort)",
+      "topicos": [
+        "Bubble Sort: melhor caso O(N) (com flag continua), médio/pior O(N²), Estável, muitas trocas",
+        "Selection Sort: SEMPRE O(N²) (independe da ordem inicial), Não-Estável, no máximo N-1 trocas",
+        "Por que Selection vence Bubble na prática? Realiza muito menos movimentações em memória!",
+        "Fontes da Biblioteca: Aula 5 (Prof. Luiz) + Wikibooks Algoritmos + Stack Overflow Curado"
+      ],
+      "notas": "Execute o código completo dos dois algoritmos na aba Código para conferir a saída ao vivo!",
+      "_expansao": true
     }
   ]
 }
-

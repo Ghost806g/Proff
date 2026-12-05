@@ -9,7 +9,11 @@ from Biblioteca.base import DocumentoBiblioteca, ResultadoBusca, StatusPlugin
 from Biblioteca.plugins.github import PluginGitHub
 from Biblioteca.plugins.kiwix import PluginKiwix
 from Biblioteca.plugins.materias_local import PluginMateriasLocal
+from Biblioteca.plugins.microsoft_learn import PluginMicrosoftLearn
+from Biblioteca.plugins.rfc_redes import PluginRFCRedes
 from Biblioteca.plugins.slides_imagens import PluginSlidesImagens
+from Biblioteca.plugins.stackoverflow import PluginStackOverflow
+from Biblioteca.plugins.wikibooks_c import PluginWikibooksC
 from Biblioteca.plugins.wikipedia import PluginWikipedia
 
 if TYPE_CHECKING:
@@ -39,10 +43,18 @@ class GerenciadorBiblioteca:
         )
         self.plugin_wikipedia = PluginWikipedia(self.armazenamento)
         self.plugin_github = PluginGitHub(self.armazenamento, token=github_token)
+        self.plugin_mslearn = PluginMicrosoftLearn(self.armazenamento)
+        self.plugin_rfcs = PluginRFCRedes(self.armazenamento)
+        self.plugin_wikibooks = PluginWikibooksC(self.armazenamento)
+        self.plugin_stackoverflow = PluginStackOverflow(self.armazenamento)
 
         self.plugins = [
             self.plugin_materias,
             self.plugin_slides,
+            self.plugin_mslearn,
+            self.plugin_rfcs,
+            self.plugin_wikibooks,
+            self.plugin_stackoverflow,
             self.plugin_kiwix,
             self.plugin_wikipedia,
             self.plugin_github,
@@ -54,8 +66,13 @@ class GerenciadorBiblioteca:
         self.plugin_github.token = github_token.strip()
 
     def inicializar(self) -> int:
-        """Garante que todos os conteúdos locais de Materias estejam indexados."""
-        return self.plugin_materias.indexar_tudo()
+        """Garante que todos os conteúdos locais de Materias e guias curados estejam indexados."""
+        total = self.plugin_materias.indexar_tudo()
+        total += self.plugin_mslearn.garantir_guias_curados()
+        total += self.plugin_rfcs.garantir_rfcs_curadas()
+        total += self.plugin_wikibooks.garantir_guias_curados()
+        total += self.plugin_stackoverflow.garantir_guias_curados()
+        return total
 
     async def status_plugins(self) -> list[StatusPlugin]:
         """Coleta o estado de todos os plugins em paralelo."""
@@ -110,7 +127,11 @@ class GerenciadorBiblioteca:
         )
 
         tarefas = [
-            self.plugin_kiwix.buscar(query, materia_id=materia_id, limite=2, materia=materia)
+            self.plugin_kiwix.buscar(query, materia_id=materia_id, limite=2, materia=materia),
+            self.plugin_mslearn.buscar(query, materia_id=materia_id, limite=2, materia=materia),
+            self.plugin_rfcs.buscar(query, materia_id=materia_id, limite=2, materia=materia),
+            self.plugin_wikibooks.buscar(query, materia_id=materia_id, limite=2, materia=materia),
+            self.plugin_stackoverflow.buscar(query, materia_id=materia_id, limite=2, materia=materia),
         ]
         if usar_online and len(locais) < limite:
             tarefas.append(
@@ -157,10 +178,14 @@ class GerenciadorBiblioteca:
     ) -> dict[str, int]:
         """Baixa fontes externas da matéria para o cache local e gera embeddings."""
         self.inicializar()
-        wiki_n, gh_n, kiwix_n = await asyncio.gather(
+        wiki_n, gh_n, kiwix_n, ms_n, rfc_n, wb_n, so_n = await asyncio.gather(
             self.plugin_wikipedia.sincronizar(materia),
             self.plugin_github.sincronizar(materia),
             self.plugin_kiwix.sincronizar(materia),
+            self.plugin_mslearn.sincronizar(materia),
+            self.plugin_rfcs.sincronizar(materia),
+            self.plugin_wikibooks.sincronizar(materia),
+            self.plugin_stackoverflow.sincronizar(materia),
         )
 
         embeddings_gerados = 0
@@ -180,6 +205,10 @@ class GerenciadorBiblioteca:
             "wikipedia": wiki_n,
             "github": gh_n,
             "kiwix": kiwix_n,
+            "microsoft_learn": ms_n,
+            "ietf_rfcs": rfc_n,
+            "wikibooks_c": wb_n,
+            "stackoverflow": so_n,
             "embeddings": embeddings_gerados,
         }
 

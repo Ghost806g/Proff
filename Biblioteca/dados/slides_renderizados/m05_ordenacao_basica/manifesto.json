@@ -1,6 +1,6 @@
 {
   "modulo_id": "m05_ordenacao_basica",
-  "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     },
     {
       "numero": 5,
@@ -60,7 +60,7 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     },
     {
       "numero": 6,
@@ -72,7 +72,55 @@
       "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=6",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1uzlVthCcWpF7mSNdXkg1IlzdGc8LySXxz0_Q3w1ilnk/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Analogia Real: Por que Ordenar Dados e o que é Estabilidade?",
+      "resumo_texto": "Conteúdo da Aula 5 (Slides 2 a 10) enriquecido com Wikibooks Algoritmos.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Teste de Mesa Completo: Bubble Sort em [23, 4, 67, -8, 21]",
+      "resumo_texto": "Atenção na prova: o maior elemento restante SEMPRE chega à última posição ativa a cada iteração!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Teste de Mesa Completo: Selection Sort em [23, 4, 67, -8, 21]",
+      "resumo_texto": "Memorize: Selection Sort faz no máximo N - 1 trocas, mas SEMPRE faz N(N-1)/2 comparações (sempre O(N²)).",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
+    },
+    {
+      "numero": 10,
+      "pagina_original": 10,
+      "titulo": "Guia de Prova — Aula 5 (Bubble Sort vs Selection Sort)",
+      "resumo_texto": "Execute o código completo dos dois algoritmos na aba Código para conferir a saída ao vivo!",
+      "arquivo_png": "slide_010.png",
+      "imagem_url": "/api/midia/slides/m05_ordenacao_basica/slide_010.png",
+      "pdf_url": "/api/midia/pdfs/m05_ordenacao_basica_deck.pdf#page=10",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/192CetaBH9YYk8aleyfaQEDpJQuplHIoF7pFp84WLprg/edit"
     }
   ]
 }

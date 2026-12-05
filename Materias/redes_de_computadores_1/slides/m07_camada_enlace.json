@@ -45,15 +45,92 @@
       "notas": "Lembre para a prova: ARP Request vai em Broadcast (FF:FF:FF:FF:FF:FF) e ARP Reply volta em Unicast."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 7",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: CPF (MAC 48 bits) vs Endereço Residencial (IP 32 bits)",
       "topicos": [
-        "Endereços MAC têm 48 bits em hexadecimal; FF:FF:FF:FF:FF:FF é o broadcast de Camada 2",
-        "O protocolo ARP descobre o endereço MAC correspondente a um IP da mesma sub-rede",
-        "Switches aprendem os MACs de origem automaticamente na Tabela CAM e verificam erros pelo CRC-32 (FCS)"
+        "O endereço MAC (48 bits / 6 bytes em hexa, ex.: 00:1A:2B:3C:4D:01) é gravado de fábrica na placa (como seu CPF)",
+        "Mesmo se você levar o notebook para outra cidade, o MAC não muda — mas o endereço IP muda!",
+        "Os 3 primeiros bytes do MAC (OUI) identificam o fabricante; os 3 últimos identificam a placa específica",
+        "Na LAN Ethernet, a entrega física só ocorre quando conhecemos o MAC do destino (descoberto via ARP!)"
       ],
-      "notas": "Parabéns! Você concluiu todos os 7 módulos de Redes de Computadores I. Agora teste seus conhecimentos no Simulado de 20 questões!"
+      "destaque": "Endereço de Broadcast na Camada 2 (Ethernet) é FF:FF:FF:FF:FF:FF — todos os hosts da LAN escutam!",
+      "notas": "Referência oficial: RFC 826 (ARP) + Padrão IEEE 802.3 Ethernet.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Passo a Passo do Protocolo ARP (RFC 826) & Autoaprendizado do Switch",
+      "cabecalho": [
+        "Etapa",
+        "Tipo de Quadro",
+        "O que Acontece na LAN"
+      ],
+      "linhas": [
+        [
+          "1. Consulta Cache",
+          "Interno no Host A",
+          "Host A quer falar com 192.168.1.20 e não acha o MAC na tabela ARP"
+        ],
+        [
+          "2. ARP Request",
+          "Broadcast (FF:FF:FF:FF:FF:FF)",
+          "Host A grita para toda a LAN: 'Quem tem 192.168.1.20? Diga a mim!'"
+        ],
+        [
+          "3. Switch Aprende",
+          "Tabela CAM (MAC Origem)",
+          "Switch anota: 'MAC do Host A está na Porta 1' e inunda as demais portas"
+        ],
+        [
+          "4. ARP Reply",
+          "Unicast (Direto para A)",
+          "Apenas Host B responde: 'Sou eu! Meu MAC é BB:BB:BB:20:20:20'"
+        ],
+        [
+          "5. Tráfego Direto",
+          "Unicast Filtrado",
+          "Switch agora conhece Porta 1 (A) e Porta 2 (B) → entrega sem inundar!"
+        ]
+      ],
+      "nota": "Se o IP de destino for de OUTRA rede (ex.: 8.8.8.8), o ARP pergunta pelo MAC do GATEWAY PADRÃO!",
+      "notas": "Pegadinha clássica: o Switch aprende sempre pelo endereço MAC de ORIGEM dos quadros recebidos.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Hub (Camada 1) vs Switch L2 (Camada 2) vs Roteador L3 (Camada 3)",
+      "esquerda": {
+        "titulo": "HUB (L1) & SWITCH (L2)",
+        "itens": [
+          "Hub (L1): repetidor burro — envia tudo para todas as portas (colisões)",
+          "Switch (L2): inteligente — lê MAC e envia só para a porta certa",
+          "Switch isola domínios de colisão (1 por porta), mas propaga Broadcast",
+          "Tabela MAC (CAM) é preenchida por autoaprendizado (Plug-and-Play)"
+        ]
+      },
+      "direita": {
+        "titulo": "ROTEADOR (L3)",
+        "itens": [
+          "Opera na Camada de Rede lendo cabeçalhos IPv4/IPv6",
+          "Interliga redes distintas (ex.: Financeiro .1.0/24 ↔ Vendas .2.0/24)",
+          "BLOQUEIA Broadcast de Camada 2 (isola domínios de broadcast!)",
+          "Usa tabela de roteamento e máscara CIDR para escolher o próximo salto"
+        ]
+      },
+      "notas": "Resumo de ouro: Switch separa domínios de COLISÃO; Roteador separa domínios de BROADCAST!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 7: Camada de Enlace (MAC, ARP e Switches L2)",
+      "topicos": [
+        "Endereço MAC: 48 bits em hexadecimal, fixo na placa de rede (Camada 2)",
+        "ARP (RFC 826): traduz IP conhecido em MAC desconhecido (Request Broadcast → Reply Unicast)",
+        "Switch L2: aprende MACs de origem na tabela CAM e isola domínios de colisão",
+        "Fontes da Biblioteca: Currículo RC1 + Plugin IETF RFCs (RFC 826) + Stack Overflow"
+      ],
+      "notas": "Agora você tem a visão completa de todas as camadas TCP/IP da Física até a Aplicação!",
+      "_expansao": true
     }
   ]
 }
-

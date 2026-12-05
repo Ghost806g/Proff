@@ -1,0 +1,10 @@
+[
+  {
+    "titulo": "Estouro de Buffer (Buffer Overflow) em Memória Contígua",
+    "topico_wiki": "Buffer overflow",
+    "descricao": "In programming and information security, a buffer overflow or buffer overrun is a bug whereby a program writes data to a buffer beyond the buffer's allocated memory, overwriting adjacent memory locations.",
+    "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Buffer_overflow_basicexample.svg/330px-Buffer_overflow_basicexample.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pagina_url": "https://en.wikipedia.org/wiki/Buffer_overflow",
+    "fonte": "Wikimedia Commons / Wikipédia"
+  }
+]

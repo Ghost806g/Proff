@@ -1,6 +1,6 @@
 {
   "modulo_id": "m04_recursividade_c",
-  "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Resumo da Aula — Recursividade em C",
-      "resumo_texto": "Agora estamos prontos para os métodos de ordenação clássicos e recursivos.",
+      "titulo": "Analogia Real: Bonecas Russas (Matrioskas) e a Pilha de Chamadas",
+      "resumo_texto": "Referência complementar: Wikibooks PT-BR — Programar em C/Recursividade.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1bEPWKtXtfN6xP_EiclmPoyv4iquC825InRwTo1Xv9Gc/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Teste de Mesa: Busca Binária Recursiva em [-8, 4, 21, 23, 54, 67, 90]",
+      "resumo_texto": "Pré-requisito obrigatório da Busca Binária: o vetor DEVE estar previamente ordenado!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Recursão vs Iteração (for/while) em Linguagem C",
+      "resumo_texto": "Na prática de ED1, recursão brilha em Busca Binária, Merge Sort e Quick Sort.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Checklist de Prova: Recursividade & Busca Binária em C",
+      "resumo_texto": "Teste a função busca_binaria_rec() diretamente no compilador GCC da Lousa!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m04_recursividade_c/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m04_recursividade_c_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1_Nl5fL00BSmAtLO5IxQv8EAn3Lo0ppA4Iqe3UED6WvM/edit"
     }
   ]
 }

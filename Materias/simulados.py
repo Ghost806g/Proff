@@ -216,32 +216,9 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
     QuestaoSimulado(
         id="ed1_q10",
         numero=10,
-        tema="Matrizes em C: Conceito e Modificação de Elementos",
-        dificuldade="Fácil",
-        enunciado="Nos slides 8 a 11 de Matrizes em C, temos `int a[3][2] = { {1, 1}, {2, 2}, {3, 3} };` e aplicamos as três operações abaixo. Quais serão os valores finais de `a[0][1]`, `a[1][0]` e `a[2][0]`, respectivamente?",
-        codigo_c=(
-            "int a[3][2] = { {1, 1}, {2, 2}, {3, 3} };\n"
-            "a[0][1] = a[0][1] + 2;\n"
-            "a[1][0] = a[0][1] + 1;\n"
-            "a[2][0] = a[2][0] * a[1][0];"
-        ),
-        alternativas=[
-            "`3`, `3` e `9`",
-            "`3`, `4` e `12`",
-            "`2`, `3` e `6`",
-            "`1`, `2` e `3`",
-            "`4`, `5` e `15`",
-        ],
-        correta_indice=1,
-        explicacao="Reproduzindo exatamente o slide 11 de Matrizes: inicialmente `a[0][1] = 1`, `a[1][0] = 2`, `a[2][0] = 3`. (1) `a[0][1] = 1 + 2 = 3`; (2) `a[1][0] = a[0][1] + 1 = 3 + 1 = 4`; (3) `a[2][0] = 3 * 4 = 12`. Valores finais: 3, 4 e 12.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Dados Estruturados: Matrizes, pp. 8–11",
-    ),
-    QuestaoSimulado(
-        id="ed1_q11",
-        numero=11,
         tema="Matrizes em C: Triângulo de Pascal",
         dificuldade="Média",
-        enunciado="Nos slides 14 a 16 de Matrizes, construímos o Triângulo de Pascal em uma matriz `a[n][n]`. Após preencher a coluna 0 com `1` (`a[i][0] = 1`) e o restante com `0`, qual fórmula calcula cada elemento interno no Passo 3?",
+        enunciado="Na construção do Triângulo de Pascal em uma matriz `a[n][n]` em C, após preencher a coluna 0 com `1` (`a[i][0] = 1`) e o restante com `0`, qual fórmula preenche cada elemento interno no laço abaixo?",
         codigo_c=(
             "for (i = 1; i < n; i++)\n"
             "    for (j = 1; j <= i; j++)\n"
@@ -255,54 +232,13 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
             "`a[i - 1][0] + j`",
         ],
         correta_indice=0,
-        explicacao="Conforme os slides 14, 15 e 16 de Matrizes: no Triângulo de Pascal, cada elemento `a[i][j]` é a soma do elemento da linha anterior e coluna anterior com o elemento da linha anterior e mesma coluna: `a[i][j] = a[i - 1][j - 1] + a[i - 1][j]`.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Dados Estruturados: Matrizes, pp. 14–16",
+        explicacao="No Triângulo de Pascal, cada elemento `a[i][j]` é a soma do elemento da linha anterior e coluna anterior (`a[i-1][j-1]`) com o elemento imediatamente acima (`a[i-1][j]`): `a[i][j] = a[i - 1][j - 1] + a[i - 1][j]`.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Dados Estruturados: Matrizes",
     ),
     QuestaoSimulado(
-        id="ed1_q12",
-        numero=12,
-        tema="Matrizes em C: Média Ponderada Bimestral e Fazenda",
-        dificuldade="Média",
-        enunciado="No problema do slide 17 de Matrizes, o Aluno 1 possui as 4 notas bimestrais `{7.0, 3.5, 4.0, 8.5}` e os 4 bimestres têm pesos `{1, 2, 1, 2}` (soma dos pesos = 6). Qual é a média ponderada exata calculada pelo produto da linha da matriz pelo vetor de pesos dividida por 6?",
-        alternativas=[
-            "`5.75` (arredondado para `5.8` no slide)",
-            "`6.50`",
-            "`4.80`",
-            "`7.25`",
-            "`5.00`",
-        ],
-        correta_indice=0,
-        explicacao="Calculando o produto escalar da linha 0 da matriz pelo vetor de pesos `{1, 2, 1, 2}`: `(7.0 * 1) + (3.5 * 2) + (4.0 * 1) + (8.5 * 2) = 7.0 + 7.0 + 4.0 + 17.0 = 35.0`. Dividindo pela soma dos pesos (6): `35.0 / 6 = 5.83` (ou `5.8` como exibido no quadro M1 do slide 17).",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Dados Estruturados: Matrizes, pp. 17–19",
-    ),
-    QuestaoSimulado(
-        id="ed1_q13",
-        numero=13,
-        tema="Recursividade e Pilha de Chamadas em C",
-        dificuldade="Média",
-        enunciado="Analise a função recursiva em C abaixo que combina aritmética de ponteiros (`V + 1`) e recursividade. Qual será o valor retornado pela chamada `misterio(V, 5)` para `int V[5] = {10, 3, 8, 5, 4};`?",
-        codigo_c=(
-            "int misterio(const int *V, int N) {\n"
-            "    if (N <= 0) return 0;\n"
-            "    int atual = (*V % 2 == 0) ? *V : 0;\n"
-            "    return atual + misterio(V + 1, N - 1);\n"
-            "}"
-        ),
-        alternativas=[
-            "`30` (soma de todos os elementos)",
-            "`22` (soma apenas dos elementos pares: 10 + 8 + 4)",
-            "`8` (soma apenas dos elementos ímpares: 3 + 5)",
-            "`5` (quantidade de elementos do vetor)",
-            "`10` (apenas o primeiro elemento apontado por `*V`)",
-        ],
-        correta_indice=1,
-        explicacao="A cada chamada, `*V` lê o primeiro elemento do subvetor atual, verifica se é par (`*V % 2 == 0`) e avança o ponteiro com `V + 1` reduzindo `N - 1` até o caso base `N <= 0`. Os pares em `{10, 3, 8, 5, 4}` são `10 + 8 + 4 = 22`.",
-        fonte="Módulo 4 — Recursividade e Pilha de Chamadas em C",
-    ),
-    QuestaoSimulado(
-        id="ed1_q14",
-        numero=14,
-        tema="Busca Binária Recursiva em C",
+        id="ed1_q11",
+        numero=11,
+        tema="Recursividade e Busca Binária em C",
         dificuldade="Média",
         enunciado="Na função `busca_binaria_rec(const int *V, int inicio, int fim, int alvo)` aplicada ao vetor ordenado `int V[7] = {-8, 4, 21, 23, 54, 67, 90};` com `inicio = 0`, `fim = 6` e `alvo = 21`, quais índices `meio` são testados até encontrar o valor `21`?",
         codigo_c=(
@@ -320,14 +256,14 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
         ],
         correta_indice=1,
         explicacao="Em `[0..6]`, `meio = (0+6)/2 = 3` (`V[3]=23`). Como `21 < 23`, busca à esquerda `[0..2]`, onde `meio = (0+2)/2 = 1` (`V[1]=4`). Como `21 > 4`, busca à direita `[2..2]`, onde `meio = (2+2)/2 = 2` (`V[2]=21`), encontrando em 3 passos (O(log N)).",
-        fonte="Módulo 4 — Recursividade e Busca Binária em C",
+        fonte="Estruturas de Dados I — Recursividade e Busca Binária em C",
     ),
     QuestaoSimulado(
-        id="ed1_q15",
-        numero=15,
+        id="ed1_q12",
+        numero=12,
         tema="Conceitos de Ordenação: Estabilidade e Ordenação Interna vs Externa",
         dificuldade="Fácil",
-        enunciado="Nos slides 7 a 10 de Ordenação (Prof. Luiz Guilherme / MULTIVIX), considerando a entrada não ordenada `5a, 2, 5b, 3, 4, 1` (onde `5a` e `5b` possuem a mesma chave `5`), o que caracteriza uma ordenação INTERNA e ESTÁVEL?",
+        enunciado="Considerando a entrada não ordenada `5a, 2, 5b, 3, 4, 1` (onde `5a` e `5b` possuem a mesma chave numérica `5`), o que caracteriza uma ordenação **INTERNA** e **ESTÁVEL** em Estruturas de Dados?",
         alternativas=[
             "Os dados ficam em arquivo no disco rígido e o resultado final é `1, 2, 3, 4, 5b, 5a`",
             "O conjunto de dados cabe todo na memória principal (RAM) e a ordem relativa de chaves iguais é preservada, resultando em `1, 2, 3, 4, 5a, 5b`",
@@ -336,15 +272,15 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
             "A ordenação exige obrigatoriamente complexidade O(1)",
         ],
         correta_indice=1,
-        explicacao="Conforme os slides 7, 9 e 10 de Ordenação: na Ordenação Interna todo o conjunto cabe na memória RAM; e um algoritmo é Estável quando elementos com chaves iguais não trocam sua ordem relativa original (`5a` permanece antes de `5b`: `1, 2, 3, 4, 5a, 5b`).",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Ordenação, pp. 7–10",
+        explicacao="Na Ordenação Interna todo o conjunto cabe na memória RAM (qualquer elemento é acessado imediatamente); na Externa os dados não cabem na RAM e ficam em arquivo. Um algoritmo é Estável quando preserva a ordem relativa original de chaves iguais (`5a` permanece antes de `5b`: `1, 2, 3, 4, 5a, 5b`).",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 5: Ordenação",
     ),
     QuestaoSimulado(
-        id="ed1_q16",
-        numero=16,
+        id="ed1_q13",
+        numero=13,
         tema="Algoritmo Bubble Sort em C (Passo a Passo)",
         dificuldade="Média",
-        enunciado="Nos slides 14 e 15 de Bubble Sort, aplicamos `bubbleSort(V, 5)` ao vetor inicial `Sem Ordenar = [23, 4, 67, -8, 21]`. Qual é o estado exato do vetor imediatamente ao final da 1ª iteração completa do laço `do-while`?",
+        enunciado="Aplicando a implementação abaixo de `bubbleSort(V, 5)` ao vetor inicial `[23, 4, 67, -8, 21]`, qual é o estado exato do vetor imediatamente ao final da **1ª iteração completa** do laço `do-while`?",
         codigo_c=(
             "do {\n"
             "    continua = 0;\n"
@@ -365,15 +301,15 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
             "`[23, 4, -8, 21, 67]` (não compara `23` e `4`)",
         ],
         correta_indice=1,
-        explicacao="Reproduzindo o slide 15 de Bubble Sort: na 1ª iteração do `do-while`, `i=0` troca 23 e 4 -> `[4, 23, 67, -8, 21]`; `i=1` mantém 23 e 67; `i=2` troca 67 e -8 -> `[4, 23, -8, 67, 21]`; `i=3` troca 67 e 21 -> Final da 1ª iteração: `[4, 23, -8, 21, 67]`.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Bubble Sort, pp. 14–15",
+        explicacao="Na 1ª iteração do `do-while` (`fim = 5`): `i=0` troca 23 e 4 -> `[4, 23, 67, -8, 21]`; `i=1` mantém 23 e 67; `i=2` troca 67 e -8 -> `[4, 23, -8, 67, 21]`; `i=3` troca 67 e 21 -> Final da 1ª iteração: `[4, 23, -8, 21, 67]` com `67` fixado na última posição.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 5: Bubble Sort",
     ),
     QuestaoSimulado(
-        id="ed1_q17",
-        numero=17,
+        id="ed1_q14",
+        numero=14,
         tema="Algoritmo Selection Sort em C (Passo a Passo e Complexidade)",
         dificuldade="Média",
-        enunciado="Nos slides 22 a 26 de Selection Sort, aplicamos `selectionSort(V, 5)` ao mesmo vetor `[23, 4, 67, -8, 21]`. Qual é o estado do vetor após a 1ª troca (`i = 0`) e qual é a complexidade de tempo do Selection Sort?",
+        enunciado="Aplicando `selectionSort(V, 5)` ao vetor inicial `[23, 4, 67, -8, 21]`, qual é o estado do vetor após a **1ª troca (`i = 0`)** e qual é a complexidade de tempo do Selection Sort?",
         codigo_c=(
             "for (i = 0; i < N - 1; i++) {\n"
             "    menor = i;\n"
@@ -392,15 +328,15 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
             "Após `i=0`: `[-8, 4, 21, 23, 67]` | Complexidade: O(N) no pior caso",
         ],
         correta_indice=1,
-        explicacao="Conforme os slides 22, 23 e 26: em `i = 0`, o Selection Sort procura o menor elemento em todo o array, encontra `-8` na posição `3` e troca `V[0]` com `V[3]`, gerando `[-8, 4, 67, 23, 21]`. Sua complexidade é sempre O(N^2) (independe da ordem inicial), mas supera o Bubble Sort na prática.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Selection Sort, pp. 20–26",
+        explicacao="Em `i = 0`, o Selection Sort procura o menor elemento no restante do array, encontra `-8` no índice `3` e troca `V[0]` com `V[3]`, gerando `[-8, 4, 67, 23, 21]`. Sua complexidade é sempre O(N^2) (independe da ordem inicial), não requer memória adicional e supera o Bubble Sort na prática.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 5: Selection Sort",
     ),
     QuestaoSimulado(
-        id="ed1_q18",
-        numero=18,
-        tema="Algoritmo Insertion Sort em C (Funcionamento e Vantagens)",
+        id="ed1_q15",
+        numero=15,
+        tema="Algoritmo Insertion Sort em C (Funcionamento, Estabilidade e Online)",
         dificuldade="Média",
-        enunciado="Nos slides 2 a 9 de Insertion Sort, vemos a implementação abaixo e o passo a passo para `[23, 4, 67, -8, 21]`. Por que o Insertion Sort é considerado um dos melhores algoritmos quadráticos na prática?",
+        enunciado="Analise a implementação em C do `insertionSort(V, N)` abaixo. Por que o Insertion Sort é considerado superior à maioria dos algoritmos quadráticos e chega a vencer o Quick Sort em situações específicas?",
         codigo_c=(
             "void insertionSort(int *V, int N) {\n"
             "    int i, j, aux;\n"
@@ -414,21 +350,21 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
         ),
         alternativas=[
             "Porque ele divide o vetor ao meio recursivamente com `malloc()` em O(log N)",
-            "Porque é estável, online (ordena elementos em tempo real à medida que os recebe), atinge O(N) no melhor caso (já ordenado) e é tão rápido para conjuntos pequenos que chega a superar o Quick Sort",
+            "Porque é estável, online (ordena elementos em tempo real à medida que os recebe), atinge O(N) no melhor caso (já ordenado) e é um dos mais rápidos para conjuntos pequenos, superando inclusive o Quick Sort",
             "Porque seu pior caso é O(N) quando o vetor está em ordem inversa",
             "Porque não utiliza nenhum laço de repetição",
             "Porque altera a ordem de chaves iguais para economizar memória",
         ],
         correta_indice=1,
-        explicacao="Exatamente como listado nos slides 7, 8 e 9 de Insertion Sort: ele é mais eficiente na prática que Selection e Bubble Sort, é um dos mais rápidos para conjuntos pequenos (superando inclusive o Quick Sort), é Estável, é Online (tempo real) e tem melhor caso O(N) (e pior/médio caso O(N^2)).",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Insertion Sort, pp. 2–9",
+        explicacao="O Insertion Sort desloca elementos maiores para a frente (`V[j] = V[j - 1]`) e insere `aux` na posição vaga. Ele é Estável, Online (pode ordenar elementos à medida que chegam sem ter todo o conjunto), atinge O(N) quando já ordenado (enquanto o Quick Sort cai para O(N^2)!) e supera até o Quick Sort em conjuntos pequenos.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 7: Insertion Sort",
     ),
     QuestaoSimulado(
-        id="ed1_q19",
-        numero=19,
-        tema="Algoritmo Merge Sort em C (Funções mergeSort e merge)",
+        id="ed1_q16",
+        numero=16,
+        tema="Algoritmo Merge Sort em C (Funções mergeSort e merge com malloc/free)",
         dificuldade="Difícil",
-        enunciado="Nos slides 12 e 13 de Merge Sort, a função `merge(int *V, int inicio, int meio, int fim)` usa `p1 = inicio`, `p2 = meio + 1`, `fim1 = 0`, `fim2 = 0` e aloca `temp = (int *) malloc(tamanho * sizeof(int))`. Qual é a finalidade das variáveis `fim1` e `fim2` e do `free(temp)` ao final?",
+        enunciado="Na função `merge(int *V, int inicio, int meio, int fim)` em C abaixo, qual é a finalidade exata das variáveis de controle `fim1` e `fim2` e por que `free(temp)` é obrigatório ao final da função?",
         codigo_c=(
             "if (!fim1 && !fim2) {\n"
             "    if (V[p1] < V[p2]) temp[i] = V[p1++];\n"
@@ -442,31 +378,126 @@ SIMULADO_ED1_C: list[QuestaoSimulado] = [
         ),
         alternativas=[
             "`fim1` e `fim2` indicam erro de alocação de memória e `free(temp)` apaga o vetor original `V`",
-            "`fim1` e `fim2` sinalizam quando a primeira metade (`p1 > meio`) ou a segunda metade (`p2 > fim`) terminou, permitindo copiar o que sobrou da outra metade para `temp`; após copiar `temp` de volta para `V`, `free(temp)` libera o array auxiliar",
+            "`fim1` e `fim2` sinalizam quando a 1ª metade (`p1 > meio`) ou a 2ª metade (`p2 > fim`) terminou, permitindo copiar o restante da outra metade para `temp`; após copiar `temp` de volta para `V`, `free(temp)` libera a memória auxiliar evitando memory leak",
             "`fim1` e `fim2` interrompem o programa na primeira comparação para garantir complexidade O(1)",
             "`temp` é alocado na Stack e `free(temp)` é opcional",
             "O código ordena apenas os dois primeiros elementos do array `V`",
         ],
         correta_indice=1,
-        explicacao="Como ilustrado pelas setas no slide 13 de Merge Sort: enquanto `!fim1 && !fim2`, combinamos ordenando o menor entre `V[p1]` e `V[p2]`. Quando `p1 > meio` (`fim1 = 1`) ou `p2 > fim` (`fim2 = 1`), um dos subvetores acabou e o bloco `else` copia os elementos restantes do outro subvetor. Por fim, copia `temp` para `V` e chama `free(temp)`.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Merge Sort, pp. 12–16",
+        explicacao="Enquanto `!fim1 && !fim2`, intercalamos escolhendo o menor entre `V[p1]` e `V[p2]`. Quando `p1 > meio` (`fim1 = 1`) ou `p2 > fim` (`fim2 = 1`), um subvetor terminou e o bloco `else` copia o restante do outro subvetor. Por fim, copiamos `temp` de volta para `V` e chamamos `free(temp)` para evitar vazamento de memória.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 7: Merge Sort",
+    ),
+    QuestaoSimulado(
+        id="ed1_q17",
+        numero=17,
+        tema="Merge Sort: Complexidade O(N log N) e Comparações vs Quick Sort",
+        dificuldade="Difícil",
+        enunciado="Sobre a complexidade de tempo, estabilidade e consumo de memória do **Merge Sort**, assinale a alternativa CORRETA:",
+        codigo_c=(
+            "void mergeSort(int *V, int inicio, int fim) {\n"
+            "    int meio;\n"
+            "    if (inicio < fim) {\n"
+            "        meio = (inicio + fim) / 2;\n"
+            "        mergeSort(V, inicio, meio);\n"
+            "        mergeSort(V, meio + 1, fim);\n"
+            "        merge(V, inicio, meio, fim);\n"
+            "    }\n"
+            "}"
+        ),
+        alternativas=[
+            "Tem complexidade O(N log N) em TODOS os casos (melhor, médio e pior), sua eficiência não depende da ordem inicial, é estável, realiza no pior caso cerca de 39% menos comparações que o Quick Sort no caso médio, mas possui gasto extra de memória para o array auxiliar `temp`",
+            "Degrada para O(N^2) quando o vetor já está ordenado e não utiliza memória extra",
+            "É mais lento que o Selection Sort para vetores grandes",
+            "Não é estável porque aloca o array `temp` com `malloc`",
+            "Executa em O(N) no pior caso sem precisar de recursão",
+        ],
+        correta_indice=0,
+        explicacao="O Merge Sort garante O(N log N) em todos os casos (independe da ordem inicial), é Estável, realiza no pior caso ~39% menos comparações que o Quick Sort no caso médio (e no melhor caso cerca de metade das iterações do seu pior caso), tendo como principal desvantagem o gasto extra de memória O(N) do vetor auxiliar `temp`.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 7: Merge Sort",
+    ),
+    QuestaoSimulado(
+        id="ed1_q18",
+        numero=18,
+        tema="Quick Sort (Aula 8): Rastreio Passo a Passo da Função particiona()",
+        dificuldade="Difícil",
+        enunciado="Analise a implementação em C da função `particiona(int *V, int inicio, int final)` abaixo. Aplicando `particiona(V, 0, 6)` ao vetor inicial `V = [23, 4, 67, -8, 90, 54, 21]` (com `pivo = V[0] = 23`), qual será o **estado exato do vetor `V`** e o **índice retornado (`dir`)** ao término dessa primeira chamada?",
+        codigo_c=(
+            "int particiona(int *V, int inicio, int final) {\n"
+            "    int esq = inicio, dir = final, pivo = V[inicio], aux;\n"
+            "    while (esq < dir) {\n"
+            "        while (esq <= final && V[esq] <= pivo) esq++;\n"
+            "        while (dir >= 0 && V[dir] > pivo) dir--;\n"
+            "        if (esq < dir) {\n"
+            "            aux = V[esq]; V[esq] = V[dir]; V[dir] = aux;\n"
+            "        }\n"
+            "    }\n"
+            "    V[inicio] = V[dir];\n"
+            "    V[dir] = pivo;\n"
+            "    return dir;\n"
+            "}"
+        ),
+        alternativas=[
+            "`[-8, 4, 21, 23, 90, 54, 67]` e retorna `dir = 3` (pivô `23` fixado definitivamente no índice 3)",
+            "`[-8, 4, 21, 23, 54, 67, 90]` e retorna `dir = 3` (já ordena também a metade direita na 1ª chamada)",
+            "`[4, 21, -8, 23, 67, 90, 54]` e retorna `dir = 2`",
+            "`[21, 4, 67, -8, 90, 54, 23]` e retorna `dir = 6`",
+            "`[23, 4, 21, -8, 90, 54, 67]` e retorna `dir = 0` (sem mover o pivô ao final)",
+        ],
+        correta_indice=0,
+        explicacao="Rastreando `particiona(V, 0, 6)` com `pivo = 23`: (1) Na 1ª passada do `while(esq < dir)`, `esq` avança por `23` e `4` e para em `V[2] = 67`; `dir` já para em `V[6] = 21`; como `2 < 6`, troca `67` e `21` -> `[23, 4, 21, -8, 90, 54, 67]`. (2) Na 2ª passada, `esq` avança por `21` e `-8` e para em `V[4] = 90`; `dir` recua por `67`, `54`, `90` e para em `V[3] = -8`. Como `dir(3) < esq(4)`, o `while` encerra! (3) Por fim, `V[0] = V[3]` (`-8`) e `V[3] = 23` (pivô), gerando `[-8, 4, 21, 23, 90, 54, 67]` e retornando `dir = 3`!",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 8: Quick Sort",
+    ),
+    QuestaoSimulado(
+        id="ed1_q19",
+        numero=19,
+        tema="Quick Sort (Aula 8): Pior Caso O(N^2), Particionamento Desbalanceado e Estabilidade",
+        dificuldade="Difícil",
+        enunciado="No Quick Sort clássico (`pivo = V[inicio]`, dividindo recursivamente em `[inicio .. pivo-1]` e `[pivo+1 .. fim]`), quando ocorre o seu **pior caso de complexidade $O(N^2)$**, qual algoritmo o supera nesse cenário e o Quick Sort é estável?",
+        codigo_c=(
+            "void quickSort(int *V, int inicio, int fim) {\n"
+            "    int pivo;\n"
+            "    if (fim > inicio) {\n"
+            "        pivo = particiona(V, inicio, fim);\n"
+            "        quickSort(V, inicio, pivo - 1);\n"
+            "        quickSort(V, pivo + 1, fim);\n"
+            "    }\n"
+            "}"
+        ),
+        alternativas=[
+            "O pior caso $O(N^2)$ ocorre no particionamento não balanceado (partições de tamanho `N-1` e `0` a cada nível), situação que acontece quando o array **já está ordenado** — nesse caso o **Insertion Sort ($O(N)$)** é mais eficiente; além disso, o Quick Sort **NÃO é estável**",
+            "O pior caso $O(N^2)$ ocorre apenas quando o vetor está completamente aleatório, e o Quick Sort é sempre estável",
+            "O Quick Sort nunca atinge $O(N^2)$; sua complexidade é sempre $O(N \\log N)$ em todos os casos, inclusive quando o vetor já está ordenado",
+            "No vetor já ordenado, o Quick Sort executa em $O(1)$ e supera o Insertion Sort",
+            "O Quick Sort precisa alocar um array auxiliar de tamanho `N` com `malloc()` a cada chamada recursiva",
+        ],
+        correta_indice=0,
+        explicacao="Quando o particionamento não é balanceado, o pivô separa o array de `N` em uma partição com `N - 1` elementos e outra com `0` elementos em cada nível recursivo, levando o tempo para O(N^2). Com `pivo = V[inicio]`, isso ocorre exatamente quando o vetor já está ordenado (cenário em que o Insertion Sort executa em O(N)!). Além disso, o Quick Sort NÃO é estável, embora seja a melhor opção prática para grandes conjuntos desordenados.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aula 8: Quick Sort",
     ),
     QuestaoSimulado(
         id="ed1_q20",
         numero=20,
-        tema="Comparativo Geral: Merge Sort vs Quick Sort vs Quadráticos",
+        tema="Comparativo Final dos 5 Algoritmos de Ordenação (Aulas 5, 7 e 8)",
         dificuldade="Difícil",
-        enunciado="Com base nos slides 17 e 18 de Merge Sort e no comparativo de ordenação em C, assinale a alternativa CORRETA sobre a complexidade e o uso de memória do Merge Sort:",
+        enunciado="Comparando os 5 algoritmos de ordenação estudados em C (**Bubble Sort, Selection Sort, Insertion Sort, Merge Sort e Quick Sort**), assinale a alternativa em que TODAS as afirmações são verdadeiras:",
+        codigo_c=(
+            "// Resumo de Assinaturas em C:\n"
+            "void bubbleSort(int *V, int N);\n"
+            "void selectionSort(int *V, int N);\n"
+            "void insertionSort(int *V, int N);\n"
+            "void mergeSort(int *V, int inicio, int fim);\n"
+            "void quickSort(int *V, int inicio, int fim);"
+        ),
         alternativas=[
-            "O Merge Sort tem complexidade O(N log N) em TODOS os casos (melhor, médio e pior), não depende da ordem inicial dos elementos, é estável, realiza no pior caso cerca de 39% menos comparações que o Quick Sort no caso médio, mas gasta memória extra com o array auxiliar",
-            "O Merge Sort degrada para O(N^2) quando o vetor já está ordenado e não gasta memória extra",
-            "O Selection Sort é mais rápido que o Merge Sort para vetores com 1 milhão de elementos",
-            "O Bubble Sort usa Divisão e Conquista recursiva com complexidade O(N log N)",
-            "O Merge Sort não é estável porque divide o array com `floor((inicio + fim) / 2)`",
+            "Apenas o **Merge Sort** garante $O(N \\log N)$ no pior caso; **Bubble, Insertion e Merge** são estáveis (enquanto **Selection e Quick** não são); **Selection Sort** é sempre $O(N^2)$; e **Insertion Sort** é online e atinge $O(N)$ no melhor caso",
+            "Apenas o **Quick Sort** garante $O(N \\log N)$ no pior caso e é estável",
+            "**Selection Sort** tem melhor caso $O(N)$ e **Bubble Sort** tem pior caso $O(N \\log N)$",
+            "**Merge Sort** não usa memória auxiliar ($O(1)$) e **Insertion Sort** não é estável",
+            "Todos os 5 algoritmos são estáveis e têm complexidade média $O(N \\log N)$",
         ],
         correta_indice=0,
-        explicacao="Conforme os slides 17 e 18 de Merge Sort: (1) tempo de execução é O(N log N) em todos os casos; (2) eficiência independe da ordem inicial; (3) no pior caso faz ~39% menos comparações que o Quick Sort médio; (4) é Estável; (5) sua desvantagem é o gasto extra de memória com o array auxiliar.",
-        fonte="Slides Prof. Luiz Guilherme (MULTIVIX) — Merge Sort, pp. 17–18",
+        explicacao="Consolidando as Aulas 5, 7 e 8: (1) Merge Sort é o único dos 5 com garantia O(N log N) em TODOS os casos (melhor, médio e pior), ao custo de memória extra O(N) via `malloc`; (2) Bubble, Insertion e Merge são Estáveis, enquanto Selection e Quick NÃO são; (3) Selection Sort é sempre O(N^2); (4) Insertion Sort é Estável, Online e executa em O(N) quando o vetor já está ordenado.",
+        fonte="Prof. Luiz Guilherme (MULTIVIX) — Aulas 5, 7 e 8 (Revisão Geral)",
     ),
 ]
 

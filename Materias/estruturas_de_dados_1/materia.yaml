@@ -320,6 +320,19 @@ modulos:
               }
           }
       }
+
+      int main(void) {
+          int v1[5] = {23, 4, 67, -8, 21};
+          int v2[5] = {23, 4, 67, -8, 21};
+          bubbleSort(v1, 5);
+          selectionSort(v2, 5);
+          printf("Bubble Sort:    ");
+          for (int i = 0; i < 5; i++) printf("%d ", v1[i]);
+          printf("\nSelection Sort: ");
+          for (int i = 0; i < 5; i++) printf("%d ", v2[i]);
+          printf("\n");
+          return 0;
+      }
     quiz_inicial:
       pergunta: "No Bubble Sort em C com `do-while(continua != 0)`, qual é a complexidade no melhor caso (vetor já ordenado) e qual é a complexidade do Selection Sort no melhor caso?"
       alternativas:
@@ -381,37 +394,31 @@ modulos:
 
   - id: m07_merge_quick_sort
     ordem: 7
-    titulo: "Ordenação Recursiva em C: Merge Sort (mergeSort + merge) e Quick Sort"
-    resumo: "Dividir para Conquistar, funções mergeSort e merge em C com malloc/free, passo a passo em [23, 4, 67, -8, 90, 54, 21], complexidade O(N log N) em todos os casos e Quick Sort."
+    titulo: "Aulas 7 e 8: Merge Sort (mergeSort + merge) e Quick Sort (quickSort + particiona) em C"
+    resumo: "Dividir para Conquistar: Merge Sort O(N log N) em todos os casos com malloc/free e Quick Sort (Aula 8 completa) com particiona(V, 0, 6), pivô V[inicio], rastreio em [23, 4, 67, -8, 90, 54, 21] e pior caso O(N^2)."
     objetivos:
-      - "Compreender como o Merge Sort divide recursivamente até N arrays de 1 elemento e intercala com merge()"
       - "Implementar mergeSort() e merge() em C usando ponteiro temp alocado com malloc() e liberado com free()"
-      - "Comparar a garantia O(N log N) e estabilidade do Merge Sort com o particionamento in-place do Quick Sort"
+      - "Dominar quickSort() e particiona(int *V, int inicio, int final) com pivo = V[inicio], esq e dir (Aula 8)"
+      - "Comparar complexidade, estabilidade, memória extra e quando o Insertion Sort vence o Quick Sort (array já ordenado)"
     topicos:
-      - "Funções mergeSort() e merge() com malloc() e free() em C"
-      - "Árvore de Divisão e Intercalação de [23, 4, 67, -8, 90, 54, 21]"
-      - "Complexidade O(N log N) em Todos os Casos vs Quick Sort"
+      - "Merge Sort: mergeSort() e merge() com malloc() e free() (Aula 7)"
+      - "Quick Sort: quickSort() e particiona() passo a passo em [23, 4, 67, -8, 90, 54, 21] (Aula 8)"
+      - "Pior Caso O(N^2) no Particionamento Desbalanceado e Comparativo dos 5 Algoritmos"
     linguagem_codigo: c
     arquivo_conteudo: conteudos/m07_merge_quick_sort.md
     diagrama_padrao: |
       flowchart TD
-        A["Sem Ordenar: 23, 4, 67, -8, 90, 54, 21"] --> E["mergeSort Esq: 23, 4, 67, -8"]
-        A --> D["mergeSort Dir: 90, 54, 21"]
-        E --> E1["merge: 4, 23 e -8, 67 -> -8, 4, 23, 67"]
-        D --> D1["merge: 54, 90 e 21 -> 21, 54, 90"]
-        E1 --> F["merge Final com temp (malloc): -8, 4, 21, 23, 54, 67, 90"]
-        D1 --> F
+        A["Vetor Inicial (Aulas 7 e 8): 23, 4, 67, -8, 90, 54, 21"] --> M1["Merge Sort: divide ate 7 vetores unitarios e intercala com malloc -> O(N log N) sempre"]
+        A --> Q1["Quick Sort particiona(V, 0, 6) com pivo=23: esq/dir cruzam e troca V[0] com V[3]"]
+        Q1 --> Q2["Resultado 1a particao: -8, 4, 21 | 23 (pivo fixado em V[3]) | 90, 54, 67"]
+        Q2 --> Q3["Recursao: particiona(V, 0, 2) e particiona(V, 4, 6) -> -8, 4, 21, 23, 54, 67, 90"]
     exemplo_codigo: |
       #include <stdio.h>
       #include <stdlib.h>
-      #include <math.h>
 
       void merge(int *V, int inicio, int meio, int fim) {
-          int *temp, p1, p2, tamanho, i, j, k;
-          int fim1 = 0, fim2 = 0;
-          tamanho = fim - inicio + 1;
-          p1 = inicio;
-          p2 = meio + 1;
+          int *temp, p1 = inicio, p2 = meio + 1, tamanho = fim - inicio + 1;
+          int fim1 = 0, fim2 = 0, i, j, k;
           temp = (int *) malloc(tamanho * sizeof(int));
           if (temp != NULL) {
               for (i = 0; i < tamanho; i++) {
@@ -425,27 +432,67 @@ modulos:
                       else       temp[i] = V[p2++];
                   }
               }
-              for (j = 0, k = inicio; j < tamanho; j++, k++)
-                  V[k] = temp[j];
+              for (j = 0, k = inicio; j < tamanho; j++, k++) V[k] = temp[j];
           }
           free(temp);
       }
 
       void mergeSort(int *V, int inicio, int fim) {
-          int meio;
           if (inicio < fim) {
-              meio = floor((inicio + fim) / 2);
+              int meio = (inicio + fim) / 2;
               mergeSort(V, inicio, meio);
               mergeSort(V, meio + 1, fim);
               merge(V, inicio, meio, fim);
           }
       }
+
+      int particiona(int *V, int inicio, int final) {
+          int esq = inicio, dir = final, pivo = V[inicio], aux;
+          while (esq < dir) {
+              while (esq <= final && V[esq] <= pivo) esq++;
+              while (dir >= 0 && V[dir] > pivo) dir--;
+              if (esq < dir) {
+                  aux = V[esq]; V[esq] = V[dir]; V[dir] = aux;
+              }
+          }
+          V[inicio] = V[dir];
+          V[dir] = pivo;
+          return dir;
+      }
+
+      void quickSort(int *V, int inicio, int fim) {
+          if (fim > inicio) {
+              int pivo = particiona(V, inicio, fim);
+              quickSort(V, inicio, pivo - 1);
+              quickSort(V, pivo + 1, fim);
+          }
+      }
+
+      int main(void) {
+          int vm[7] = {23, 4, 67, -8, 90, 54, 21};
+          int vq[7] = {23, 4, 67, -8, 90, 54, 21};
+
+          mergeSort(vm, 0, 6);
+          printf("Merge Sort: ");
+          for (int i = 0; i < 7; i++) printf("%d ", vm[i]);
+
+          int pos_pivo = particiona(vq, 0, 6);
+          printf("\nQuick Sort apos 1a particao (pivo no indice %d): ", pos_pivo);
+          for (int i = 0; i < 7; i++) printf("%d ", vq[i]);
+
+          quickSort(vq, 0, pos_pivo - 1);
+          quickSort(vq, pos_pivo + 1, 6);
+          printf("\nQuick Sort final ordenado: ");
+          for (int i = 0; i < 7; i++) printf("%d ", vq[i]);
+          printf("\n");
+          return 0;
+      }
     quiz_inicial:
-      pergunta: "Sobre a complexidade e as características do Merge Sort em C, qual afirmação está CORRETA?"
+      pergunta: "Na Aula 8 (Quick Sort), qual é o estado exato do vetor `[23, 4, 67, -8, 90, 54, 21]` logo após a primeira chamada `particiona(V, 0, 6)` com `pivo = V[inicio] = 23`?"
       alternativas:
-        - "Seu tempo de execução é O(N log N) em todos os casos (melhor, médio e pior), é estável, mas gasta memória extra para o array auxiliar temp"
-        - "Seu pior caso é O(N^2) quando o vetor está em ordem inversa e não usa memória auxiliar"
-        - "Não utiliza recursividade nem alocação dinâmica"
-        - "Altera a ordem relativa de elementos iguais (não é estável)"
+        - "[-8, 4, 21, 23, 90, 54, 67] — com o pivô 23 fixado definitivamente no índice 3"
+        - "[-8, 4, 21, 23, 54, 67, 90] — totalmente ordenado em uma única chamada"
+        - "[4, 21, -8, 23, 67, 90, 54] — sem trocar 67 com 21"
+        - "[21, 4, -8, 23, 90, 54, 67] — trocando 23 com 21 no final"
       correta_indice: 0
-      explicacao: "O Merge Sort tem complexidade O(N log N) em todos os casos (independente da ordem inicial), é estável, e sua principal desvantagem é o gasto extra de memória com o array auxiliar `temp` alocado via `malloc` em cada chamada de `merge`."
+      explicacao: "Em `particiona(V, 0, 6)` com `pivo = 23`: na 1ª passada `esq` para em `67` e `dir` em `21` (trocam → `[23, 4, 21, -8, 90, 54, 67]`); na 2ª passada `esq` para em `90` (`idx 4`) e `dir` para em `-8` (`idx 3`). Como `dir < esq`, sai do `while` e troca `V[0]=23` com `V[3]=-8`, resultando em `[-8, 4, 21, 23, 90, 54, 67]` com `return dir = 3`!"

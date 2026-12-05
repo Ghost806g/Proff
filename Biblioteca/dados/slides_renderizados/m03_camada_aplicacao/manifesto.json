@@ -1,6 +1,6 @@
 {
   "modulo_id": "m03_camada_aplicacao",
-  "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
     },
     {
       "numero": 3,
@@ -36,19 +36,55 @@
       "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Resumo da Aula 3",
-      "resumo_texto": "Na próxima aula veremos como a Camada de Transporte entrega esses dados com TCP e UDP.",
+      "titulo": "Analogia Real: DNS (Agenda Telefônica) e HTTP (Pedido no Restaurante)",
+      "resumo_texto": "Baseado nas especificações oficiais RFC 9110 (HTTP Semantics) e RFC 1035 (DNS).",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1mx4dLcSAjIBLD5xqiEa_NdtxeqjEAR5asIOWbeyFaFY/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Métodos HTTP, Códigos de Status (RFC 9110) e Registros DNS (RFC 1035)",
+      "resumo_texto": "Lembre-se: 4xx = culpa do Cliente (URL errada, sem permissão 401/403); 5xx = falha no Servidor!",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Consulta DNS Recursiva vs Iterativa (O que Cai na Prova)",
+      "resumo_texto": "O cache DNS (controlado pelo TTL) faz a maioria das páginas abrir sem precisar consultar o servidor Raiz.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Síntese do Módulo 3: Camada de Aplicação (HTTP, HTTPS e DNS)",
+      "resumo_texto": "Revise as portas padrão: HTTP=80, HTTPS=443, DNS=53, SSH=22, SMTP=25.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m03_camada_aplicacao/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m03_camada_aplicacao_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1vt8pm5-Bxe_Q9VoOzL7-bzsHdDJ1pWbAbjoIfmcWHfs/edit"
     }
   ]
 }

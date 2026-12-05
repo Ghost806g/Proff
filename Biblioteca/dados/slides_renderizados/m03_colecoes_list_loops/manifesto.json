@@ -1,6 +1,6 @@
 {
   "modulo_id": "m03_colecoes_list_loops",
-  "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Resumo da Aula 2 (Parte 1) — List<T> e Repetição",
-      "resumo_texto": "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração.",
+      "titulo": "Analogia Real: Array Fixo vs Lista Dinâmica Genérica List<T>",
+      "resumo_texto": "Referência oficial: Microsoft Learn — System.Collections.Generic.List<T>.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1ij3ud8kdLxgYdt1haufm1cjltKlb6n1RfzKiUZKpL-s/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Teste de Mesa: Operações em List<string> tarefas (Base Zero)",
+      "resumo_texto": "Por isso o usuário escolhe '2' no menu (base 1), mas no código passamos RemoveAt(numero - 1)!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Qual Laço Escolher em C#: for vs foreach vs while?",
+      "resumo_texto": "Referência: Tutorial Aula 2 (Prof. Antonio Izo Jr.) + Microsoft Learn.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Checklist de Prova — Aula 2 (Parte 1: List<T> e Loops)",
+      "resumo_texto": "Revise a diferença entre Count (propriedade de List<T>) e Length (propriedade de arrays).",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m03_colecoes_list_loops/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m03_colecoes_list_loops_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1HjYDoQPkWUB6LgpYt5yGOreRab9m2yTMVgU7ywSixiI/edit"
     }
   ]
 }

@@ -47,16 +47,92 @@
       "notas": "Se a variável da condição do while nunca for atualizada dentro do bloco, o programa entra em loop infinito."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 2 (Parte 1) — List<T> e Repetição",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Array Fixo vs Lista Dinâmica Genérica List<T>",
       "topicos": [
-        "List<string> guarda vários textos; Add() insere no fim e Count retorna a quantidade",
-        "O primeiro item mora no índice 0 e o último índice válido é Count - 1",
-        "A pessoa vê a tarefa 1 na tela, mas a lista guarda no índice 0 → RemoveAt(indice - 1)",
-        "foreach percorre todos os itens para leitura; while repete enquanto a condição for verdadeira"
+        "Um array comum (string[5]) é como uma caixa de ovos fixa: não cabe o 6º ovo!",
+        "List<string> é como uma pasta fichário expansível: cresce automaticamente com .Add()",
+        "O <T> (Generics) garante segurança de tipo em tempo de compilação (só aceita o tipo T)",
+        "Propriedade .Count sempre informa quantos itens existem agora (índices válidos: 0 até Count - 1)"
       ],
-      "notas": "Na Parte 2 da Aula 02 veremos como proteger o programa contra entradas inválidas usando TryParse, try/catch e Depuração."
+      "destaque": "Regra de Ouro do Base Zero: o 1º item da lista está no índice [0] e o último está em [Count - 1]!",
+      "notas": "Referência oficial: Microsoft Learn — System.Collections.Generic.List<T>.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Teste de Mesa: Operações em List<string> tarefas (Base Zero)",
+      "cabecalho": [
+        "Comando C#",
+        "Estado Interno (Índices 0..Count-1)",
+        "tarefas.Count"
+      ],
+      "linhas": [
+        [
+          "var tarefas = new List<string>();",
+          "[ ] (lista vazia)",
+          "0"
+        ],
+        [
+          "tarefas.Add(\"Estudar C#\");",
+          "[0:\"Estudar C#\"]",
+          "1"
+        ],
+        [
+          "tarefas.Add(\"Fazer Simulado\");",
+          "[0:\"Estudar C#\", 1:\"Fazer Simulado\"]",
+          "2"
+        ],
+        [
+          "tarefas.Add(\"Revisar POO\");",
+          "[0:\"Estudar C#\", 1:\"Fazer Simulado\", 2:\"Revisar POO\"]",
+          "3"
+        ],
+        [
+          "tarefas.RemoveAt(2 - 1); // Item 2",
+          "[0:\"Estudar C#\", 1:\"Revisar POO\"] (reorganiza!)",
+          "2"
+        ]
+      ],
+      "nota": "Ao remover o índice 1 ('Fazer Simulado'), 'Revisar POO' desliza automaticamente do índice 2 para o índice 1!",
+      "notas": "Por isso o usuário escolhe '2' no menu (base 1), mas no código passamos RemoveAt(numero - 1)!",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Qual Laço Escolher em C#: for vs foreach vs while?",
+      "esquerda": {
+        "titulo": "for  &  foreach",
+        "itens": [
+          "for: quando você PRECISA do índice i (ex.: numerar 1., 2., 3.)",
+          "foreach: leitura limpa e direta de todos os itens da coleção",
+          "PROIBIDO remover itens da List<T> dentro de um foreach!",
+          "foreach evita erros de índice fora dos limites (off-by-one)"
+        ]
+      },
+      "direita": {
+        "titulo": "while  (Menu Interativo)",
+        "itens": [
+          "Ideal quando não sabemos quantas vezes o usuário vai repetir",
+          "Ex.: while (rodando) { ... } até o usuário escolher '0 - Sair'",
+          "Exige atualização da condição interna para evitar loop infinito",
+          "Combina perfeitamente com switch/if em sistemas de console"
+        ]
+      },
+      "notas": "Referência: Tutorial Aula 2 (Prof. Antonio Izo Jr.) + Microsoft Learn.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Checklist de Prova — Aula 2 (Parte 1: List<T> e Loops)",
+      "topicos": [
+        "Métodos essenciais de List<T>: Add(item), RemoveAt(indice), Count e acesso lista[i]",
+        "Conversão Menu→Índice: sempre validar (num >= 1 && num <= lista.Count) e usar RemoveAt(num - 1)",
+        "Nunca chamar RemoveAt com índice negativo ou >= Count (lança ArgumentOutOfRangeException)",
+        "Fontes da Biblioteca: Tutorial Aula 2 + Microsoft Learn Docs + Stack Overflow Curado"
+      ],
+      "notas": "Revise a diferença entre Count (propriedade de List<T>) e Length (propriedade de arrays).",
+      "_expansao": true
     }
   ]
 }
-

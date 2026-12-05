@@ -37,27 +37,118 @@
     {
       "tipo": "tabela",
       "titulo": "As 4 Componentes do Atraso Nodal (Latência)",
-      "cabecalho": ["Componente", "Símbolo / Fórmula", "O que significa na prática"],
+      "cabecalho": [
+        "Componente",
+        "Símbolo / Fórmula",
+        "O que significa na prática"
+      ],
       "linhas": [
-        ["1. Processamento", "d_proc", "Tempo para checar erros de bit e consultar a tabela de roteamento (µs)"],
-        ["2. Fila (Queueing)", "d_fila", "Tempo esperando no buffer de saída; cresce com o congestionamento"],
-        ["3. Transmissão", "d_trans = L / R", "Tempo para empurrar todos os L bits do pacote no enlace de taxa R bps"],
-        ["4. Propagação", "d_prop = d / s", "Tempo físico do sinal viajar a distância d na fibra/cobre (s ≈ 2×10⁸ m/s)"]
+        [
+          "1. Processamento",
+          "d_proc",
+          "Tempo para checar erros de bit e consultar a tabela de roteamento (µs)"
+        ],
+        [
+          "2. Fila (Queueing)",
+          "d_fila",
+          "Tempo esperando no buffer de saída; cresce com o congestionamento"
+        ],
+        [
+          "3. Transmissão",
+          "d_trans = L / R",
+          "Tempo para empurrar todos os L bits do pacote no enlace de taxa R bps"
+        ],
+        [
+          "4. Propagação",
+          "d_prop = d / s",
+          "Tempo físico do sinal viajar a distância d na fibra/cobre (s ≈ 2×10⁸ m/s)"
+        ]
       ],
       "nota": "Atraso Total de 1 Salto:  d_nodal = d_proc + d_fila + (L / R) + (d / s)",
       "notas": "Nunca confunda Transmissão (L/R, depende da velocidade em Mbps) com Propagação (d/s, depende da distância em km)."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 1",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Comutação de Circuitos vs Comutação de Pacotes",
       "topicos": [
-        "A Internet opera por Comutação de Pacotes com roteamento Store-and-Forward",
-        "Atraso de Transmissão = L / R (bits do pacote divididos pela taxa do link em bps)",
-        "Atraso de Propagação = d / s (distância física dividida pela velocidade da luz no meio)",
-        "Perda de pacotes (Packet Loss) ocorre quando a fila (buffer) do roteador enche"
+        "Circuitos (Telefonia antiga): reserva uma pista inteira exclusiva só para 1 carro — mesmo quando ninguém passa!",
+        "Pacotes (Internet): divide os dados em pacotes pequenos que compartilham a rodovia sob demanda",
+        "Roteadores usam Store-and-Forward: recebem o pacote inteiro antes de retransmitir o primeiro bit",
+        "Se muitos pacotes chegam juntos, formam fila no buffer do roteador (podendo gerar atraso ou perda)"
       ],
-      "notas": "Na próxima aula veremos como os protocolos são organizados em camadas no Modelo OSI e na pilha TCP/IP."
+      "destaque": "A Internet usa Comutação de Pacotes por ser muito mais eficiente no compartilhamento da largura de banda!",
+      "notas": "Referência complementar: Kurose & Ross + Padrões IETF.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Os 4 Componentes do Atraso Nodal Total (Fórmulas de Prova!)",
+      "cabecalho": [
+        "Tipo de Atraso",
+        "Fórmula / Causa",
+        "Exemplo Prático"
+      ],
+      "linhas": [
+        [
+          "Processamento (d_proc)",
+          "Inspeção de cabeçalho e tabela de rotas",
+          "Microssegundos na CPU do roteador"
+        ],
+        [
+          "Fila (d_fila)",
+          "Espera no buffer pela saída livre",
+          "Cresce com congestionamento (pode causar perda!)"
+        ],
+        [
+          "Transmissão (d_trans)",
+          "L / R  (Tamanho em bits ÷ Taxa em bps)",
+          "L = 1000 bits, R = 1 Mbps → 1 ms"
+        ],
+        [
+          "Propagação (d_prop)",
+          "d / s  (Distância em m ÷ Velocidade no meio)",
+          "Fibra óptica ~2×10⁸ m/s (depende da distância)"
+        ]
+      ],
+      "nota": "Atraso Total = d_proc + d_fila + d_trans + d_prop. Atenção: converta Bytes para bits (× 8) antes de usar L / R!",
+      "notas": "Pegadinha clássica: d_trans depende do TAMANHO do pacote e da TAXA do link; d_prop depende apenas da DISTÂNCIA e do MEIO físico.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Erros Comuns de Cálculo em Provas de Redes vs Forma Correta",
+      "esquerda": {
+        "titulo": "ERROS QUE DERRUBAM A NOTA",
+        "itens": [
+          "Dividir Bytes direto por bps (esquecer de multiplicar por 8)",
+          "Confundir Transmissão (L/R) com Propagação (d/s)",
+          "Achar que aumentar a banda R reduz o atraso de propagação",
+          "Confundir Mbps (10⁶) com MB/s (8 × 10⁶ bits/s)"
+        ]
+      },
+      "direita": {
+        "titulo": "CHECKLIST CERTEIRO",
+        "itens": [
+          "1 Byte = 8 bits → sempre converta L para bits primeiro!",
+          "d_trans = L / R (empurrar bits no cabo) | d_prop = d / s (viajar no cabo)",
+          "Aumentar R reduz d_trans, mas NÃO muda a velocidade da luz no cabo!",
+          "Vazão (Throughput) é limitada pelo ENLACE GARGALO (menor taxa R)"
+        ]
+      },
+      "notas": "Lembre-se do gargalo: se um caminho tem links de 100 Mbps e 10 Mbps, a vazão máxima fim-a-fim é 10 Mbps!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 1: Fundamentos, Pacotes e Atrasos",
+      "topicos": [
+        "Comutação de Pacotes (Store-and-Forward) compartilha enlaces sob demanda de forma eficiente",
+        "4 atrasos: Processamento + Fila + Transmissão (L/R) + Propagação (d/s)",
+        "Vazão fim-a-fim é sempre ditada pelo enlace mais lento do trajeto (gargalo)",
+        "Fontes da Biblioteca: Currículo RC1 + IETF RFCs + Stack Overflow Network Engineering"
+      ],
+      "notas": "Experimente testar diferentes valores de L, R e d no script simulador da aba Código!",
+      "_expansao": true
     }
   ]
 }
-

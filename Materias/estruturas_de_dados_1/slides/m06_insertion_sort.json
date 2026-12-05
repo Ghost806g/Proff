@@ -38,28 +38,139 @@
     {
       "tipo": "tabela",
       "titulo": "Passo a Passo em V = [23, 4, 67, -8, 21] (Slides 4 a 6)",
-      "cabecalho": ["Passo (i)", "Carta (aux)", "Deslocamentos para a Frente", "Vetor Após Inserção"],
+      "cabecalho": [
+        "Passo (i)",
+        "Carta (aux)",
+        "Deslocamentos para a Frente",
+        "Vetor Após Inserção"
+      ],
       "linhas": [
-        ["Inicial", "—", "V[0]=23 já começa na mão", "[23, 4, 67, -8, 21]"],
-        ["i = 1", "aux = 4", "23 > 4 → move 23 p/ V[1]; insere 4 em V[0]", "[4, 23, 67, -8, 21]"],
-        ["i = 2", "aux = 67", "23 < 67 → manter! (0 deslocamentos)", "[4, 23, 67, -8, 21]"],
-        ["i = 3", "aux = -8", "Move 67, 23 e 4 uma casa à frente; insere -8 em V[0]", "[-8, 4, 23, 67, 21]"],
-        ["i = 4", "aux = 21", "Move 67 e 23 p/ frente; insere 21 em V[2]", "[-8, 4, 21, 23, 67]"]
+        [
+          "Inicial",
+          "—",
+          "V[0]=23 já começa na mão",
+          "[23, 4, 67, -8, 21]"
+        ],
+        [
+          "i = 1",
+          "aux = 4",
+          "23 > 4 → move 23 p/ V[1]; insere 4 em V[0]",
+          "[4, 23, 67, -8, 21]"
+        ],
+        [
+          "i = 2",
+          "aux = 67",
+          "23 < 67 → manter! (0 deslocamentos)",
+          "[4, 23, 67, -8, 21]"
+        ],
+        [
+          "i = 3",
+          "aux = -8",
+          "Move 67, 23 e 4 uma casa à frente; insere -8 em V[0]",
+          "[-8, 4, 23, 67, 21]"
+        ],
+        [
+          "i = 4",
+          "aux = 21",
+          "Move 67 e 23 p/ frente; insere 21 em V[2]",
+          "[-8, 4, 21, 23, 67]"
+        ]
       ],
       "nota": "No passo i = 3 (aux = -8), os 3 valores maiores (4, 23 e 67) avançam uma posição para abrir a vaga V[0].",
       "notas": "Esse rastreamento com aux = -8 no Slide 4 é pergunta clássica de prova!"
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Complexidade e Vantagens do Insertion Sort (Slides 7 e 8)",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: Ordenando Cartas de Baralho na Mão (Online)",
       "topicos": [
-        "Melhor Caso: O(N) — quando o vetor já está ordenado, o for interno nunca executa",
-        "Pior Caso: O(N²) — quando o vetor está em ordem inversamente ordenada (decrescente)",
-        "É um algoritmo ESTÁVEL (não troca elementos de chaves iguais)",
-        "Método ideal para vetores pequenos ou para adicionar novos itens a uma tabela já ordenada"
+        "Você segura as cartas já ordenadas na mão esquerda e puxa 1 nova carta da mesa (aux = V[i])",
+        "Empurra para a direita apenas as cartas maiores que ela (V[j] = V[j - 1])",
+        "Encaixa a nova carta no espaço aberto (V[j] = aux) sem precisar trocar 3 variáveis a cada passo",
+        "Por ser ONLINE, você pode ordenar dados que chegam pela rede/teclado em tempo real!"
       ],
-      "notas": "Entre Bubble, Selection e Insertion, o Insertion Sort é o mais eficiente na prática para vetores pequenos."
+      "destaque": "Diferente de Bubble e Selection, o Insertion Sort faz DESLOCAMENTOS simples em vez de trocas repetidas!",
+      "notas": "Aula 7 (Slides 2 a 8) enriquecida com análise de algoritmos Wikibooks.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Teste de Mesa Detalhado: Insertion Sort em [23, 4, 67, -8, 21]",
+      "cabecalho": [
+        "Iteração i",
+        "aux = V[i]",
+        "Deslocamentos (V[j] = V[j-1])",
+        "Inserção",
+        "Vetor Resultante"
+      ],
+      "linhas": [
+        [
+          "i = 1",
+          "4",
+          "23 → V[1]",
+          "V[0] = 4",
+          "[4, 23|, 67, -8, 21]"
+        ],
+        [
+          "i = 2",
+          "67",
+          "Nenhum (67 < 23 é falso!)",
+          "V[2] = 67",
+          "[4, 23, 67|, -8, 21]"
+        ],
+        [
+          "i = 3",
+          "-8",
+          "67→V[3], 23→V[2], 4→V[1]",
+          "V[0] = -8",
+          "[-8, 4, 23, 67|, 21]"
+        ],
+        [
+          "i = 4",
+          "21",
+          "67→V[4], 23→V[3] (para em 4)",
+          "V[2] = 21",
+          "[-8, 4, 21, 23, 67]"
+        ]
+      ],
+      "nota": "A condição estrita (aux < V[j - 1]) — e NÃO <= — garante que chaves iguais jamais troquem de ordem (ESTÁVEL)!",
+      "notas": "Repare na iteração i = 2: apenas 1 comparação bastou porque 67 já era maior que 23.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Quando o Insertion Sort VENCE até o Quick Sort? (Questão de Prova!)",
+      "esquerda": {
+        "titulo": "INSERTION SORT BRILHA",
+        "itens": [
+          "Conjuntos pequenos de dados (N pequeno, sem custo recursivo)",
+          "Vetor já ordenado ou quase ordenado → executa em O(N)!",
+          "Fluxo contínuo de dados (Online / tempo real)",
+          "Quando Estabilidade e memória O(1) são obrigatórias"
+        ]
+      },
+      "direita": {
+        "titulo": "QUANDO NÃO USAR INSERTION",
+        "itens": [
+          "Vetores grandes totalmente embaralhados → O(N²)",
+          "Vetor grande em ordem INVERSA (pior caso máximo de deslocamentos)",
+          "Bases de milhões de registros (prefira Quick Sort ou Merge Sort)",
+          "Bibliotecas modernas usam híbrido: Quick/Merge + Insertion no final!"
+        ]
+      },
+      "notas": "Fato real: TimSort (Python/Java) e IntroSort (C++) usam Insertion Sort internamente para subvetores pequenos!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Checklist de Prova — Aula 7 (Parte 1: Insertion Sort)",
+      "topicos": [
+        "Complexidade: Melhor caso O(N) (já ordenado) | Caso médio O(N²) | Pior caso O(N²) (ordem inversa)",
+        "Estável (SIM) · In-Place O(1) (SIM) · Online em tempo real (SIM)",
+        "Mais eficiente na prática que Bubble Sort e Selection Sort; supera Quick Sort em N pequeno ou ordenado",
+        "Fontes da Biblioteca: Aula 7 (Prof. Luiz) + Aula 8 (Slide 16) + Wikibooks Algoritmos"
+      ],
+      "notas": "Atenção especial à conexão entre Insertion Sort O(N) e o pior caso O(N²) do Quick Sort!",
+      "_expansao": true
     }
   ]
 }
-

@@ -1,28 +1,35 @@
-# Módulo 5 — Conceitos de Ordenação, Bubble Sort e Selection Sort em C
+# Módulo 5 — Aula 5: Fundamentos de Ordenação, Bubble Sort e Selection Sort em C
 
-*(Baseado no material de Estrutura de Dados I — Prof. Luiz Guilherme G. F. Spolador / MULTIVIX)*
+*(Baseado integralmente na Aula 5 — Estruturas de Dados I — Prof. Luiz Guilherme G. F. Spolador / MULTIVIX)*
 
-## 1. Fundamentos de Ordenação
+## 1. Fundamentos de Ordenação (Slides 2 a 11)
 
 - **Ordenação**: ato de colocar um conjunto de dados em uma ordem predefinida (ex.: fora de ordem `5, 2, 1, 3, 4` → ordenado crescente `1, 2, 3, 4, 5` ou decrescente `5, 4, 3, 2, 1`).
-- **Chave de ordenação**: é o **campo** do item utilizado para comparação (o próprio número em um `int V[]`, ou o campo `nome` / `matricula` de uma `struct Aluno`).
-- **Tipos de regra**: **Numérica** (`1, 2, 3, 4, 5`) ou **Lexicográfica / Alfabética** (`Ana, André, Bianca, Ricardo`).
-- **Ordenação Interna vs Externa**:
-  - **Interna**: todo o conjunto de dados cabe na memória principal (**RAM**) e qualquer elemento é acessado imediatamente.
-  - **Externa**: o conjunto não cabe na RAM e fica em memória secundária (disco/arquivo), sendo lido em blocos.
-- **Ordenação Estável vs Não-Estável**:
-  - Um algoritmo é **estável** se **preserva a ordem relativa original de elementos com chaves iguais**.
-  - Exemplo dos slides: dado `5a, 2, 5b, 3, 4, 1` (onde `5a` e `5b` valem `5`):
-    - Resultado **estável**: `1, 2, 3, 4, 5a, 5b` (`5a` continua antes de `5b`).
-    - Resultado **não-estável**: `1, 2, 3, 4, 5b, 5a` (trocou a ordem relativa dos iguais).
+- **Por que ordenar?**: torna o acesso aos dados muito mais eficiente (busca binária, intercalação/fusão, bancos de dados e geometria computacional dependem de dados ordenados).
+- **Chave de ordenação**: é o **campo** do item utilizado para comparação (o valor de um array de inteiros ou o campo `nome` / `matricula` de uma `struct`).
+- **Regras e Sentidos**:
+  - **Numérica** (`1, 2, 3, 4, 5`) ou **Lexicográfica / Alfabética** (`Ana, André, Bianca, Ricardo`).
+  - **Crescente** (`1..5` / `A..Z`) ou **Decrescente** (`5..1` / `Z..A`).
+
+### Classificações Clássicas de Prova
+
+| Critério | Tipo A | Tipo B |
+| :--- | :--- | :--- |
+| **Onde os dados cabem?** | **Ordenação Interna**: todo o conjunto cabe na **memória principal (RAM)**; qualquer elemento é acessado imediatamente. | **Ordenação Externa**: o conjunto **não cabe na RAM** e fica em memória secundária (arquivo em disco), acessado sequencialmente ou em grandes blocos. |
+| **Chaves iguais mudam de posição?** | **Estável**: preserva a ordem relativa original de chaves iguais.<br>Entrada: `5a, 2, 5b, 3, 4, 1` → **`1, 2, 3, 4, 5a, 5b`** | **Não-Estável**: pode inverter a ordem relativa de chaves iguais.<br>Entrada: `5a, 2, 5b, 3, 4, 1` → **`1, 2, 3, 4, 5b, 5a`** |
+| **Nível do método** | **Básicos**: fácil implementação; auxiliam o entendimento de métodos complexos (*Bubble, Selection, Insertion*). | **Sofisticados**: melhor desempenho para grandes volumes (*Merge Sort, Quick Sort*). |
 
 ---
 
-## 2. Algoritmo Bubble Sort (Ordenação por Bolha) em C
+## 2. Algoritmo Bubble Sort (Ordenação por Bolha) em C (Slides 12 a 19)
 
-Compara pares de valores adjacentes (`V[i]` e `V[i+1]`) e os troca de lugar se estiverem fora de ordem (`V[i] > V[i+1]`). O maior valor "flutua" como uma bolha até a última posição da porção não ordenada a cada iteração do laço `do-while`.
+Remete à ideia de **bolhas flutuando em um tanque de água** em direção ao topo até encontrarem seu nível.
 
-### Código em C (Implementação Oficial dos Slides)
+- **Funcionamento**: compara pares de valores **adjacentes** (`V[i]` e `V[i + 1]`) e troca se estiverem fora de ordem (`V[i] > V[i + 1]`).
+- A cada iteração do `do-while`, o **maior valor restante** é empurrado uma posição por vez até o final (`fim - 1`), e então fazemos `fim--` porque aquele último elemento já está ordenado.
+- O algoritmo para assim que faz uma passada completa sem nenhuma troca (`continua == 0`).
+
+### Código Oficial em C (Slide 14)
 
 ```c
 #include <stdio.h>
@@ -44,38 +51,35 @@ void bubbleSort(int *V, int N) {
 }
 ```
 
-### Passo a Passo Completo com o Vetor `[23, 4, 67, -8, 21]`
+### Tabela de Rastreio Passo a Passo (Teste de Mesa: `[23, 4, 67, -8, 21]`)
 
-- **Sem ordenar**: `[23, 4, 67, -8, 21]`
-- **1ª Iteração `do-while`** (leva o maior valor `67` até a última posição):
-  - `i = 0`: compara `23` e `4` (`23 > 4` → **Trocar**) $\implies$ `[4, 23, 67, -8, 21]`
-  - `i = 1`: compara `23` e `67` (`23 < 67` → **Manter**) $\implies$ `[4, 23, 67, -8, 21]`
-  - `i = 2`: compara `67` e `-8` (`67 > -8` → **Trocar**) $\implies$ `[4, 23, -8, 67, 21]`
-  - `i = 3`: compara `67` e `21` (`67 > 21` → **Trocar**) $\implies$ **Final 1ª iteração**: `[4, 23, -8, 21, 67]`
-- **2ª Iteração `do-while`** (leva o 2º maior valor `23` até a penúltima posição):
-  - `i = 0`: compara `4` e `23` (`4 < 23` → **Manter**) $\implies$ `[4, 23, -8, 21, 67]`
-  - `i = 1`: compara `23` e `-8` (`23 > -8` → **Trocar**) $\implies$ `[4, -8, 23, 21, 67]`
-  - `i = 2`: compara `23` e `21` (`23 > 21` → **Trocar**) $\implies$ **Final 2ª iteração**: `[4, -8, 21, 23, 67]`
-- **3ª Iteração `do-while`**:
-  - `i = 0`: compara `4` e `-8` (`4 > -8` → **Trocar**) $\implies$ `[-8, 4, 21, 23, 67]`
-  - `i = 1`: compara `4` e `21` (`4 < 21` → **Manter**) $\implies$ **Final 3ª iteração**: `[-8, 4, 21, 23, 67]`
-- **4ª Iteração `do-while`**:
-  - `i = 0`: compara `-8` e `4` (`-8 < 4` → **Manter**). Nenhuma troca ocorreu (`continua == 0`) → **Ordenação concluída!**
+| Iteração `do-while` | Comparação (`V[i]` vs `V[i+1]`) | Ação | Vetor Resultante |
+| :---: | :--- | :--- | :--- |
+| **Início** | — | Vetor desordenado | `[23, 4, 67, -8, 21]` |
+| **1ª (`fim=5`)** | `i=0`: `23 > 4` | **Trocar** (`continua=0`) | `[4, 23, 67, -8, 21]` |
+| **1ª (`fim=5`)** | `i=1`: `23 < 67` | Manter | `[4, 23, 67, -8, 21]` |
+| **1ª (`fim=5`)** | `i=2`: `67 > -8` | **Trocar** (`continua=2`) | `[4, 23, -8, 67, 21]` |
+| **1ª (`fim=5`)** | `i=3`: `67 > 21` | **Trocar** (`continua=3`) → **`67` fixado!** | **`[4, 23, -8, 21, |67|]`** |
+| **2ª (`fim=4`)** | `i=0`: `4 < 23` | Manter | `[4, 23, -8, 21, 67]` |
+| **2ª (`fim=4`)** | `i=1`: `23 > -8` | **Trocar** (`continua=1`) | `[4, -8, 23, 21, 67]` |
+| **2ª (`fim=4`)** | `i=2`: `23 > 21` | **Trocar** (`continua=2`) → **`23` fixado!** | **`[4, -8, 21, |23, 67|]`** |
+| **3ª (`fim=3`)** | `i=0`: `4 > -8` | **Trocar** (`continua=0`) | `[-8, 4, 21, 23, 67]` |
+| **3ª (`fim=3`)** | `i=1`: `4 < 21` | Manter (`continua` permanece `0`!) → **FIM!** | **`[-8, 4, 21, 23, 67]`** |
 
 ### Complexidade, Vantagens e Desvantagens do Bubble Sort
-- **Melhor caso**: $O(N)$ (elementos já estão ordenados; faz 1 varredura e para pois `continua == 0`).
-- **Pior caso**: $O(N^2)$ (elementos ordenados na ordem inversa).
-- **Caso médio**: $O(N^2)$.
-- **Vantagens**: simples, estável e fácil de implementar.
-- **Desvantagens**: ineficiente para vetores grandes (muitas trocas em memória).
+- **Melhor caso**: **$O(N)$** — os elementos já estão ordenados (faz 1 varredura sem trocas e sai pois `continua == 0`).
+- **Caso médio**: **$O(N^2)$**.
+- **Pior caso**: **$O(N^2)$** — elementos ordenados na ordem inversa.
+- **Vantagens**: simples, estável, fácil entendimento e um dos métodos mais difundidos para raciocínio algorítmico.
+- **Desvantagens**: não é eficiente; desempenho cai drasticamente conforme `N` cresce (muitas trocas sucessivas).
 
 ---
 
-## 3. Algoritmo Selection Sort (Ordenação por Seleção) em C
+## 3. Algoritmo Selection Sort (Ordenação por Seleção) em C (Slides 20 a 26)
 
-A cada passo `i`, procura o **índice `menor`** no restante não ordenado do array (`j = i + 1` até `N - 1`) e realiza **uma única troca** entre `V[i]` e `V[menor]` (se `i != menor`).
+A cada passo `i`, divide logicamente o array em duas regiões: **parte já ordenada à esquerda** (`0..i-1`) e **parte não ordenada à direita** (`i..N-1`). Procura o **índice `menor`** no restante do array e faz **no máximo 1 troca por iteração** (`if (i != menor)`).
 
-### Código em C (Implementação Oficial dos Slides)
+### Código Oficial em C (Slide 22)
 
 ```c
 #include <stdio.h>
@@ -97,16 +101,30 @@ void selectionSort(int *V, int N) {
 }
 ```
 
-### Passo a Passo Completo com o Vetor `[23, 4, 67, -8, 21]`
+### Tabela de Rastreio Passo a Passo (Teste de Mesa: `[23, 4, 67, -8, 21]`)
 
-- **Sem ordenar**: `[23, 4, 67, -8, 21]`
-- **`i = 0`** (`V[0] = 23`): menor valor no restante é `V[3] = -8` (`V[3] < V[0]` → **Trocar** `V[0]` com `V[3]`) $\implies$ `[-8, 4, 67, 23, 21]`
-- **`i = 1`** (`V[1] = 4`): nenhuma posição à frente é menor que `4` (**Manter**) $\implies$ `[-8, 4, 67, 23, 21]`
-- **`i = 2`** (`V[2] = 67`): menor valor à frente é `V[4] = 21` (`V[4] < V[2]` → **Trocar** `V[2]` com `V[4]`) $\implies$ `[-8, 4, 21, 23, 67]`
-- **`i = 3`** (`V[3] = 23`): nenhuma posição à frente é menor que `23` (**Manter**) $\implies$ **Ordenado**: `[-8, 4, 21, 23, 67]`
+| Passo (`i`) | Valor atual `V[i]` | Menor encontrado em `i+1..4` | Ação (`if i != menor`) | Vetor Resultante |
+| :---: | :---: | :--- | :--- | :--- |
+| **Início** | — | — | Vetor desordenado | `[23, 4, 67, -8, 21]` |
+| **`i = 0`** | `23` | `V[3] = -8` (`menor = 3`) | **Trocar** `V[0]` ↔ `V[3]` | **`[-8| , 4, 67, 23, 21]`** |
+| **`i = 1`** | `4` | Nenhum menor que `4` (`menor = 1`) | Manter (`i == menor`) | **`[-8, 4| , 67, 23, 21]`** |
+| **`i = 2`** | `67` | `V[4] = 21` (`menor = 4`) | **Trocar** `V[2]` ↔ `V[4]` | **`[-8, 4, 21| , 23, 67]`** |
+| **`i = 3`** | `23` | Nenhum menor que `23` (`menor = 3`) | Manter (`i == menor`) → **FIM!** | **`[-8, 4, 21, 23, 67]`** |
 
 ### Complexidade, Vantagens e Desvantagens do Selection Sort
-- **Complexidade**: **sempre $O(N^2)$** (melhor, médio e pior caso), pois a busca pelo menor sempre percorre o restante do array independentemente da ordem inicial.
-- **Vantagens**: simples, não requer memória adicional ($O(1)$) e na prática **quase sempre supera o Bubble Sort** porque realiza no máximo $N - 1$ trocas!
-- **Desvantagens**: $O(N^2)$ para grandes volumes de dados e não é estável na implementação padrão.
+- **Complexidade**: **sempre $O(N^2)$** (melhor, médio e pior caso) — sua eficiência **não depende da ordem inicial** dos elementos, pois o laço interno `for (j = i + 1; j < N; j++)` sempre percorre todo o restante do vetor.
+- **Vantagens**: simples de implementar, **não requer memória adicional** ($O(1)$) e, na prática, **quase sempre supera o Bubble Sort** porque realiza muito menos trocas/movimentações em memória (no máximo $N - 1$ trocas).
+- **Desvantagens**: eficiência cai drasticamente para grandes volumes de dados e **não é estável** na versão padrão.
 
+---
+
+## 4. Comparativo Direto para a Prova: Bubble Sort vs Selection Sort
+
+| Aspecto | Bubble Sort | Selection Sort |
+| :--- | :--- | :--- |
+| **Estratégia** | Troca pares adjacentes empurrando o **maior** para o fim | Seleciona o **menor** restante e coloca na posição `i` |
+| **Melhor Caso (já ordenado)** | **$O(N)$** (para na 1ª passada se `continua == 0`) | **$O(N^2)$** (sempre varre tudo até `N - 1`) |
+| **Caso Médio e Pior Caso** | $O(N^2)$ | $O(N^2)$ |
+| **Desempenho na Prática** | Mais lento (muitas trocas) | **Superior ao Bubble Sort** (no máximo $N-1$ trocas) |
+| **Estável?** | ✅ Sim | ❌ Não (na versão clássica) |
+| **Memória Extra** | $O(1)$ (in-place) | $O(1)$ (in-place) |

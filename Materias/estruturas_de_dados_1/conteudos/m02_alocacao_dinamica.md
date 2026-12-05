@@ -192,3 +192,23 @@ int main(void) {
 }
 ```
 
+---
+
+## 3. Quadro Comparativo Definitivo (`<stdlib.h>`) e Guia de Prova (Aula 6 — Parte 2)
+
+| Função | Sintaxe Padrão | Inicializa com `0`? | Retorno em Sucesso / Falha | Quando Usar na Prova |
+| :--- | :--- | :---: | :--- | :--- |
+| **`malloc()`** | `(tipo *) malloc(n * sizeof(tipo))` | ❌ Não (lixo de memória) | `void *` / `NULL` | Alocação bruta rápida quando você já vai preencher todos os dados |
+| **`calloc()`** | `(tipo *) calloc(n, sizeof(tipo))` | ✅ **Sim (zera todos os bytes)** | `void *` / `NULL` | Quando precisa de vetor limpo/zerado sem lixo de memória (2 argumentos!) |
+| **`realloc()`** | `(tipo *) realloc(ptr, novo_tam_bytes)` | ❌ Novos bytes têm lixo | Novo `void *` / `NULL` | Expandir ou encolher bloco **preservando os dados originais** |
+| **`free()`** | `free(ptr);` | — | `void` | **Obrigatório** para todo bloco alocado — devolve RAM e evita *Memory Leak* |
+
+### Checklist de Ouro para Questões de Prova (Slide 37)
+1. **Estática vs Dinâmica**: Estática = tamanho fixo em **tempo de compilação** (gera **desperdício** com `char nome[100]` guardando `"Ana"` → 4 bytes usados e 96 perdidos, ou **Buffer Overflow** com `char nome[10]` recebendo `"Alexandre Magno"`). Dinâmica = memória sob demanda em **tempo de execução** via `<stdlib.h>`.
+2. **Por que usar `sizeof()`?**: Portabilidade entre arquiteturas (um `int` pode ter 2 ou 4 bytes dependendo da máquina); fixar números mágicos (*hardcoding*) é má prática.
+3. **Por que fazer *cast* `(int *)` / `(char *)`?**: Porque `malloc`, `calloc` e `realloc` retornam ponteiro genérico **`void *`**.
+4. **Verificação obrigatória de `NULL`**: sempre teste `if (ptr == NULL)` antes de usar o bloco — se faltar RAM, a função retorna `NULL`.
+5. **Armadilha do `realloc()`**: se não houver espaço contíguo livre ao lado do bloco antigo, o `realloc()` **move o bloco para outro endereço** e copia os dados antigos; por isso você **deve sempre reatribuir o resultado ao ponteiro**.
+6. **Regra de Ouro do `free()`**: se você chamar `malloc()` dentro de um `for` sem chamar `free()` antes da próxima alocação, perde a referência do bloco anterior e cria um **Vazamento de Memória (*Memory Leak*)**.
+
+

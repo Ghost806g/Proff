@@ -1,88 +1,240 @@
 {
   "materia_id": "estruturas_de_dados_1",
-  "titulo_deck": "ED1 · Aula 7 — Ordenação Recursiva em C: Merge Sort e Quick Sort",
+  "titulo_deck": "ED1 · Aulas 7 e 8 — Merge Sort e Quick Sort em C (Guia Completo de Prova)",
   "disciplina": "Estruturas de Dados I (Linguagem C)",
-  "rodape": "Estruturas de Dados I · Aula 7 (Parte 2) — Merge Sort e Quick Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
+  "rodape": "Estruturas de Dados I · Aulas 7 e 8 — Merge Sort e Quick Sort em C (Prof. Luiz Guilherme / MULTIVIX)",
   "slides": [
     {
       "tipo": "capa",
-      "rotulo": "Estruturas de Dados I · Linguagem C",
-      "titulo": "Ordenação Recursiva: Merge Sort e Quick Sort",
-      "subtitulo": "Paradigma Dividir para Conquistar, mergeSort + merge com malloc/free, particionamento por pivô e O(N log N)",
-      "notas": "Aqui unimos Recursividade, Ponteiros e Alocação Dinâmica nos dois algoritmos de ordenação mais famosos da Computação."
+      "rotulo": "Estruturas de Dados I · Aulas 7 e 8 (Linguagem C)",
+      "titulo": "Merge Sort e Quick Sort em C",
+      "subtitulo": "Dividir para Conquistar: mergeSort + merge (malloc/free), quickSort + particiona (pivo = V[inicio]), rastreio passo a passo e complexidade",
+      "notas": "Unimos na mesma apresentação a Parte 2 da Aula 7 (Merge Sort) e os 16 slides completos da Aula 8 (Quick Sort) do Prof. Luiz Guilherme."
     },
     {
       "tipo": "comparacao",
-      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort (Slides 9 a 26)",
+      "titulo": "Dividir para Conquistar: Merge Sort vs Quick Sort",
       "esquerda": {
-        "titulo": "Merge Sort (Intercalação)",
+        "titulo": "Merge Sort (Aula 7 — Intercalação)",
         "itens": [
-          "Divide ao meio até restarem 1 elemento",
-          "Combina intercalando (merge) em ordem",
-          "Garante O(N log N) em TODOS os casos!",
-          "Estável (SIM), mas usa malloc auxiliar O(N)"
+          "Divide ao meio até ter N vetores de 1 elemento",
+          "Combina intercalando (merge) com vetor auxiliar temp",
+          "O(N log N) em TODOS os casos (independe da ordem)",
+          "Estável (SIM) · ~39% menos comparações que Quick médio"
         ]
       },
       "direita": {
-        "titulo": "Quick Sort (Troca e Partição)",
+        "titulo": "Quick Sort (Aula 8 — Partição por Pivô)",
         "itens": [
-          "Escolhe um Pivô e particiona o vetor",
-          "Menores à esquerda, maiores à direita do pivô",
-          "Melhor/Médio O(N log N), mas Pior Caso O(N²)",
-          "In-Place (não usa vetor extra), Instável (NÃO)"
+          "Baseado no problema da separação (partition subproblem)",
+          "Menores à esquerda do pivô, maiores à direita",
+          "Melhor/Médio O(N log N) · Pior Caso O(N²) se ordenado!",
+          "In-Place (sem malloc) · NÃO é estável · Melhor na prática"
         ]
       },
-      "notas": "Merge Sort ganha em previsibilidade (sempre O(N log N) e estável); Quick Sort ganha em economia de memória RAM."
+      "notas": "Merge Sort garante O(N log N) sempre e é estável; Quick Sort economiza memória RAM e costuma ser o mais rápido na prática para grandes conjuntos."
     },
     {
       "tipo": "codigo",
-      "titulo": "Função Recursiva mergeSort em C (Slide 12)",
+      "titulo": "Merge Sort em C: mergeSort() e merge() com malloc/free (Aula 7)",
       "topicos": [
-        "meio = floor((inicio + fim) / 2)",
-        "Chama mergeSort para a metade esquerda e para a metade direita",
-        "Chama merge() para intercalar as duas metades já ordenadas"
+        "meio = (inicio + fim) / 2; divide até inicio == fim",
+        "temp = (int *) malloc(tamanho * sizeof(int)) intercala p1 e p2",
+        "Copia temp de volta para V e libera obrigatoriamente com free(temp)"
       ],
-      "codigo": "void mergeSort(int *V, int inicio, int fim) {\n    int meio;\n    if (inicio < fim) {\n        meio = (inicio + fim) / 2;\n        mergeSort(V, inicio, meio);\n        mergeSort(V, meio + 1, fim);\n        merge(V, inicio, meio, fim);\n    }\n}",
+      "codigo": "void merge(int *V, int inicio, int meio, int fim) {\n    int *temp, p1 = inicio, p2 = meio + 1, tam = fim - inicio + 1;\n    int fim1 = 0, fim2 = 0, i, j, k;\n    temp = (int *) malloc(tam * sizeof(int));\n    if (temp != NULL) {\n        for (i = 0; i < tam; i++) {\n            if (!fim1 && !fim2) {\n                temp[i] = (V[p1] < V[p2]) ? V[p1++] : V[p2++];\n                if (p1 > meio) fim1 = 1;\n                if (p2 > fim)  fim2 = 1;\n            } else {\n                temp[i] = (!fim1) ? V[p1++] : V[p2++];\n            }\n        }\n        for (j = 0, k = inicio; j < tam; j++, k++) V[k] = temp[j];\n    }\n    free(temp);\n}",
       "linguagem": "c",
-      "notas": "O Caso Base é implícito: quando inicio == fim (vetor de 1 único elemento), o if falha e a função retorna."
+      "notas": "No vetor [23, 4, 67, -8, 90, 54, 21], a intercalação final combina [-8, 4, 23, 67] e [21, 54, 90] gerando [-8, 4, 21, 23, 54, 67, 90]."
     },
     {
       "tipo": "codigo",
-      "titulo": "Função merge() com malloc e free em C (Slide 13)",
+      "titulo": "Quick Sort em C: quickSort() e particiona() (Aula 8 — Slides 7 e 8)",
       "topicos": [
-        "p1 = inicio (1ª metade) e p2 = meio + 1 (2ª metade)",
-        "Aloca vetor temporário temp com malloc(tamanho * sizeof(int))",
-        "Copia de temp de volta para V e libera com free(temp)"
+        "quickSort chama particiona(V, inicio, fim) e divide em [inicio..pivo-1] e [pivo+1..fim]",
+        "particiona fixa pivo = V[inicio], avança esq (<= pivo) e recua dir (> pivo)",
+        "Quando esq e dir cruzam, troca V[inicio] com V[dir] e retorna dir!"
       ],
-      "codigo": "void merge(int *V, int inicio, int meio, int fim) {\n    int *temp, p1 = inicio, p2 = meio + 1;\n    int tamanho = fim - inicio + 1;\n    temp = (int *) malloc(tamanho * sizeof(int));\n    if (temp != NULL) {\n        for (int i = 0; i < tamanho; i++) {\n            if (p1 <= meio && p2 <= fim)\n                temp[i] = (V[p1] < V[p2]) ? V[p1++] : V[p2++];\n            else\n                temp[i] = (p1 <= meio) ? V[p1++] : V[p2++];\n        }\n        for (int j = 0, k = inicio; j < tamanho; j++, k++)\n            V[k] = temp[j];\n        free(temp);\n    }\n}",
+      "codigo": "int particiona(int *V, int inicio, int final) {\n    int esq = inicio, dir = final, pivo = V[inicio], aux;\n    while (esq < dir) {\n        while (esq <= final && V[esq] <= pivo) esq++;\n        while (dir >= 0 && V[dir] > pivo) dir--;\n        if (esq < dir) {\n            aux = V[esq]; V[esq] = V[dir]; V[dir] = aux;\n        }\n    }\n    V[inicio] = V[dir];\n    V[dir] = pivo;\n    return dir;\n}\nvoid quickSort(int *V, int inicio, int fim) {\n    if (fim > inicio) {\n        int pivo = particiona(V, inicio, fim);\n        quickSort(V, inicio, pivo - 1);\n        quickSort(V, pivo + 1, fim);\n    }\n}",
       "linguagem": "c",
-      "notas": "Veja como a função merge aplica diretamente o malloc() e o free() que aprendemos na Aula 6!"
-    },
-    {
-      "tipo": "codigo",
-      "titulo": "Quick Sort e Particionamento por Pivô em C (Slides 18 a 25)",
-      "topicos": [
-        "Escolhe pivo = V[inicio]",
-        "esq avança enquanto V[esq] <= pivo; dir recua enquanto V[dir] > pivo",
-        "Coloca o pivô na posição definitiva dir e ordena as duas partições"
-      ],
-      "codigo": "int particiona(int *V, int inicio, int final) {\n    int esq = inicio, dir = final, pivo = V[inicio], aux;\n    while (esq < dir) {\n        while (esq <= final && V[esq] <= pivo) esq++;\n        while (V[dir] > pivo) dir--;\n        if (esq < dir) {\n            aux = V[esq]; V[esq] = V[dir]; V[dir] = aux;\n        }\n    }\n    V[inicio] = V[dir];\n    V[dir] = pivo;\n    return dir;\n}",
-      "linguagem": "c",
-      "notas": "Após particiona() retornar dir, o pivô já está no índice exato onde ficará ao final da ordenação!"
+      "notas": "Atenção na prova: o código oficial do Prof. Luiz Guilherme escolhe pivo = V[inicio] e ao final do while executa V[inicio] = V[dir]; V[dir] = pivo; return dir;"
     },
     {
       "tipo": "tabela",
-      "titulo": "Resumo Geral de Complexidade e Estabilidade (Para a Prova!)",
-      "cabecalho": ["Algoritmo", "Melhor Caso", "Médio Caso", "Pior Caso", "Estável?", "Memória Extra"],
-      "linhas": [
-        ["Bubble Sort", "O(N)", "O(N²)", "O(N²)", "SIM", "O(1)"],
-        ["Selection Sort", "O(N²)", "O(N²)", "O(N²)", "NÃO", "O(1)"],
-        ["Insertion Sort", "O(N)", "O(N²)", "O(N²)", "SIM", "O(1)"],
-        ["Merge Sort", "O(N log N)", "O(N log N)", "O(N log N)", "SIM", "O(N) — malloc"],
-        ["Quick Sort", "O(N log N)", "O(N log N)", "O(N²)", "NÃO", "O(log N) — pilha"]
+      "titulo": "Teste de Mesa: particiona(V, 0, 6) em [23, 4, 67, -8, 90, 54, 21]",
+      "cabecalho": [
+        "Etapa (pivo = 23)",
+        "esq",
+        "dir",
+        "Ação Executada",
+        "Vetor Resultante"
       ],
-      "notas": "Essa tabela resume todas as perguntas comparativas do Simulado de 20 questões de Estruturas de Dados I."
+      "linhas": [
+        [
+          "Início",
+          "0 (23)",
+          "6 (21)",
+          "pivo = V[0] = 23",
+          "[23, 4, 67, -8, 90, 54, 21]"
+        ],
+        [
+          "1ª Passada while",
+          "2 (67)",
+          "6 (21)",
+          "Troca V[2]=67 com V[6]=21",
+          "[23, 4, 21, -8, 90, 54, 67]"
+        ],
+        [
+          "2ª Passada while",
+          "4 (90)",
+          "3 (-8)",
+          "dir < esq (cruzaram → FIM)",
+          "[23, 4, 21, -8, 90, 54, 67]"
+        ],
+        [
+          "Final particiona",
+          "4",
+          "3 (-8)",
+          "Troca V[0]=23 com V[3]=-8",
+          "[-8, 4, 21, |23|, 90, 54, 67]"
+        ],
+        [
+          "Recursão Dir.",
+          "4..6",
+          "—",
+          "[90,54,67]→[67,54,|90|]→[54,|67|]",
+          "[-8, 4, 21, 23, 54, 67, 90]"
+        ]
+      ],
+      "notas": "Passo a passo idêntico aos Slides 9 a 13 da Aula 8: após particiona(V, 0, 6), o 23 vai definitivamente para o índice 3."
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Pegadinha de Prova: Pior Caso do Quick Sort vs Insertion Sort (Slide 16)",
+      "topicos": [
+        "Pior caso do Quick Sort é O(N²) quando o particionamento é DESBALANCEADO (N-1 e 0 elementos)",
+        "Com pivo = V[inicio], isso ocorre exatamente quando o vetor JÁ ESTÁ ORDENADO!",
+        "Nesse cenário, o Insertion Sort executa em O(N) e supera o Quick Sort (O(N²))",
+        "Quick Sort NÃO é estável, mas na prática é a melhor opção para grandes conjuntos desordenados"
+      ],
+      "notas": "Essa é uma das perguntas mais cobradas em provas de Estruturas de Dados I!"
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Tabela Definitiva dos 5 Algoritmos de Ordenação (Aulas 5, 7 e 8)",
+      "cabecalho": [
+        "Algoritmo",
+        "Melhor",
+        "Médio",
+        "Pior",
+        "Estável?",
+        "Memória Extra"
+      ],
+      "linhas": [
+        [
+          "Bubble Sort (Aula 5)",
+          "O(N)",
+          "O(N²)",
+          "O(N²)",
+          "SIM",
+          "O(1)"
+        ],
+        [
+          "Selection Sort (Aula 5)",
+          "O(N²)",
+          "O(N²)",
+          "O(N²)",
+          "NÃO",
+          "O(1)"
+        ],
+        [
+          "Insertion Sort (Aula 7)",
+          "O(N)",
+          "O(N²)",
+          "O(N²)",
+          "SIM (Online)",
+          "O(1)"
+        ],
+        [
+          "Merge Sort (Aula 7)",
+          "O(N log N)",
+          "O(N log N)",
+          "O(N log N)",
+          "SIM",
+          "O(N) — malloc"
+        ],
+        [
+          "Quick Sort (Aula 8)",
+          "O(N log N)",
+          "O(N log N)",
+          "O(N²)",
+          "NÃO",
+          "O(log N) — pilha"
+        ]
+      ],
+      "notas": "Memorize esta tabela para a prova: apenas Merge Sort garante O(N log N) no pior caso; Bubble, Insertion e Merge são estáveis; Selection é sempre O(N²)."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Árvore Passo a Passo do Merge Sort em [23, 4, 67, -8, 90, 54, 21]",
+      "cabecalho": [
+        "Fase",
+        "Sub-vetores Ativos",
+        "Operação Executada"
+      ],
+      "linhas": [
+        [
+          "Divisão 1",
+          "[23, 4, 67, -8]  |  [90, 54, 21]",
+          "meio = (0+6)/2 = 3 (divide ao meio)"
+        ],
+        [
+          "Divisão 2",
+          "[23,4] [67,-8]  |  [90,54] [21]",
+          "Divide até 7 vetores unitários (1 item)"
+        ],
+        [
+          "Merge Nível 1",
+          "[4, 23] [-8, 67]  |  [54, 90] [21]",
+          "Intercala pares ordenando via temp"
+        ],
+        [
+          "Merge Nível 2",
+          "[-8, 4, 23, 67]  |  [21, 54, 90]",
+          "Intercala grupos de 4 e 3 elementos"
+        ],
+        [
+          "Merge Final",
+          "[-8, 4, 21, 23, 54, 67, 90]",
+          "Intercala tudo em temp e chama free(temp)"
+        ]
+      ],
+      "nota": "No pior caso, o Merge Sort faz ~39% menos comparações que o Quick Sort no caso médio (Aula 7, Slide 17).",
+      "notas": "Veja a simetria perfeita da árvore: sempre log2(N) níveis com custo N por nível = O(N log N) garantido!",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Erros Comuns em Prova: Merge Sort vs Quick Sort (Aulas 7 e 8)",
+      "esquerda": {
+        "titulo": "PEGADINHAS PARA EVITAR",
+        "itens": [
+          "Achar que Quick Sort é sempre O(N log N) — pior caso é O(N²)!",
+          "Achar que Quick Sort é estável — ele NÃO é estável!",
+          "Esquecer free(temp) na função merge() (gera Memory Leak!)",
+          "Trocar V[inicio] com V[esq] no particiona — o correto é V[dir]!"
+        ]
+      },
+      "direita": {
+        "titulo": "REGRAS DE OURO DA PROVA",
+        "itens": [
+          "Único com O(N log N) garantido em TODOS os casos: Merge Sort",
+          "Quick Sort pior caso O(N²) = vetor já ordenado (partições N-1 e 0)",
+          "particiona(V, 0, 6) retorna dir = 3 com [-8, 4, 21, |23|, 90, 54, 67]",
+          "Merge Sort usa malloc O(N); Quick Sort é in-place (pilha O(log N))"
+        ]
+      },
+      "notas": "Releia essas 4 regras antes da prova — elas concentram as questões de maior peso das Aulas 7 e 8!",
+      "_expansao": true
     }
   ]
 }
-

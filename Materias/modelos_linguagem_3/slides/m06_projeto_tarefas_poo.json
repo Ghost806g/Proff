@@ -14,12 +14,32 @@
     {
       "tipo": "tabela",
       "titulo": "Separando a Lista de Tarefas em 4 Ações (Slide 11)",
-      "cabecalho": ["Ordem", "Assinatura do Método", "Responsabilidade Clara"],
+      "cabecalho": [
+        "Ordem",
+        "Assinatura do Método",
+        "Responsabilidade Clara"
+      ],
       "linhas": [
-        ["01", "MostrarMenu()", "Exibe as opções numeradas (1 a 4) na tela"],
-        ["02", "AdicionarTarefa(tarefas)", "Lê e guarda um texto válido na List<string>"],
-        ["03", "ListarTarefas(tarefas)", "Se vazia, avisa e dá return; senão mostra itens 1..Count"],
-        ["04", "RemoverTarefa(tarefas) / Concluir", "Confirma que o número está entre 1 e Count e faz RemoveAt(n - 1)"]
+        [
+          "01",
+          "MostrarMenu()",
+          "Exibe as opções numeradas (1 a 4) na tela"
+        ],
+        [
+          "02",
+          "AdicionarTarefa(tarefas)",
+          "Lê e guarda um texto válido na List<string>"
+        ],
+        [
+          "03",
+          "ListarTarefas(tarefas)",
+          "Se vazia, avisa e dá return; senão mostra itens 1..Count"
+        ],
+        [
+          "04",
+          "RemoverTarefa(tarefas) / Concluir",
+          "Confirma que o número está entre 1 e Count e faz RemoveAt(n - 1)"
+        ]
       ],
       "nota": "Cada método recebe a lista por parâmetro, faz uma única tarefa e deixa o menu while continuar no controle!",
       "notas": "Planejar os métodos antes de codificar evita misturar leitura, validação e impressão no mesmo bloco."
@@ -60,7 +80,69 @@
       "codigo": "// 07 — Classes e objetos (Figura 7)\nclass Pessoa\n{\n    public string Nome { get; set; } = \"\";\n\n    public void Apresentar()\n    {\n        Console.WriteLine($\"Olá, sou {Nome}.\");\n    }\n}\n\n// Criando um objeto a partir do molde:\nPessoa p = new Pessoa { Nome = \"Ana\" };\np.Apresentar(); // Olá, sou Ana.",
       "linguagem": "csharp",
       "notas": "Com métodos e classes dominados, você já tem toda a base para o Simulado de 20 questões de Modelos de Linguagens III!"
+    },
+    {
+      "tipo": "topicos",
+      "titulo": "Analogia Real de POO: Planta da Casa (Classe) vs Casas (Objetos)",
+      "topicos": [
+        "Classe (class Pessoa) é a PLANTA ou MOLDE: define quais dados e ações existirão",
+        "Objeto (new Pessoa()) é a CASA CONSTRUÍDA na memória a partir daquela planta",
+        "Da mesma classe Pessoa podemos criar infinitos objetos independentes (p1, p2, p3...)",
+        "Propriedades ({ get; set; }) guardam o ESTADO; Métodos (Apresentar()) definem o COMPORTAMENTO"
+      ],
+      "destaque": "Classe = Molde (definição)  |  Objeto = Instância concreta criada com o operador 'new'!",
+      "notas": "Referência oficial: Microsoft Learn — Classes, objetos e propriedades em C#.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Programação Procedural (Main Gigante) vs Modular + Orientada a Objetos",
+      "esquerda": {
+        "titulo": "SEM MODULARIZAÇÃO / POO",
+        "itens": [
+          "Um único bloco Main de 200 linhas difícil de ler e testar",
+          "Listas soltas separadas (nomes[], idades[], emails[])",
+          "Risco de dessincronizar índices entre listas diferentes",
+          "Mudar uma regra exige mexer no código inteiro"
+        ]
+      },
+      "direita": {
+        "titulo": "COM MÉTODOS + CLASSES C#",
+        "itens": [
+          "Main enxuto atuando apenas como maestro/orquestrador",
+          "Dados relacionados agrupados em um objeto coeso (List<Pessoa>)",
+          "Propriedades tipadas com { get; set; } protegem o acesso",
+          "Comportamento mora junto dos dados (pessoa.Apresentar())"
+        ]
+      },
+      "notas": "A Lista de Tarefas modularizada da Aula 3 faz a ponte natural entre métodos e Programação Orientada a Objetos.",
+      "_expansao": true
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Evolução Real: Combinando List<T> com Objetos da Classe Pessoa",
+      "topicos": [
+        "Criamos uma List<Pessoa> para gerenciar vários objetos",
+        "Cada new Pessoa { ... } instancia um objeto independente na Heap",
+        "O laço foreach percorre a lista chamando p.Apresentar()",
+        "Código limpo, legível e pronto para crescer para bancos de dados!"
+      ],
+      "codigo": "var turma = new List<Pessoa> {\n    new Pessoa { Nome = \"Ana\", Idade = 21 },\n    new Pessoa { Nome = \"Carlos\", Idade = 23 }\n};\n\nforeach (Pessoa aluno in turma) {\n    aluno.Apresentar();\n}\n\nclass Pessoa {\n    public string Nome { get; set; } = \"\";\n    public int Idade { get; set; }\n    public void Apresentar() =>\n        Console.WriteLine($\"Ola, sou {Nome} e tenho {Idade} anos.\");\n}",
+      "linguagem": "csharp",
+      "notas": "Você pode compilar e executar essa classe Pessoa agora mesmo na aba Código em C# (.NET)!",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese da Aula 3 (Parte 2): Projeto Modularizado & POO em C#",
+      "topicos": [
+        "Lista de Tarefas Modularizada: Main enxuto chamando MostrarMenu, Adicionar, Listar e Remover",
+        "Passagem de List<string> como parâmetro permite que métodos manipulem a mesma lista",
+        "POO em C#: class define o molde, { get; set; } define propriedades e new cria instâncias",
+        "Fontes da Biblioteca: Tutorial Aula 3 (Prof. Antonio) + Microsoft Learn Classes & Objects"
+      ],
+      "notas": "Com isso você conclui toda a trilha de MLP3 pronta para o Simulado Oficial de 20 questões!",
+      "_expansao": true
     }
   ]
 }
-

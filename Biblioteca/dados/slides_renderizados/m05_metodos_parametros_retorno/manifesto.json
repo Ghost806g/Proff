@@ -1,6 +1,6 @@
 {
   "modulo_id": "m05_metodos_parametros_retorno",
-  "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
     },
     {
       "numero": 5,
@@ -60,7 +60,55 @@
       "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/19esyD2B2TS3OsX22zIBsKZHNOfING61jQmA9cWDnSnA/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Analogia Real: Cozinha Profissional & Responsabilidade Única",
+      "resumo_texto": "Referência: Tutorial Aula 3 (Prof. Antonio Izo Jr.) + Microsoft Learn Methods.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m05_metodos_parametros_retorno/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Parâmetro vs Argumento  e  void vs Tipo com return",
+      "resumo_texto": "Questão clássica de prova: diferenciar Definir vs Chamar e Parâmetro vs Argumento!",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m05_metodos_parametros_retorno/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Exemplo Completo: Fluxo de Chamada, Retorno e Escopo Local em C#",
+      "resumo_texto": "Observe como encadeamos métodos pequenos e reutilizáveis sem repetir nenhuma fórmula.",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m05_metodos_parametros_retorno/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Checklist de Prova — Aula 3 (Parte 1: Modularização com Métodos)",
+      "resumo_texto": "Treine dividir funções grandes em métodos de 5 a 15 linhas cada!",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m05_metodos_parametros_retorno/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m05_metodos_parametros_retorno_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1QVef4mZWbOOagv6faBuHiUH4QK1PeGf0lvSl3KeQpBE/edit"
     }
   ]
 }

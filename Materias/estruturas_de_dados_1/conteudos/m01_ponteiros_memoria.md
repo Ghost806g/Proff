@@ -228,3 +228,27 @@ int main(void) {
 }
 ```
 
+---
+
+## 8. Guia Rápido de Revisão para a Prova (Aula 6 — Parte 1)
+
+### Tabela Resumo: O que Pode e o que NÃO Pode com Ponteiros em C
+
+| Operação | Exemplo em C | Válida? | O que faz na Memória |
+| :--- | :--- | :---: | :--- |
+| **Obter endereço** | `p = &x;` | ✅ Sim | Guarda o endereço RAM de `x` dentro de `p` |
+| **Desreferenciar (Indireção)** | `*p = 30;` | ✅ Sim | Vai até o endereço guardado em `p` e altera o valor lá |
+| **Atribuição entre ponteiros** | `p1 = p2;` | ✅ Sim | Faz `p1` apontar para o mesmo endereço de `p2` |
+| **Aritmética com inteiro** | `ptr++` / `ptr + 2` | ✅ Sim | Avança `1 × sizeof(tipo)` (`char*`: +1B, `int*`: +4B, `double*`: +8B) |
+| **Comparação relacional** | `p1 == p2`, `p1 < p2` | ✅ Sim | Compara se apontam para o mesmo endereço ou posição mais alta/baixa |
+| **Acesso a campo de `struct`** | `ptr->matricula` | ✅ Sim | Atalho exato para `(*ptr).matricula` |
+| **Dupla indireção** | `**pp_x` | ✅ Sim | Acessa o valor original passando por `pp_x` → `p_x` → `x` |
+| **Somar / Multiplicar / Dividir dois ponteiros** | `p1 + p2`, `p1 * p2`, `p1 / p2` | ❌ **PROIBIDO** | **Erro de compilação!** Não faz sentido somar ou multiplicar endereços |
+
+### Pegadinhas Clássicas de Prova (Atenção!)
+1. **Nome de vetor já é endereço**: `ptr = vet;` é idêntico a `ptr = &vet[0];` (não precisa de `&` no nome do vetor).
+2. **Parênteses obrigatórios sem seta**: `(*ptr_aluno).matricula` funciona; `*ptr_aluno.matricula` **dá erro** porque o ponto (`.`) tem precedência maior que `*`.
+3. **Passagem por valor vs referência**: sem `*` nos parâmetros e sem `&` na chamada (`swap_correto(&n1, &n2)`), a função altera apenas cópias locais e `n1`/`n2` na `main` permanecem intactos.
+4. **Matriz contígua na RAM**: `int matriz[50][50]` ocupa um único bloco linear de `2500` inteiros; percorrê-la com `int *ptr = &matriz[0][0]` e `ptr++` elimina o cálculo de índice bidimensional a cada iteração.
+
+

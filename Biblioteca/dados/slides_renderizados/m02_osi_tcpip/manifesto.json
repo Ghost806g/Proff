@@ -1,6 +1,6 @@
 {
   "modulo_id": "m02_osi_tcpip",
-  "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
     },
     {
       "numero": 3,
@@ -36,19 +36,55 @@
       "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
     },
     {
       "numero": 4,
       "pagina_original": 4,
-      "titulo": "Resumo da Aula 2",
-      "resumo_texto": "Na próxima aula estudaremos os dois protocolos essenciais da Camada de Aplicação: HTTP e DNS.",
+      "titulo": "Analogia Real: Correios & Envelopes Aninhados (Encapsulamento)",
+      "resumo_texto": "Referência: Wikibooks Redes de Computadores (Modelo OSI & TCP/IP) + RFC 1122.",
       "arquivo_png": "slide_004.png",
       "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_004.png",
       "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1jGld8NoNnZ_WfcFi1q92FvXJC_uBjYqZ5bM6cP1pyXs/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
+    },
+    {
+      "numero": 5,
+      "pagina_original": 5,
+      "titulo": "Mapeamento Oficial: Modelo OSI (7 Camadas) vs Pilha TCP/IP (5 Camadas)",
+      "resumo_texto": "Memorize qual equipamento pertence a qual camada e o nome exato de cada PDU.",
+      "arquivo_png": "slide_005.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_005.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=5",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "Endereçamento por Camada: Porta vs IP vs MAC (Nunca Confunda!)",
+      "resumo_texto": "Essa distinção (IP fim-a-fim vs MAC salto-a-salto) é uma das perguntas mais cobradas em provas de Redes!",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Síntese do Módulo 2: Modelo OSI, TCP/IP e Encapsulamento",
+      "resumo_texto": "Use o diagrama Mermaid interativo na aba Simulador & Diagrama para revisar o fluxo completo.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m02_osi_tcpip/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m02_osi_tcpip_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/16_oaOgEMQnY1AXKA06pWzrdMeNUgCYmVqKG5OFrR1HQ/edit"
     }
   ]
 }

@@ -14,13 +14,37 @@
     {
       "tipo": "tabela",
       "titulo": "Protocolo DNS (Porta 53 / UDP) e Tipos de Registros",
-      "cabecalho": ["Registro DNS", "Função Principal", "Exemplo Prático"],
+      "cabecalho": [
+        "Registro DNS",
+        "Função Principal",
+        "Exemplo Prático"
+      ],
       "linhas": [
-        ["A", "Mapeia um nome de domínio para um endereço IPv4 (32 bits)", "exemplo.com → 93.184.216.34"],
-        ["AAAA", "Mapeia um nome de domínio para um endereço IPv6 (128 bits)", "exemplo.com → 2606:2800:220:1::"],
-        ["CNAME", "Cria um apelido (alias) canônico para outro nome de domínio", "www.site.com → site.com"],
-        ["MX", "Indica o servidor responsável por receber e-mails do domínio", "mail.site.com (prioridade 10)"],
-        ["NS", "Indica qual é o servidor DNS autoritativo daquela zona", "ns1.provedor.com.br"]
+        [
+          "A",
+          "Mapeia um nome de domínio para um endereço IPv4 (32 bits)",
+          "exemplo.com → 93.184.216.34"
+        ],
+        [
+          "AAAA",
+          "Mapeia um nome de domínio para um endereço IPv6 (128 bits)",
+          "exemplo.com → 2606:2800:220:1::"
+        ],
+        [
+          "CNAME",
+          "Cria um apelido (alias) canônico para outro nome de domínio",
+          "www.site.com → site.com"
+        ],
+        [
+          "MX",
+          "Indica o servidor responsável por receber e-mails do domínio",
+          "mail.site.com (prioridade 10)"
+        ],
+        [
+          "NS",
+          "Indica qual é o servidor DNS autoritativo daquela zona",
+          "ns1.provedor.com.br"
+        ]
       ],
       "nota": "Hierarquia DNS: Resolver Local → Servidor Raiz (.) → Servidor TLD (.com / .br) → Servidor Autoritativo.",
       "notas": "O DNS usa UDP na porta 53 por padrão para ser extremamente rápido (1 pergunta e 1 resposta sem handshake)."
@@ -28,26 +52,127 @@
     {
       "tipo": "tabela",
       "titulo": "Protocolo HTTP (Porta 80) / HTTPS (Porta 443) — Métodos e Status",
-      "cabecalho": ["Elemento HTTP", "Exemplos", "Significado Técnico"],
+      "cabecalho": [
+        "Elemento HTTP",
+        "Exemplos",
+        "Significado Técnico"
+      ],
       "linhas": [
-        ["Métodos", "GET, POST, PUT, DELETE", "GET busca recurso; POST envia dados; PUT substitui; DELETE remove"],
-        ["2xx (Sucesso)", "200 OK, 201 Created", "Requisição processada com sucesso pelo servidor Web"],
-        ["3xx (Redirec.)", "301 Moved, 304 Not Modified", "Recurso mudou de URL ou já está salvo no cache local"],
-        ["4xx (Erro Cliente)", "400 Bad Req, 401, 403, 404", "404 Not Found = recurso não encontrado; 403 = sem permissão"],
-        ["5xx (Erro Servidor)", "500 Internal, 502, 503", "Falha interna no código ou banco de dados do servidor"]
+        [
+          "Métodos",
+          "GET, POST, PUT, DELETE",
+          "GET busca recurso; POST envia dados; PUT substitui; DELETE remove"
+        ],
+        [
+          "2xx (Sucesso)",
+          "200 OK, 201 Created",
+          "Requisição processada com sucesso pelo servidor Web"
+        ],
+        [
+          "3xx (Redirec.)",
+          "301 Moved, 304 Not Modified",
+          "Recurso mudou de URL ou já está salvo no cache local"
+        ],
+        [
+          "4xx (Erro Cliente)",
+          "400 Bad Req, 401, 403, 404",
+          "404 Not Found = recurso não encontrado; 403 = sem permissão"
+        ],
+        [
+          "5xx (Erro Servidor)",
+          "500 Internal, 502, 503",
+          "Falha interna no código ou banco de dados do servidor"
+        ]
       ],
       "notas": "O HTTP/1.1 é stateless (não guarda sessão sozinho), por isso usamos Cookies ou tokens JWT nos cabeçalhos."
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo da Aula 3",
+      "tipo": "topicos",
+      "titulo": "Analogia Real: DNS (Agenda Telefônica) e HTTP (Pedido no Restaurante)",
       "topicos": [
-        "Antes de abrir uma conexão HTTP, o navegador consulta o DNS (UDP/53) para obter o IP do servidor",
-        "Registro A devolve IPv4; Registro AAAA devolve IPv6; CNAME cria um apelido",
-        "HTTP opera sobre TCP (porta 80) e HTTPS adiciona criptografia TLS (porta 443)"
+        "DNS (RFC 1035, porta 53/UDP): você digita o nome 'www.multivix.edu.br' e ele devolve o IP numérico",
+        "HTTP (RFC 9110, porta 80/TCP): o cliente envia um Pedido (Request) e o servidor entrega a Resposta (Response)",
+        "HTTP é STATELESS (sem estado): o servidor não guarda memória do pedido anterior (por isso usamos Cookies/Tokens)",
+        "HTTPS (porta 443/TCP) adiciona criptografia TLS para proteger senhas e dados contra interceptação"
       ],
-      "notas": "Na próxima aula veremos como a Camada de Transporte entrega esses dados com TCP e UDP."
+      "destaque": "Sem DNS você precisaria decorar endereços IP como 142.250.219.14 em vez de digitar google.com!",
+      "notas": "Baseado nas especificações oficiais RFC 9110 (HTTP Semantics) e RFC 1035 (DNS).",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Métodos HTTP, Códigos de Status (RFC 9110) e Registros DNS (RFC 1035)",
+      "cabecalho": [
+        "Categoria",
+        "Código / Tipo",
+        "Significado Técnico Oficial"
+      ],
+      "linhas": [
+        [
+          "HTTP Métodos",
+          "GET / POST / PUT / DELETE",
+          "Ler recurso / Criar / Atualizar / Remover"
+        ],
+        [
+          "HTTP 2xx / 3xx",
+          "200 OK · 301/302 Redirect",
+          "Sucesso na requisição / Recurso movido de URL"
+        ],
+        [
+          "HTTP 4xx / 5xx",
+          "404 Not Found · 500 Server Error",
+          "Erro do Cliente (não existe) / Erro interno no Servidor"
+        ],
+        [
+          "DNS Registros",
+          "A (IPv4) · AAAA (IPv6)",
+          "Mapeia nome de domínio para endereço IPv4 ou IPv6"
+        ],
+        [
+          "DNS Registros",
+          "CNAME (Apelido) · MX (E-mail)",
+          "Alias para outro domínio / Servidor de correio eletrônico"
+        ]
+      ],
+      "nota": "Hierarquia DNS: Cache Local → Resolvedor Recursivo → Servidor Raiz (.) → TLD (.br/.com) → Autoritativo.",
+      "notas": "Lembre-se: 4xx = culpa do Cliente (URL errada, sem permissão 401/403); 5xx = falha no Servidor!",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "Consulta DNS Recursiva vs Iterativa (O que Cai na Prova)",
+      "esquerda": {
+        "titulo": "CONSULTA RECURSIVA",
+        "itens": [
+          "Feita do seu PC para o DNS Local/ISP (ex.: 8.8.8.8)",
+          "O servidor assume o trabalho de buscar a resposta final",
+          "Só responde ao cliente quando tem o IP pronto (ou erro)",
+          "Economiza tráfego e complexidade no dispositivo do usuário"
+        ]
+      },
+      "direita": {
+        "titulo": "CONSULTA ITERATIVA",
+        "itens": [
+          "Feita do DNS Local para Raiz (.) → TLD → Autoritativo",
+          "Cada servidor devolve 'não sei o IP, pergunte a este próximo servidor'",
+          "Evita sobrecarregar os 13 conjuntos de servidores Raiz da Internet",
+          "Resultados são guardados em CACHE pelo tempo TTL!"
+        ]
+      },
+      "notas": "O cache DNS (controlado pelo TTL) faz a maioria das páginas abrir sem precisar consultar o servidor Raiz.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese do Módulo 3: Camada de Aplicação (HTTP, HTTPS e DNS)",
+      "topicos": [
+        "HTTP (80/TCP) e HTTPS (443/TCP com TLS): arquitetura Cliente-Servidor stateless",
+        "Famílias HTTP: 2xx Sucesso, 3xx Redirecionamento, 4xx Erro Cliente, 5xx Erro Servidor",
+        "DNS (53/UDP): árvore distribuída (Raiz → TLD → Autoritativo) com cache e registros A/AAAA/CNAME/MX",
+        "Fontes da Biblioteca: Currículo RC1 + Plugin IETF RFCs (RFC 9110 & RFC 1035)"
+      ],
+      "notas": "Revise as portas padrão: HTTP=80, HTTPS=443, DNS=53, SSH=22, SMTP=25.",
+      "_expansao": true
     }
   ]
 }
-

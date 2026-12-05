@@ -1,6 +1,6 @@
 {
   "modulo_id": "m04_validacao_excecoes_depuracao",
-  "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
     },
     {
       "numero": 4,
@@ -48,19 +48,55 @@
       "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
     },
     {
       "numero": 5,
       "pagina_original": 5,
-      "titulo": "Resumo da Aula 2 (Parte 2) — Validação e Depuração",
-      "resumo_texto": "Na Aula 03 vamos organizar nosso código dividindo o programa em Métodos com responsabilidade clara!",
+      "titulo": "Por que Validar Entradas? Programação Defensiva no .NET",
+      "resumo_texto": "Referência oficial: Microsoft Learn — Exception Handling & TryParse Pattern.",
       "arquivo_png": "slide_005.png",
       "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_005.png",
       "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1tqF5SQOSuQonvN4Zgmo_VF4gag9HNgEB2UhUrfEnWI4/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
+    },
+    {
+      "numero": 6,
+      "pagina_original": 6,
+      "titulo": "int.Parse() + try/catch  vs  int.TryParse(texto, out int n)",
+      "resumo_texto": "Ambas as abordagens evitam que o programa quebre, mas TryParse é mais limpo para validação de formulários e menus.",
+      "arquivo_png": "slide_006.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_006.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=6",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Caixa de Ferramentas do Depurador (Debugger no VS Code / Visual Studio)",
+      "resumo_texto": "Conteúdo da Aula 2 (Parte 2) complementado com o guia de Debugging da Microsoft.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Checklist de Prova — Aula 2 (Parte 2: Validação & Depuração)",
+      "resumo_texto": "Teste digitar letras no campo stdin com TryParse no executor C# da Lousa!",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m04_validacao_excecoes_depuracao/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m04_validacao_excecoes_depuracao_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1gjhw8xAIRQgNAv0a_P7eahRBrBHAwmjP93OWZH7cb0A/edit"
     }
   ]
 }

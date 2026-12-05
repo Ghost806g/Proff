@@ -1,17 +1,20 @@
-# Módulo 6 — Algoritmo Insertion Sort (Ordenação por Inserção) em C
+# Módulo 6 — Aula 7 (Parte 1): Algoritmo Insertion Sort em C
 
-*(Baseado no material de Estrutura de Dados I — Prof. Luiz Guilherme G. F. Spolador / MULTIVIX)*
+*(Baseado integralmente na Aula 7 — Slides 1 a 9 — Prof. Luiz Guilherme G. F. Spolador / MULTIVIX)*
 
-## 1. Conceito e Funcionamento
+## 1. Conceito e Analogia das Cartas de Baralho (Slides 2 e 3)
 
-O **Insertion Sort** (ordenação por inserção) funciona exatamente como **ordenar cartas de baralho com as mãos**:
-1. Você pega uma carta de cada vez (posição `i`, guardada em `aux = V[i]`).
-2. Anda para o começo do array (`j = i` descendo até `0`) movimentando **uma posição para a frente (`V[j] = V[j - 1]`)** todas as cartas maiores que `aux`.
-3. Insere `aux` na posição vaga (`V[j] = aux`), mantendo as cartas da mão sempre em ordem!
+O **Insertion Sort** (ordenação por inserção) funciona exatamente como **organizar cartas de baralho na mão**:
+1. Você assume que a primeira carta (`V[0]`) já forma uma mão ordenada de 1 carta.
+2. A cada iteração `i` (`i = 1` até `N - 1`), você pega a próxima carta (`aux = V[i]`).
+3. Anda **para o começo do array** (`j = i` descendo até `0`) empurrando **uma posição para a frente (`V[j] = V[j - 1]`)** todas as cartas maiores do que `aux`.
+4. Assim que encontra uma carta menor ou igual a `aux` (ou chega em `j == 0`), encaixa `aux` na posição vaga (`V[j] = aux`).
+
+> **Detalhe Crucial**: o Insertion Sort **não faz trocas completas de 3 linhas** a cada passo — ele faz **deslocamentos simples** (`V[j] = V[j - 1]`) e só grava `aux` uma única vez ao final do laço interno!
 
 ---
 
-## 2. Código em C (Implementação Oficial dos Slides)
+## 2. Código Oficial em C (Slide 4)
 
 ```c
 #include <stdio.h>
@@ -32,41 +35,42 @@ int main(void) {
     for (int i = 0; i < 5; i++) {
         printf("%d ", V[i]);
     }
+    printf("\n");
     return 0;
 }
 ```
 
 ---
 
-## 3. Passo a Passo Detalhado com o Vetor `[23, 4, 67, -8, 21]`
+## 3. Tabela de Rastreio Passo a Passo (Teste de Mesa: `[23, 4, 67, -8, 21]`)
 
-- **Sem Ordenar**: `[23, 4, 67, -8, 21]`
-- **`i = 1` (`aux = V[1] = 4`)**:
-  - Compara com `V[0] = 23`: como `4 < 23`, desloca `23` para `V[1]` e insere `4` em `V[0]`.
-  - Estado do array: **`[4, 23, 67, -8, 21]`**
-- **`i = 2` (`aux = V[2] = 67`)**:
-  - Compara com `V[1] = 23`: nenhum valor à esquerda é maior que `67` (**Manter**).
-  - Estado do array: **`[4, 23, 67, -8, 21]`**
-- **`i = 3` (`aux = V[3] = -8`)**:
-  - `-8` é menor que `67`, `23` e `4`: desloca `4, 23, 67` uma posição para a direita (`V[1]=4, V[2]=23, V[3]=67`) e insere `-8` na posição vaga `V[0]`.
-  - Estado do array: **`[-8, 4, 23, 67, 21]`**
-- **`i = 4` (`aux = V[4] = 21`)**:
-  - `21` é menor que `67` e `23` (mas maior que `4`): desloca `23` e `67` uma posição para a direita (`V[3]=23, V[4]=67`) e insere `21` na posição vaga `V[2]`.
-  - Estado final (**Ordenado**): **`[-8, 4, 21, 23, 67]`**
+| Iteração (`i`) | Carta pega (`aux = V[i]`) | Elementos maiores deslocados para a frente (`V[j] = V[j-1]`) | Onde `aux` é inserido | Vetor após a iteração |
+| :---: | :---: | :--- | :---: | :--- |
+| **Início** | — | — | — | `[23, 4, 67, -8, 21]` |
+| **`i = 1`** | `aux = 4` | `23` vai para `V[1]` | `V[0] = 4` | **`[4, 23| , 67, -8, 21]`** |
+| **`i = 2`** | `aux = 67` | Nenhum (`67 < 23` é falso na 1ª checagem!) | `V[2] = 67` | **`[4, 23, 67| , -8, 21]`** |
+| **`i = 3`** | `aux = -8` | `67 → V[3]`, `23 → V[2]`, `4 → V[1]` | `V[0] = -8` | **`[-8, 4, 23, 67| , 21]`** |
+| **`i = 4`** | `aux = 21` | `67 → V[4]`, `23 → V[3]` (para no `4`, pois `21 < 4` é falso) | `V[2] = 21` | **`[-8, 4, 21, 23, 67]`** ✅ |
 
 ---
 
-## 4. Vantagens e Complexidade do Insertion Sort
+## 4. Vantagens e Complexidade do Insertion Sort (Slides 7, 8 e 9)
 
-### Vantagens Destacadas nos Slides:
-1. **Fácil implementação**.
-2. **Mais eficiente na prática** que a maioria dos algoritmos de ordem quadrática (supera o **Selection Sort** e o **Bubble Sort**).
-3. **Um dos mais rápidos para conjuntos pequenos de dados** — superando inclusive o **Quick Sort** quando `N` é pequeno (por não ter overhead de chamadas recursivas).
-4. **Estável**: não altera a ordem relativa de dados com chaves iguais (pois a condição do laço é estritamente `aux < V[j - 1]`).
-5. **Online**: pode ordenar elementos **à medida que os recebe em tempo real**, sem precisar ter todo o conjunto de dados na memória antes de começar.
+### As 5 Grandes Vantagens que Caem na Prova:
+1. **Fácil implementação**: apenas dois laços `for` e uma variável `aux`.
+2. **Mais eficiente na prática que os outros quadráticos**: supera tanto o **Bubble Sort** quanto o **Selection Sort**.
+3. **Um dos mais rápidos para conjuntos pequenos de dados**: chega a **superar inclusive o Quick Sort** quando `N` é pequeno (e também vence o Quick Sort quando o vetor já está ordenado!).
+4. **Estável**: não altera a ordem relativa de elementos com chaves iguais (pois o teste é estritamente `aux < V[j - 1]`, e **não** `<=`).
+5. **Online (Tempo Real)**: pode ordenar elementos **à medida que os recebe**, sem precisar ter todo o conjunto de dados carregado na memória antes de iniciar a ordenação!
 
 ### Complexidade de Tempo (para `N` elementos):
-- **Melhor caso — $O(N)$**: quando os elementos **já estão ordenados** (o laço interno `for (j = i; ...)` falha imediatamente na 1ª comparação).
-- **Pior caso — $O(N^2)$**: quando os elementos estão ordenados na **ordem inversa** (cada novo elemento precisa deslocar todos os anteriores).
+- **Melhor caso — $O(N)$**: quando os elementos **já estão ordenados** (o laço interno falha imediatamente na primeira comparação, executando apenas `N - 1` comparações).
+- **Pior caso — $O(N^2)$**: quando os elementos estão ordenados na **ordem inversa** (cada novo elemento desloca todos os anteriores).
 - **Caso médio — $O(N^2)$**.
+- **Memória extra**: **$O(1)$** (*in-place*, usa apenas `i, j, aux`).
 
+### Pegadinha Clássica de Prova (Conexão com a Aula 8 — Quick Sort!)
+> **Pergunta típica**: *"Em que situação o Insertion Sort é mais eficiente que o Quick Sort?"*  
+> **Resposta exata dos Slides (Aula 7 Slide 7 + Aula 8 Slide 16)**:
+> 1. Em **conjuntos pequenos de dados** (onde o custo de chamadas recursivas do Quick Sort pesa mais);
+> 2. Quando o **array já está ordenado** (ou quase ordenado): o Quick Sort clássico sofre particionamento desbalanceado e cai para **$O(N^2)$**, enquanto o Insertion Sort brilha em **$O(N)$**!

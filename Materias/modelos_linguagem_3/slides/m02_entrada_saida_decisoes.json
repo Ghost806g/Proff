@@ -48,16 +48,92 @@
       "notas": "Nunca esqueça os parênteses em (nota1 + nota2) / 2, senão a divisão é feita apenas na nota2!"
     },
     {
-      "tipo": "fechamento",
-      "titulo": "Resumo e Desafios da Aula 1",
+      "tipo": "topicos",
+      "titulo": "Por que Console.ReadLine() Precisa do Operador ?? (Nullability C#)",
       "topicos": [
-        "Console.ReadLine() ?? \"padrão\" evita valores nulos na leitura do teclado",
-        "Interpolação $\"Média: {media:F1}\" formata números reais com 1 casa decimal",
-        "Em C#, == compara igualdade, != testa diferença e = faz atribuição",
-        "Operador ternário (condicao ? texto1 : texto2) escolhe entre dois resultados em 1 linha"
+        "No .NET moderno, Nullable Reference Types protege contra NullReferenceException",
+        "Console.ReadLine() retorna 'string?' (pode retornar null se o fluxo de entrada fechar)",
+        "O operador de coalescência nula '??' garante um valor seguro padrão se vier null",
+        "Ex.: double nota = double.Parse(Console.ReadLine() ?? \"0\"); elimina o aviso CS8600!"
       ],
-      "notas": "Na Aula 02 vamos avançar para coleções List<string>, laços while, validação com TryParse e depuração!"
+      "destaque": "a ?? b significa: 'use a se não for null; caso contrário, use o plano B (b)'.",
+      "notas": "Referência oficial: Microsoft Learn — Operadores ?? e ??= em C#.",
+      "_expansao": true
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Especificadores de Formatação na Interpolação $\"...\" em C#",
+      "cabecalho": [
+        "Expressão Interpolada",
+        "Valor de media = 7.567",
+        "Resultado Exibido"
+      ],
+      "linhas": [
+        [
+          "$\"Média: {media:F1}\"",
+          "7.567",
+          "Média: 7.6 (1 casa decimal)"
+        ],
+        [
+          "$\"Média: {media:F2}\"",
+          "7.567",
+          "Média: 7.57 (2 casas decimais)"
+        ],
+        [
+          "$\"Preço: {valor:C}\"",
+          "19.9",
+          "Preço: R$ 19,90 (Moeda local)"
+        ],
+        [
+          "$\"Progresso: {taxa:P0}\"",
+          "0.85",
+          "Progresso: 85% (Percentual)"
+        ],
+        [
+          "media >= 7 ? \"Aprovado\" : \"Estude mais\"",
+          "7.5",
+          "Aprovado (Operador Ternário)"
+        ]
+      ],
+      "nota": "Sempre coloque o símbolo $ imediatamente antes das aspas iniciais da string interpolada!",
+      "notas": "Os especificadores de formato numérico padrão são documentados no Microsoft Learn.",
+      "_expansao": true
+    },
+    {
+      "tipo": "comparacao",
+      "titulo": "if/else Tradicional vs Operador Ternário (? :) e Laço for",
+      "esquerda": {
+        "titulo": "QUANDO USAR if / else",
+        "itens": [
+          "Múltiplas linhas de código em cada ramo",
+          "Encadeamento com 3 ou mais faixas (if / else if / else)",
+          "Execução de ações complexas (I/O, chamadas de métodos)",
+          "Maior legibilidade quando a regra de negócio cresce"
+        ]
+      },
+      "direita": {
+        "titulo": "QUANDO USAR TERNÁRIO ? :",
+        "itens": [
+          "Escolher entre exatamente 2 valores em 1 linha",
+          "Passar resultado direto para Console.WriteLine()",
+          "Ex.: string status = media >= 7 ? \"Aprovado\" : \"Reprovado\";",
+          "Laço for: ideal quando sabemos o nº exato de repetições"
+        ]
+      },
+      "notas": "Na Calculadora de Média da Aula 1, o operador ternário escolhe entre 'Aprovado' e 'Estude mais' em 1 linha.",
+      "_expansao": true
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Síntese da Aula 1 (Parte 2): E/S, Decisões e Laço for",
+      "topicos": [
+        "Entrada segura: Console.ReadLine() ?? \"0\" evita alertas de referência nula",
+        "Saída formatada: $\"Média: {media:F1}\" formata com exatamente 1 casa decimal",
+        "Decisões: if/else para blocos completos e ternário (cond ? A : B) para valores diretos",
+        "Fontes da Biblioteca: Tutorial Aula 1 (Prof. Antonio) + Microsoft Learn + Stack Overflow"
+      ],
+      "notas": "Experimente alterar as notas no campo stdin da Lousa e rodar a Calculadora de Média em C#!",
+      "_expansao": true
     }
   ]
 }
-

@@ -1,6 +1,6 @@
 {
   "modulo_id": "m02_alocacao_dinamica",
-  "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit",
   "slides": [
     {
       "numero": 1,
@@ -12,7 +12,7 @@
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=1",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     },
     {
       "numero": 2,
@@ -24,7 +24,7 @@
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=2",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     },
     {
       "numero": 3,
@@ -36,7 +36,7 @@
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=3",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=4",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     },
     {
       "numero": 5,
@@ -60,19 +60,55 @@
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=5",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     },
     {
       "numero": 6,
       "pagina_original": 6,
-      "titulo": "Resumo da Aula — Alocação Dinâmica em C",
-      "resumo_texto": "Você verá malloc e free novamente na implementação do Merge Sort em C!",
+      "titulo": "Analogia Real: Stack (Fixa) vs Heap (Alocação Sob Demanda)",
+      "resumo_texto": "Fonte complementar: Wikibooks PT-BR / Referência ISO C (<stdlib.h>).",
       "arquivo_png": "slide_006.png",
       "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_006.png",
       "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=6",
       "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
       "eh_pdf_original": true,
-      "google_slides_url": "https://docs.google.com/presentation/d/1SJDZ97NjkrHFubrzBhZCV4Dz_oRDZE_nyjtHEEQ1y_8/edit"
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
+    },
+    {
+      "numero": 7,
+      "pagina_original": 7,
+      "titulo": "Erros Clássicos na Heap vs Boas Práticas em C (Stack Overflow)",
+      "resumo_texto": "Guia extraído do plugin Stack Overflow Curado & Referência C ISO.",
+      "arquivo_png": "slide_007.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_007.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=7",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
+    },
+    {
+      "numero": 8,
+      "pagina_original": 8,
+      "titulo": "Padrão Profissional com realloc() Seguro e Ponteiro Temporário",
+      "resumo_texto": "Se você sobrescrever 'notas' diretamente quando realloc retorna NULL, perde o único endereço para dar free() no bloco antigo.",
+      "arquivo_png": "slide_008.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_008.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=8",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
+    },
+    {
+      "numero": 9,
+      "pagina_original": 9,
+      "titulo": "Checklist de Prova: Alocação Dinâmica em C (Aula 6 — Parte 2)",
+      "resumo_texto": "Revise a diferença de argumentos entre malloc (1 arg) e calloc (2 args) antes da prova!",
+      "arquivo_png": "slide_009.png",
+      "imagem_url": "/api/midia/slides/m02_alocacao_dinamica/slide_009.png",
+      "pdf_url": "/api/midia/pdfs/m02_alocacao_dinamica_deck.pdf#page=9",
+      "origem": "Google Slides Unificado (Estilo Prof. Luiz + Prof. Atlas)",
+      "eh_pdf_original": true,
+      "google_slides_url": "https://docs.google.com/presentation/d/1ye4nLMvS4swkPNHHccjLqCpf8cqoivN1eH1OTeuk80Q/edit"
     }
   ]
 }
